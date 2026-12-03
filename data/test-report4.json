@@ -1,0 +1,38 @@
+[
+ {
+  "file": "bw-cal-event3.html",
+  "url": "https://www.biathlonworld.com/calendar?CupLevel=1&EventId=BT2627SWRLCP03",
+  "status": 200,
+  "bytes": 193619
+ },
+ {
+  "file": "bw-cal-event3b.html",
+  "url": "https://www.biathlonworld.com/calendar?EventId=BT2627SWRLCP03",
+  "status": 200,
+  "bytes": 193274
+ },
+ {
+  "file": "bw-race-2627.html",
+  "url": "https://www.biathlonworld.com/competitions/world-cup/events/x/bt2627swrlcp02/race/x/bt2627swrlcp02swsp",
+  "status": 200,
+  "bytes": 192711
+ },
+ {
+  "file": "bw-race-2526.html",
+  "url": "https://www.biathlonworld.com/competitions/world-cup/events/x/bt2526swrlcp01/race/x/bt2526swrlcp01smsp",
+  "status": 200,
+  "bytes": 192711
+ },
+ {
+  "file": "bw-cal-2526.html",
+  "url": "https://www.biathlonworld.com/calendar?CupLevel=1&SeasonId=2526",
+  "status": 200,
+  "bytes": 193381
+ },
+ {
+  "file": "fis-ics-2026.ics",
+  "url": "https://www.fis-ski.com/DB/services/public/icalendar-feed-fis-events.html?seasoncode=2026&sectorcode=AL&categorycode=WC",
+  "status": 404,
+  "error": "HTTP Error 404: Not Found"
+ }
+]
