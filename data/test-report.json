@@ -1,0 +1,65 @@
+[
+ {
+  "ok": true,
+  "status": 200,
+  "bytes": 9603,
+  "type": "application/json; charset=utf-8",
+  "cors_header": null,
+  "ms": 389,
+  "name": "IBU Saisons",
+  "url": "https://biathlonresults.com/modules/sportapi/api/Seasons",
+  "sample": "[{\"SeasonId\":\"2930\",\"Description\":\"2029/2030\",\"SortOrder\":152,\"IsCurrent\":false,\"IsCurrentResults\":false,\"IsCurrentScheduled\":false},{\"SeasonId\":\"2829\",\"Description\":\"2028/2029\",\"SortOrder\":151,\"IsCurrent\":false,\"IsCurrentResults\":false,\"IsCurrentScheduled\":false},{\"SeasonId\":\"2728\",\"Description\":\"2027/2028\",\"SortOrder\":150,\"IsCurrent\":false,\"IsCurrentResults\":false,\"IsCurrentScheduled\":false},{\"S"
+ },
+ {
+  "ok": false,
+  "status": 401,
+  "error": "HTTP Error 401: Unauthorized",
+  "name": "IBU Events 2026/27 (Weltcup)",
+  "url": "https://biathlonresults.com/modules/sportapi/api/Events?SeasonId=2627&Level=1"
+ },
+ {
+  "ok": false,
+  "status": 401,
+  "error": "HTTP Error 401: Unauthorized",
+  "name": "IBU Events 2025/26 (Weltcup)",
+  "url": "https://biathlonresults.com/modules/sportapi/api/Events?SeasonId=2526&Level=1"
+ },
+ {
+  "ok": true,
+  "status": 200,
+  "bytes": 1320327,
+  "type": "text/html; charset=UTF-8",
+  "cors_header": "https://www.fis-ski.com",
+  "ms": 912,
+  "name": "FIS Kalenderseite Alpin",
+  "url": "https://www.fis-ski.com/DB/alpine-skiing/calendar-results.html",
+  "sample": "<!DOCTYPE html>\n<html lang=\"en\">\n    <head>\n<base href=\"https://www.fis-ski.com/DB/\" />\n<title>FIS | Calendar &amp; Results - Alpine Skiing</title>\n<meta name=\"robots\" content=\"index,follow\">\n\n        <meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no\">\n<meta http-equiv=\"X-UA-Compatible\" content=\"ie=edge\">\n<meta name=\"go",
+  "ics_links_found": [
+   "https://www.fis-ski.com/DB/alpine-skiing/calendar-results.html#calendar",
+   "https://www.fis-ski.com/DB/alpine-skiing/calendar-results.html#download-white",
+   "https://www.fis-ski.com/DB/alpine-skiing/calendar-results.html#filter",
+   "https://www.fis-ski.com/DB/alpine-skiing/calendar-results.html?noselection=true&amp;mi=menu-calendar",
+   "https://www.fis-ski.com/DB/alpine-skiing/calendar-results.html?noselection=true\\u0026mi=menu-calendar",
+   "https://www.fis-ski.com/DB/cross-country/calendar-results.html?noselection=true\\u0026mi=menu-calendar",
+   "https://www.fis-ski.com/DB/freeride/calendar-results.html",
+   "https://www.fis-ski.com/DB/freestyle-freeski/freeski/calendar-results.html?noselection=true\\u0026disciplinecode=HP,BA,SS,ST\\u0026mi=menu-calendar",
+   "https://www.fis-ski.com/DB/freestyle-freeski/moguls-aerials/calendar-results.html?noselection=true\\u0026disciplinecode=AE,MO,DM,AET,A\\u0026mi=menu-calendar",
+   "https://www.fis-ski.com/DB/freestyle-freeski/ski-cross/calendar-results.html?noselection=true\\u0026disciplinecode=SX\\u0026mi=menu-calendar",
+   "https://www.fis-ski.com/DB/general/calendar-results.html",
+   "https://www.fis-ski.com/DB/grass-skiing/calendar-results.html?noselection=true\\u0026mi=menu-calendar",
+   "https://www.fis-ski.com/DB/masters/calendar-results.html?noselection=true\\u0026mi=menu-calendar",
+   "https://www.fis-ski.com/DB/nordic-combined/calendar-results.html?noselection=true\\u0026mi=menu-calendar",
+   "https://www.fis-ski.com/DB/para-snowsports/para-alpine/calendar-results.html?noselection=true\\u0026mi=menu-calendar"
+  ]
+ },
+ {
+  "ok": true,
+  "status": 200,
+  "bytes": 186098,
+  "type": "application/pdf",
+  "cors_header": null,
+  "ms": 554,
+  "name": "FIS Kalender-PDF Herren (Stichprobe)",
+  "url": "https://assets.fis-ski.com/f/252177/x/dbc6f072ae/2627men_13-01-2026.pdf"
+ }
+]
