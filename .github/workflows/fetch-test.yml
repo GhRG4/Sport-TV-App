@@ -1,0 +1,19 @@
+name: Datenabruf-Test
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Abruf ausführen
+        run: python3 scripts/fetch_test.py
+      - name: Bericht speichern
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/test-report.json
+          git commit -m "Testbericht" || echo "Keine Änderung"
+          git push
+          
