@@ -1,0 +1,42 @@
+[
+ {
+  "file": "fis-ics-wc.ics",
+  "url": "https://www.fis-ski.com/DB/services/public/icalendar-feed-fis-events.html?seasoncode=2027&sectorcode=AL&categorycode=WC",
+  "status": 200,
+  "bytes": 62214,
+  "type": "text/calendar;charset=UTF-8",
+  "ms": 133
+ },
+ {
+  "file": "fis-ics-event.ics",
+  "url": "https://www.fis-ski.com/DB/services/public/icalendar-feed-fis-events.html?seasoncode=2027&sectorcode=AL&eventid=62771",
+  "status": 200,
+  "bytes": 3127,
+  "type": "text/calendar;charset=UTF-8",
+  "ms": 228
+ },
+ {
+  "file": "fis-event-details.html",
+  "url": "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=AL&eventid=62771&seasoncode=2027",
+  "status": 200,
+  "bytes": 242289,
+  "type": "text/html; charset=UTF-8",
+  "ms": 707
+ },
+ {
+  "file": "bw-calendar.html",
+  "url": "https://www.biathlonworld.com/calendar?CupLevel=1",
+  "status": 200,
+  "bytes": 192967,
+  "type": "text/html; charset=utf-8",
+  "ms": 799
+ },
+ {
+  "file": "snow-biathlon.html",
+  "url": "https://www.snow-online.com/skimag/ibu-world-cup-biathlon-schedule-dates-and-venues.htm",
+  "status": 200,
+  "bytes": 187710,
+  "type": "text/html; charset=UTF-8",
+  "ms": 544
+ }
+]
