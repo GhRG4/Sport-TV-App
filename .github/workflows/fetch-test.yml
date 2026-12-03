@@ -8,12 +8,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Abruf ausführen
-        run: python3 scripts/fetch_test2.py
+        run: python3 scripts/fetch_test3.py
       - name: Ergebnisse speichern
         run: |
           git config user.name "github-actions"
           git config user.email "actions@users.noreply.github.com"
           git add data
-          git commit -m "Testbericht 2" || echo "Keine Änderung"
+          git commit -m "Testbericht 3" || echo "Keine Änderung"
           git push
           
