@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Schnittstellen-Test</title>
+<style>
+:root{--bg:#f6f7f9;--fg:#14181f;--mut:#5b6573;--card:#fff;--bd:#d9dee5;--ok:#0a7d3c;--bad:#b3261e;--wait:#8a6d00;--acc:#1457c4}
+@media (prefers-color-scheme:dark){:root{--bg:#10141a;--fg:#e8ecf2;--mut:#9aa5b4;--card:#1a2029;--bd:#2c3542;--ok:#4cc27f;--bad:#ff8a80;--wait:#e6c24a;--acc:#7aa8ff}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.4 system-ui,sans-serif}
+body{padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(16px + env(safe-area-inset-bottom,0px))}
+h1{font-size:18px;margin:0 0 4px}
+p{margin:0 0 10px;color:var(--mut);font-size:13px}
+.t{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:10px;margin-bottom:8px}
+.t b{display:block}
+.u{font-size:11px;color:var(--mut);word-break:break-all}
+.s{margin-top:4px;font-weight:600}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.wait{color:var(--wait)}
+.d{font-size:12px;color:var(--mut);margin-top:2px;word-break:break-word}
+input{width:100%;padding:8px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--fg);font-size:14px;margin:4px 0}
+button{padding:10px 14px;border:0;border-radius:8px;background:var(--acc);color:#fff;font-size:15px;font-weight:600;margin:4px 6px 4px 0}
+button.g{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+textarea{width:100%;height:120px;font-size:12px;background:var(--card);color:var(--fg);border:1px solid var(--bd);border-radius:6px}
+</style>
+</head>
+<body>
+<h1>Schnittstellen-Test</h1>
+<p>Prüft, ob dein Browser die Daten direkt abrufen darf (CORS). Optional unten eigene Werte eintragen.</p>
+
+<label class="u">FIS-Kalenderlink (.ics, optional – auf fis-ski.com bei „Copy URL“ kopieren)</label>
+<input id="fis" placeholder="https://…">
+<label class="u">TMDB-Schlüssel (optional, v3 API-Key)</label>
+<input id="tmdb" placeholder="Schlüssel">
+<button id="go">Test starten</button><button class="g" id="cp">Ergebnis kopieren</button>
+
+<div id="list" style="margin-top:8px"></div>
+<textarea id="out" readonly placeholder="Ergebnis erscheint hier"></textarea>
+
+<script>
+const T = () => [
+ {n:"TVmaze: Serien-Suche", u:"https://api.tvmaze.com/search/shows?q=tatort", f:j=>Array.isArray(j)?j.length+" Treffer":"unerwartetes Format"},
+ {n:"TVmaze: Streaming-Plan DE", u:"https://api.tvmaze.com/schedule/web?country=DE", f:j=>Array.isArray(j)?j.length+" Einträge":"unerwartetes Format"},
+ {n:"IBU Biathlon: Events 2026/27", u:"https://biathlonresults.com/modules/sportapi/api/Events?SeasonId=2627&Level=1", f:j=>Array.isArray(j)?j.length+" Events"+(j[0]?", z. B. "+(j[0].Description||j[0].ShortDescription||""):""):"Format: "+Object.keys(j).join(",")},
+ {n:"IBU Biathlon: Saisons", u:"https://biathlonresults.com/modules/sportapi/api/Seasons", f:j=>Array.isArray(j)?j.length+" Saisons":"unerwartetes Format"},
+ {n:"FIS: Kalenderseite", u:"https://www.fis-ski.com/DB/para-snowsports/para-alpine/calendar-results.html", txt:1},
+ ...(document.getElementById("fis").value.trim()?[{n:"FIS: dein ICS-Link", u:document.getElementById("fis").value.trim(), txt:1}]:[]),
+ ...(document.getElementById("tmdb").value.trim()?[{n:"TMDB: beliebte Serien", u:"https://api.themoviedb.org/3/tv/popular?language=de-DE&api_key="+encodeURIComponent(document.getElementById("tmdb").value.trim()), f:j=>j.results?j.results.length+" Treffer":"Fehler: "+(j.status_message||"?"), hide:1}]:[])
+];
+const list=document.getElementById("list"),out=document.getElementById("out");
+document.getElementById("go").onclick=async()=>{
+ list.innerHTML="";out.value="";
+ const res=[];
+ for(const t of T()){
+  const d=document.createElement("div");d.className="t";
+  d.innerHTML='<b></b><div class="u"></div><div class="s wait">läuft…</div><div class="d"></div>';
+  d.querySelector("b").textContent=t.n;
+  d.querySelector(".u").textContent=t.hide?t.u.replace(/api_key=.*/,"api_key=…"):t.u;
+  list.appendChild(d);
+  const s=d.querySelector(".s"),dd=d.querySelector(".d");
+  let line;
+  try{
+   const r=await fetch(t.u);
+   const body=await r.text();
+   let info="";
+   if(t.txt){info=body.slice(0,60).replace(/\s+/g," ")}
+   else{try{info=t.f(JSON.parse(body))}catch(e){info="keine gültige JSON-Antwort: "+body.slice(0,50)}}
+   s.className="s "+(r.ok?"ok":"bad");s.textContent=(r.ok?"Erlaubt, ":"Erreichbar, aber ")+"HTTP "+r.status;
+   dd.textContent=info;
+   line=t.n+": "+(r.ok?"OK":"HTTP "+r.status)+" | "+info;
+  }catch(e){
+   s.className="s bad";s.textContent="Blockiert oder nicht erreichbar";
+   dd.textContent=String(e.message||e);
+   line=t.n+": BLOCKIERT/FEHLER | "+(e.message||e);
+  }
+  res.push(line);
+ }
+ out.value=res.join("\n");
+};
+document.getElementById("cp").onclick=async()=>{
+ out.select();
+ try{await navigator.clipboard.writeText(out.value)}catch(e){document.execCommand("copy")}
+};
+</script>
+</body>
+</html>
