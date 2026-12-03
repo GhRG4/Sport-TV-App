@@ -1,0 +1,100 @@
+[
+ {
+  "status": 401,
+  "error": "HTTP Error 401: Unauthorized",
+  "body": "",
+  "url": "https://biathlonresults.com/modules/sportapi/api/Events?SeasonId=2627&Level=1",
+  "headers": "plain"
+ },
+ {
+  "status": 401,
+  "error": "HTTP Error 401: Unauthorized",
+  "body": "",
+  "url": "https://biathlonresults.com/modules/sportapi/api/Events?SeasonId=2627&Level=1",
+  "headers": "browser"
+ },
+ {
+  "status": 401,
+  "error": "HTTP Error 401: Unauthorized",
+  "body": "",
+  "url": "https://biathlonresults.com/modules/sportapi/api/events?SeasonId=2627&Level=1",
+  "headers": "plain"
+ },
+ {
+  "status": 401,
+  "error": "HTTP Error 401: Unauthorized",
+  "body": "",
+  "url": "https://biathlonresults.com/modules/sportapi/api/events?SeasonId=2627&Level=1",
+  "headers": "browser"
+ },
+ {
+  "status": 401,
+  "error": "HTTP Error 401: Unauthorized",
+  "body": "",
+  "url": "https://www.biathlonresults.com/modules/sportapi/api/Events?SeasonId=2627&Level=1",
+  "headers": "plain"
+ },
+ {
+  "status": 401,
+  "error": "HTTP Error 401: Unauthorized",
+  "body": "",
+  "url": "https://www.biathlonresults.com/modules/sportapi/api/Events?SeasonId=2627&Level=1",
+  "headers": "browser"
+ },
+ {
+  "status": 401,
+  "error": "HTTP Error 401: Unauthorized",
+  "body": "",
+  "url": "https://biathlonresults.com/modules/sportapi/api/Events?SeasonId=2526&Level=1",
+  "headers": "plain"
+ },
+ {
+  "status": 401,
+  "error": "HTTP Error 401: Unauthorized",
+  "body": "",
+  "url": "https://biathlonresults.com/modules/sportapi/api/Events?SeasonId=2526&Level=1",
+  "headers": "browser"
+ },
+ {
+  "status": 401,
+  "error": "HTTP Error 401: Unauthorized",
+  "body": "",
+  "url": "https://biathlonresults.com/modules/sportapi/api/CupResults?CupId=BT2526SWRLCP__SWTS",
+  "headers": "plain"
+ },
+ {
+  "status": 401,
+  "error": "HTTP Error 401: Unauthorized",
+  "body": "",
+  "url": "https://biathlonresults.com/modules/sportapi/api/CupResults?CupId=BT2526SWRLCP__SWTS",
+  "headers": "browser"
+ },
+ {
+  "status": 401,
+  "error": "HTTP Error 401: Unauthorized",
+  "body": "",
+  "url": "https://biathlonresults.com/modules/sportapi/api/Athletes?FamilyName=boe&GivenName=",
+  "headers": "plain"
+ },
+ {
+  "status": 401,
+  "error": "HTTP Error 401: Unauthorized",
+  "body": "",
+  "url": "https://biathlonresults.com/modules/sportapi/api/Athletes?FamilyName=boe&GivenName=",
+  "headers": "browser"
+ },
+ {
+  "status": 200,
+  "bytes": 1320327,
+  "ms": 990,
+  "url": "https://www.fis-ski.com/DB/alpine-skiing/calendar-results.html",
+  "saved_as": "fis-alpine.html"
+ },
+ {
+  "status": 200,
+  "bytes": 459414,
+  "ms": 704,
+  "url": "https://www.fis-ski.com/DB/alpine-skiing/calendar-results.html?sectorcode=AL&seasoncode=2027&categorycode=WC",
+  "saved_as": "fis-alpine-wc.html"
+ }
+]
