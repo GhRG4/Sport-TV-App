@@ -1,0 +1,304 @@
+#!/usr/bin/env python3
+"""Holt Wintersport-Daten (Ski alpin: FIS, Biathlon: biathlonworld.com)
+und schreibt data/alpine.json und data/biathlon.json."""
+import json, os, re, sys, time, urllib.request, urllib.error
+from datetime import datetime, timezone, timedelta
+
+UA = {
+    "User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36",
+    "Accept": "*/*",
+    "Accept-Language": "en;q=0.9",
+}
+FIS = "https://www.fis-ski.com/DB"
+BW = "https://www.biathlonworld.com"
+DATA = "data"
+MAX_RESULT_FETCHES = 12
+
+
+def fetch(url, tries=3):
+    last = None
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=40) as r:
+                return r.read().decode("utf-8", "replace")
+        except Exception as e:
+            last = e
+            time.sleep(2 * (i + 1))
+    raise RuntimeError("Abruf fehlgeschlagen: %s (%s)" % (url, last))
+
+
+def now_utc():
+    return datetime.now(timezone.utc)
+
+
+def iso(dt):
+    return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def load(name):
+    try:
+        with open(os.path.join(DATA, name), encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return None
+
+
+def save_if_changed(name, payload):
+    """Schreibt nur bei inhaltlicher Änderung (Zeitstempel zählt nicht)."""
+    old = load(name)
+    if old:
+        a = {k: v for k, v in old.items() if k != "updated"}
+        if a == payload:
+            print(name, "unverändert")
+            return False
+    out = dict(payload)
+    out["updated"] = iso(now_utc())
+    os.makedirs(DATA, exist_ok=True)
+    with open(os.path.join(DATA, name), "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+    print(name, "geschrieben")
+    return True
+
+
+# ---------------------------------------------------------------- Ski alpin
+DISC = {"Slalom": "SL", "Giant Slalom": "GS", "Super G": "SG", "Downhill": "DH",
+        "Alpine Combined": "AC", "Parallel": "PAR", "Parallel Giant Slalom": "PGS",
+        "Parallel Slalom": "PSL", "Team Event": "TE"}
+
+
+def season_code(now):
+    return now.year + 1 if now.month >= 7 else now.year
+
+
+def parse_ics(text):
+    text = text.replace("\r\n ", "").replace("\n ", "").replace("\r\n", "\n")
+    races = []
+    for block in text.split("BEGIN:VEVENT")[1:]:
+        block = block.split("END:VEVENT")[0]
+        def g(key):
+            m = re.search(r"^%s[^:\n]*:(.*)$" % key, block, re.M)
+            return m.group(1).strip() if m else ""
+        uid = g("UID")
+        m = re.match(r"AL(\d+)", uid)
+        if not m:
+            continue
+        rid = m.group(1)
+        ds = g("DTSTART")
+        try:
+            start = datetime.strptime(ds, "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+        desc = g("DESCRIPTION").replace("\\n", "\n").replace("\\,", ",")
+        head = desc.split("Category:")[0].strip()
+        status = "scheduled"
+        low = head.lower()
+        if "cancel" in low:
+            status = "cancelled"
+        elif "postpone" in low:
+            status = "postponed"
+        elif "reschedul" in low or "moved" in low:
+            status = "changed"
+        gm = re.search(r"Gender:\s*(Men|Women)", desc)
+        gender = {"Men": "M", "Women": "W"}.get(gm.group(1)) if gm else None
+        em = re.search(r"Event:\s*([^\n\\]+)", desc)
+        disc_long = em.group(1).strip() if em else ""
+        sm = re.match(r"(.*?)\s*\(([A-Z]{3})\)", g("SUMMARY"))
+        place = sm.group(1).strip() if sm else g("LOCATION")
+        country = sm.group(2) if sm else ""
+        runs = re.findall(r"Run (\d) loc:\s*(\d{1,2}:\d{2})", desc)
+        races.append({
+            "id": "AL" + rid, "raceId": rid, "sport": "alpine", "gender": gender,
+            "discipline": DISC.get(disc_long, disc_long), "disciplineName": disc_long,
+            "place": place, "country": country, "start": iso(start),
+            "localRuns": ["%s: %s" % (a, b) for a, b in runs],
+            "status": status, "note": head if status != "scheduled" else "",
+            "resultsUrl": "%s/general/results.html?sectorcode=AL&raceid=%s" % (FIS, rid),
+            "results": None, "tv": None,
+        })
+    return races
+
+
+def strip_tags(s):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", s)).strip()
+
+
+def parse_results(html, top=10, extra_nation="GER"):
+    rows = re.findall(r'<a[^>]*class="table-row"[^>]*athlete-biography[^>]*>.*?</a>', html, re.S)
+    out = []
+    for r in rows:
+        divs = re.findall(r'<div class="(?:g-lg|pr-1 g-lg)[^"]*"[^>]*>(.*?)</div>', r, re.S)
+        rank_m = re.search(r'justify-right pr-1 bold">\s*(\d+)\s*<', r)
+        if not rank_m:
+            continue  # nicht klassiert (DNF/DNS/ausgeschieden)
+        name_m = re.search(r'athlete-name">\s*(.*?)\s*</div>', r, re.S)
+        nat_m = re.search(r'country__name-short">([A-Z]{3})<', r)
+        bib_m = re.search(r'justify-center hidden-sm-down gray">\s*(\d+)\s*<', r)
+        if not (name_m and nat_m):
+            continue
+        after = r.split('country__name-short">', 1)[1]
+        cells = [strip_tags(c) for c in re.findall(r'<div class="g-lg-2[^"]*"[^>]*>(.*?)</div>', after, re.S)]
+        cells = [c for c in cells if c]
+        dedup = []
+        for c in cells:
+            if not dedup or dedup[-1] != c:
+                dedup.append(c)
+        points = None
+        if dedup and re.fullmatch(r"\d+", dedup[-1]):
+            points = int(dedup.pop())
+        if dedup and re.fullmatch(r"\d+\.\d\d", dedup[-1]):
+            dedup.pop()  # FIS-Rennpunkte, nicht angezeigt
+        rank = int(rank_m.group(1))
+        diff = None
+        if rank > 1 and dedup and dedup[-1].startswith("+"):
+            diff = dedup.pop()
+        total = dedup.pop() if dedup else None
+        out.append({"rank": rank, "bib": int(bib_m.group(1)) if bib_m else None,
+                    "name": strip_tags(name_m.group(1)), "nation": nat_m.group(1),
+                    "time": total, "diff": diff, "points": points})
+    keep = [x for x in out if x["rank"] <= top or x["nation"] == extra_nation]
+    return keep, len(out)
+
+
+def update_alpine():
+    now = now_utc()
+    sc = season_code(now)
+    ics = fetch("%s/services/public/icalendar-feed-fis-events.html?seasoncode=%d&sectorcode=AL&categorycode=WC" % (FIS, sc))
+    new = parse_ics(ics)
+    if not new:
+        raise RuntimeError("Alpin: keine Rennen im Kalender gefunden")
+    old = load("alpine.json") or {}
+    old_races = {r["id"]: r for r in old.get("races", [])}
+    races = {}
+    for r in new:
+        prev = old_races.get(r["id"])
+        if prev:
+            r["results"] = prev.get("results")
+            r["resultsCount"] = prev.get("resultsCount")
+            r["resultsFinal"] = prev.get("resultsFinal", False)
+            r["resultTries"] = prev.get("resultTries", 0)
+        races[r["id"]] = r
+    # Rennen, die früher im Kalender standen und jetzt fehlen
+    for rid, prev in old_races.items():
+        if rid not in races:
+            prev = dict(prev)
+            if prev.get("status") != "finished":
+                prev["status"] = "removed"
+                prev["note"] = "Nicht mehr im FIS-Kalender"
+            races[rid] = prev
+    # Ergebnisse nachladen
+    fetched = 0
+    for r in sorted(races.values(), key=lambda x: x["start"]):
+        if r["status"] in ("cancelled", "removed", "postponed"):
+            continue
+        start = datetime.strptime(r["start"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        if now < start + timedelta(hours=3):
+            continue
+        if r.get("resultsFinal"):
+            continue
+        if not r.get("results") and r.get("resultTries", 0) >= 3 and now > start + timedelta(days=7):
+            continue
+        recent = now < start + timedelta(hours=48)
+        if r.get("results") and not recent:
+            r["resultsFinal"] = True
+            continue
+        if fetched >= MAX_RESULT_FETCHES:
+            break
+        fetched += 1
+        try:
+            html = fetch("%s/general/results.html?sectorcode=AL&raceid=%s&seasoncode=%d" % (FIS, r["raceId"], sc))
+            res, total = parse_results(html)
+            if res:
+                r["results"], r["resultsCount"] = res, total
+                r["status"] = "finished"
+            else:
+                r["resultTries"] = r.get("resultTries", 0) + 1
+        except Exception as e:
+            print("Ergebnisse", r["id"], "Fehler:", e)
+    payload = {"sport": "alpine", "season": "%d/%02d" % (sc - 1, sc % 100),
+               "races": sorted(races.values(), key=lambda x: x["start"])}
+    save_if_changed("alpine.json", payload)
+    return len(new)
+
+
+# ---------------------------------------------------------------- Biathlon
+BT_DISC = {"SP": "Sprint", "PU": "Verfolgung", "IN": "Einzel", "MS": "Massenstart",
+           "RL": "Staffel", "SR": "Single-Mixed-Staffel", "MX": "Mixed-Staffel"}
+BT_SCHEDULE = {"CANCELLED": "cancelled", "POSTPONED": "postponed", "DELAYED": "changed"}
+
+
+def parse_biathlon(html):
+    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', html, re.S)
+    if not m:
+        raise RuntimeError("Biathlon: eingebettete Daten nicht gefunden")
+    props = json.loads(m.group(1))["props"]["pageProps"]
+    events = props.get("eventInitialState", {}).get("events", [])
+    comps = props.get("competitionsInitialState") or []
+    races = [c for c in comps if isinstance(c, dict) and c.get("RaceId")]
+    return events, races
+
+
+def update_biathlon():
+    now = now_utc()
+    html = fetch(BW + "/calendar?CupLevel=1")
+    events, races = parse_biathlon(html)
+    if not events:
+        raise RuntimeError("Biathlon: keine Events gefunden")
+    old = load("biathlon.json") or {}
+    ev_map = {e["id"]: e for e in old.get("events", [])}
+    for e in events:
+        if e.get("Level") != 1:
+            continue
+        ev_map[e["EventId"]] = {
+            "id": e["EventId"], "place": e.get("ShortDescription") or e.get("Organizer"),
+            "country": e.get("Nat"), "name": e.get("Description"),
+            "start": e.get("StartDate"), "end": e.get("EndDate"),
+            "firstRace": e.get("FirstCompetitionDate"),
+            "status": (e.get("EventStatus") or "").strip(), "notes": e.get("Notes"),
+        }
+    race_map = {r["id"]: r for r in old.get("races", [])}
+    for c in races:
+        rid = c["RaceId"]
+        eid = rid[:14]
+        ev = ev_map.get(eid, {})
+        sched = (c.get("ScheduleStatus") or "").upper()
+        resst = (c.get("ResultStatus") or "").upper()
+        status = BT_SCHEDULE.get(sched, "scheduled")
+        if status == "scheduled" and resst in ("OFFICIAL", "FINAL", "UNOFFICIAL", "RESULTS", "COMPLETE", "COMPLETED"):
+            status = "finished"
+        if status == "scheduled" and c.get("IsLive"):
+            status = "live"
+        cat = c.get("catId")
+        race_map[rid] = {
+            "id": rid, "sport": "biathlon",
+            "gender": {"SW": "W", "SM": "M"}.get(cat),
+            "discipline": BT_DISC.get(c.get("DisciplineId"), c.get("DisciplineId")),
+            "disciplineName": c.get("Description"), "place": ev.get("place"),
+            "country": ev.get("country"), "venue": c.get("Location"),
+            "start": c.get("StartTime"), "eventId": eid,
+            "status": status, "scheduleStatus": sched, "resultStatus": resst,
+            "note": "", "resultsUrl": "%s/competitions/world-cup/events/x/%s/race/x/%s" % (BW, eid.lower(), rid.lower()),
+            "results": None, "tv": None,
+        }
+    payload = {"sport": "biathlon", "season": events[0].get("SeasonId"),
+               "events": sorted(ev_map.values(), key=lambda x: x.get("start") or ""),
+               "races": sorted(race_map.values(), key=lambda x: x.get("start") or "")}
+    save_if_changed("biathlon.json", payload)
+    return len(events), len(races)
+
+
+def main():
+    errors = 0
+    for name, fn in (("Alpin", update_alpine), ("Biathlon", update_biathlon)):
+        try:
+            print(name, "OK:", fn())
+        except Exception as e:
+            errors += 1
+            print(name, "FEHLER:", e)
+    # Nur wenn beide Quellen ausfallen, den Lauf als fehlgeschlagen markieren
+    sys.exit(1 if errors == 2 else 0)
+
+
+if __name__ == "__main__":
+    main()
+      
