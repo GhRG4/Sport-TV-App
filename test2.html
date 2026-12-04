@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Test 2: Push und Aktualisieren</title>
+<style>
+:root{--bg:#f6f7f9;--fg:#14181f;--mut:#5b6573;--card:#fff;--bd:#d9dee5;--acc:#1457c4}
+@media (prefers-color-scheme:dark){:root{--bg:#10141a;--fg:#e8ecf2;--mut:#9aa5b4;--card:#1a2029;--bd:#2c3542;--acc:#7aa8ff}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.4 system-ui,sans-serif}
+body{padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(20px + env(safe-area-inset-bottom,0px))}
+h1{font-size:18px;margin:0 0 6px}h2{font-size:16px;margin:0 0 6px}
+p,li{color:var(--mut);font-size:13px;margin:4px 0}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px;margin-bottom:12px}
+input{width:100%;padding:9px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--fg);font-size:14px;margin:4px 0}
+button{padding:10px 12px;border:0;border-radius:8px;background:var(--acc);color:#fff;font-size:14px;font-weight:600;margin:4px 6px 4px 0}
+button.g{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+code{background:var(--bg);padding:2px 5px;border-radius:4px;word-break:break-all}
+textarea{width:100%;height:170px;font-size:12px;background:var(--card);color:var(--fg);border:1px solid var(--bd);border-radius:6px}
+</style>
+</head>
+<body>
+<h1>Test 2</h1>
+
+<div class="c">
+<h2>A) Push-Nachricht über ntfy.sh</h2>
+<p>1. Installiere die App <b>ntfy</b> (Play Store), tippe auf „+“ und abonniere dieses Thema auf dem Standard-Server ntfy.sh:</p>
+<p><code id="topic"></code></p>
+<button id="a1">1. Sofort-Nachricht</button>
+<button id="a2">2. Nachricht in 60 Sek. planen</button>
+<button id="a3" class="g">3. Geplante Nachricht löschen</button>
+<button id="a4" class="g">Geplante anzeigen</button>
+</div>
+
+<div class="c">
+<h2>B) Aktualisierung aus dem Browser starten</h2>
+<p>Token wird nur für diesen Test benutzt und nicht gespeichert.</p>
+<input id="repo" value="GhRG4/Sport-TV-App" autocapitalize="off">
+<input id="tok" type="password" placeholder="GitHub-Token (github_pat_…)" autocomplete="off">
+<button id="b1">1. Verbindung prüfen</button>
+<button id="b2" class="g">2. „Daten aktualisieren“ starten</button>
+</div>
+
+<button id="cp" class="g">Ergebnis kopieren</button>
+<textarea id="log" readonly placeholder="Ergebnis erscheint hier"></textarea>
+
+<script>
+const $=id=>document.getElementById(id);
+let topic=null;try{topic=localStorage.getItem('ntfyTopic')}catch(e){}
+if(!topic){topic='sporttest-'+Array.from(crypto.getRandomValues(new Uint8Array(8))).map(b=>b.toString(36).padStart(2,'0')).join('');try{localStorage.setItem('ntfyTopic',topic)}catch(e){}}
+$('topic').textContent=topic;
+const log=m=>{$('log').value+=m+'\n';$('log').scrollTop=1e9};
+let lastId=null;
+async function pub(body){
+  const r=await fetch('https://ntfy.sh/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({topic},body))});
+  const t=await r.text();return {r,t};
+}
+async function listSched(){
+  const r=await fetch('https://ntfy.sh/'+topic+'/json?poll=1&scheduled=1');
+  const t=await r.text();
+  const msgs=t.split('\n').filter(Boolean).map(x=>{try{return JSON.parse(x)}catch(e){return null}}).filter(Boolean);
+  return {status:r.status,msgs};
+}
+$('a1').onclick=async()=>{try{const {r,t}=await pub({title:'Test Sport-App',message:'Sofort-Nachricht'});log('A1 sofort: HTTP '+r.status+' '+t.slice(0,120))}catch(e){log('A1 FEHLER (CORS?): '+e.message)}};
+$('a2').onclick=async()=>{try{const {r,t}=await pub({title:'Test geplant',message:'Diese Nachricht war für +60 s geplant',delay:'60s'});
+  log('A2 geplant: HTTP '+r.status+' '+t.slice(0,160));try{lastId=JSON.parse(t).id}catch(e){}
+  const l=await listSched();log('   geplante Nachrichten: '+l.msgs.length+' (HTTP '+l.status+')')}catch(e){log('A2 FEHLER: '+e.message)}};
+$('a4').onclick=async()=>{try{const l=await listSched();log('Geplant: '+l.msgs.length+' '+l.msgs.map(m=>m.id).join(','))}catch(e){log('FEHLER: '+e.message)}};
+$('a3').onclick=async()=>{try{
+  if(!lastId){log('Erst „2. planen“ ausführen.');return}
+  const r=await fetch('https://ntfy.sh/'+topic+'/'+lastId,{method:'DELETE'});
+  log('A3 DELETE '+lastId+': HTTP '+r.status+' '+(await r.text()).slice(0,120));
+  const l=await listSched();log('   danach geplant: '+l.msgs.length)}catch(e){log('A3 FEHLER: '+e.message)}};
+
+const gh=(path,opt={})=>fetch('https://api.github.com/repos/'+$('repo').value.trim()+path,Object.assign({headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+$('tok').value.trim(),'X-GitHub-Api-Version':'2022-11-28'}},opt));
+$('b1').onclick=async()=>{try{const r=await gh('/actions/workflows');const j=await r.json();
+  log('B1 Workflows: HTTP '+r.status+' '+(j.workflows?j.workflows.map(w=>w.path).join(', '):(j.message||'')))}catch(e){log('B1 FEHLER (CORS?): '+e.message)}};
+$('b2').onclick=async()=>{try{
+  const r=await gh('/actions/workflows/update.yml/dispatches',{method:'POST',body:JSON.stringify({ref:'main'})});
+  log('B2 Start: HTTP '+r.status+(r.status===204?' (gestartet)':' '+(await r.text()).slice(0,160)))}catch(e){log('B2 FEHLER: '+e.message)}};
+$('cp').onclick=async()=>{const t=$('log');t.select();try{await navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy')}};
+</script>
+</body>
+</html>
