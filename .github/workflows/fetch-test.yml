@@ -7,13 +7,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Abruf ausführen
-        run: python3 scripts/fetch_test4.py
+      - name: Neuestes Testskript ausführen
+        run: |
+          S=$(ls scripts | grep '^fetch_test' | sort -V | tail -n 1)
+          echo "Starte $S"
+          python3 scripts/$S
       - name: Ergebnisse speichern
         run: |
           git config user.name "github-actions"
           git config user.email "actions@users.noreply.github.com"
           git add data
-          git commit -m "Testbericht 4" || echo "Keine Änderung"
+          git commit -m "Testbericht" || echo "Keine Änderung"
           git push
           
