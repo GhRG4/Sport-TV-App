@@ -160,6 +160,70 @@ def parse_results(html, top=10, extra_nation="GER"):
     return keep, len(out)
 
 
+TIME_RE = re.compile(r"^\d{1,2}:\d{2}\.\d{2}$|^\d{1,3}\.\d{2}$")
+
+
+def parse_results_full(html):
+    """Alle Starter: klassierte mit Laufzeiten, dazu nicht klassierte mit Hinweis."""
+    rows = re.findall(r'<a[^>]*class="table-row"[^>]*athlete-biography[^>]*>.*?</a>', html, re.S)
+    out = []
+    for r in rows:
+        name_m = re.search(r'athlete-name">\s*(.*?)\s*</div>', r, re.S)
+        nat_m = re.search(r'country__name-short">([A-Z]{3})<', r)
+        if not (name_m and nat_m):
+            continue
+        before, after = r.split('country__name-short">', 1)
+        year_m = re.findall(r">\s*((?:19|20)\d\d)\s*<", before)
+        rank_m = re.search(r'justify-right pr-1 bold">\s*(\d+)\s*<', r)
+        bib_m = re.search(r'justify-center hidden-sm-down gray">\s*(\d+)\s*<', r)
+        cells = [strip_tags(c) for c in re.findall(r'<div class="g-lg-2[^"]*"[^>]*>(.*?)</div>', after, re.S)]
+        cells = [c for c in cells if c]
+        dedup = []
+        for c in cells:
+            if not dedup or dedup[-1] != c:
+                dedup.append(c)
+        row = {"name": strip_tags(name_m.group(1)), "nation": nat_m.group(1),
+               "year": int(year_m[-1]) if year_m else None,
+               "bib": int(bib_m.group(1)) if bib_m else None,
+               "rank": int(rank_m.group(1)) if rank_m else None,
+               "runs": [], "time": None, "diff": None, "points": None, "status": None}
+        if row["rank"] is not None:
+            if dedup and re.fullmatch(r"\d+", dedup[-1]):
+                row["points"] = int(dedup.pop())
+            if dedup and re.fullmatch(r"\d+\.\d\d", dedup[-1]):
+                dedup.pop()
+            if row["rank"] > 1 and dedup and dedup[-1].startswith("+"):
+                row["diff"] = dedup.pop()
+            if dedup:
+                row["time"] = dedup.pop()
+                row["runs"] = dedup
+        else:
+            toks = [c for c in dedup if c]
+            if toks and all(TIME_RE.match(t) for t in toks):
+                row["runs"] = toks[:1]
+                row["status"] = "Lauf 2 nicht erreicht"
+            elif toks:
+                row["status"] = " ".join(toks)[:40]
+            else:
+                row["status"] = "ohne Wertung"
+        out.append(row)
+    return out
+
+
+def write_result_file(race_id, rows):
+    os.makedirs(os.path.join(DATA, 'results'), exist_ok=True)
+    path = os.path.join(DATA, 'results', race_id + '.json')
+    payload = {'id': race_id, 'rows': rows}
+    new = json.dumps(payload, ensure_ascii=False, separators=(',', ':'), sort_keys=True)
+    try:
+        if open(path, encoding='utf-8').read() == new:
+            return
+    except Exception:
+        pass
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write(new)
+
+
 def update_alpine():
     now = now_utc()
     sc = season_code(now)
@@ -177,6 +241,7 @@ def update_alpine():
             r["resultsCount"] = prev.get("resultsCount")
             r["resultsFinal"] = prev.get("resultsFinal", False)
             r["resultTries"] = prev.get("resultTries", 0)
+            r["hasFull"] = prev.get("hasFull", False)
         races[r["id"]] = r
     # Rennen, die früher im Kalender standen und jetzt fehlen
     for rid, prev in old_races.items():
@@ -194,12 +259,12 @@ def update_alpine():
         start = datetime.strptime(r["start"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
         if now < start + timedelta(hours=3):
             continue
-        if r.get("resultsFinal"):
+        if r.get("resultsFinal") and r.get("hasFull"):
             continue
         if not r.get("results") and r.get("resultTries", 0) >= 3 and now > start + timedelta(days=7):
             continue
         recent = now < start + timedelta(hours=48)
-        if r.get("results") and not recent:
+        if r.get("results") and not recent and r.get("hasFull"):
             r["resultsFinal"] = True
             continue
         if fetched >= MAX_RESULT_FETCHES:
@@ -211,6 +276,8 @@ def update_alpine():
             if res:
                 r["results"], r["resultsCount"] = res, total
                 r["status"] = "finished"
+                write_result_file(r["id"], parse_results_full(html))
+                r["hasFull"] = True
             else:
                 r["resultTries"] = r.get("resultTries", 0) + 1
         except Exception as e:
@@ -301,4 +368,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-      
+                  
