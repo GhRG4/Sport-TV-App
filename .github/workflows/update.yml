@@ -14,12 +14,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Daten holen
-        run: python3 scripts/update.py
+        run: |
+          mkdir -p data/results
+          python3 scripts/update.py
       - name: Änderungen speichern
         run: |
           git config user.name "github-actions"
           git config user.email "actions@users.noreply.github.com"
-          git add data/alpine.json data/biathlon.json
+          git add data/alpine.json data/biathlon.json data/results
           git commit -m "Daten aktualisiert" || echo "Keine Änderung"
           git pull --rebase
           git push
