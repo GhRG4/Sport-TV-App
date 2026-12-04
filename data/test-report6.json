@@ -1,0 +1,58 @@
+[
+ {
+  "file": "tv-tvmovie.html",
+  "url": "https://www.tvmovie.de/tv/wintersport-heute",
+  "status": 200,
+  "bytes": 145214,
+  "ms": 1122
+ },
+ {
+  "file": "tv-zdf-0612.html",
+  "url": "https://www.zdf.de/video/livestreams/wintersport-biathlon-ski-alpin-skispringen-liveticker-ergebnisse-zeitplan-livestream-100/live-livestream-wintersport-biathlon-skispringen-6-dezember-2026-100",
+  "status": 200,
+  "bytes": 236116,
+  "ms": 1218
+ },
+ {
+  "file": "tv-zdf-0412.html",
+  "url": "https://www.zdf.de/video/livestreams/wintersport-biathlon-ski-alpin-skispringen-liveticker-ergebnisse-zeitplan-livestream-100/live-livestream-wintersport-4-dezember-2026-biathlon-skispringen-langlauf-nordische-kombination-100",
+  "status": 200,
+  "bytes": 237571,
+  "ms": 962
+ },
+ {
+  "file": "tv-zdf-live.html",
+  "url": "https://www.zdfheute.de/sport/wintersport/video/live-livestream-wintersport-biathlon-skispringen-nordische-kombination-100.html",
+  "status": 200,
+  "bytes": 185877,
+  "ms": 1367
+ },
+ {
+  "file": "tv-joyn.html",
+  "url": "https://ran.joyn.de/sports/wintersport",
+  "status": 200,
+  "bytes": 623889,
+  "ms": 1950
+ },
+ {
+  "file": "tv-sportschau.html",
+  "url": "https://www.sportschau.de/wintersport",
+  "status": 200,
+  "bytes": 1106354,
+  "ms": 1458
+ },
+ {
+  "file": "tv-sportschau-live.html",
+  "url": "https://www.sportschau.de/live-und-ergebnisse",
+  "status": 200,
+  "bytes": 618712,
+  "ms": 1110
+ },
+ {
+  "file": "tv-web-wochenende.html",
+  "url": "https://web.de/magazine/sport/wintersport",
+  "status": 200,
+  "bytes": 309780,
+  "ms": 1880
+ }
+]
