@@ -1,0 +1,35 @@
+[
+ {
+  "file": "fis-results-131577.html",
+  "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=131577&seasoncode=2027",
+  "status": 200,
+  "bytes": 475908,
+  "type": "text/html; charset=UTF-8"
+ },
+ {
+  "file": "fis-results-131578.html",
+  "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=131578&seasoncode=2027",
+  "status": 200,
+  "bytes": 481709,
+  "type": "text/html; charset=UTF-8"
+ },
+ {
+  "file": "bw-next-event1.json",
+  "url": "https://www.biathlonworld.com/_next/data/build/calendar.json?CupLevel=1&EventId=BT2627SWRLCP01",
+  "status": 404,
+  "error": "HTTP Error 404: Not Found"
+ },
+ {
+  "file": "bw-next-event3.json",
+  "url": "https://www.biathlonworld.com/_next/data/build/calendar.json?CupLevel=1&EventId=BT2627SWRLCP03",
+  "status": 404,
+  "error": "HTTP Error 404: Not Found"
+ },
+ {
+  "file": "bresults-home.html",
+  "url": "https://www.biathlonresults.com/",
+  "status": 200,
+  "bytes": 6203,
+  "type": "text/html"
+ }
+]
