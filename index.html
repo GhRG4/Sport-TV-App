@@ -9,12 +9,12 @@
 <style>
 :root{
   --bg:#f4f6f9;--card:#fff;--fg:#121820;--mut:#5f6b7a;--line:#e3e8ee;--acc:#1b5fd1;--accfg:#fff;
-  --alp:#1b5fd1;--bia:#d9660b;--ok:#13803f;--bad:#c62828;--warn:#9a6b00;--live:#d32f2f;--hi:#eaf2ff;
+  --alp:#4aa8f0;--bia:#1a4fb4;--ok:#13803f;--bad:#c62828;--warn:#9a6b00;--live:#d32f2f;--hi:#eaf2ff;
   --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme:dark){:root{
   --bg:#0d1218;--card:#161d26;--fg:#e9eef5;--mut:#98a5b6;--line:#26303c;--acc:#6ea3ff;--accfg:#0b1320;
-  --alp:#6ea3ff;--bia:#ff9a4d;--ok:#4cc27f;--bad:#ff8a80;--warn:#e6c24a;--live:#ff6b6b;--hi:#17263c;
+  --alp:#8fd0ff;--bia:#4d7dff;--ok:#4cc27f;--bad:#ff8a80;--warn:#e6c24a;--live:#ff6b6b;--hi:#17263c;
 }}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -26,7 +26,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .bar h1{font-size:19px;margin:0;font-weight:700}
 .sub{font-size:12px;color:var(--mut)}
 .icb{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-size:20px;color:var(--mut)}
-.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--line);border-radius:10px;padding:2px;margin:6px 0}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--line);border-radius:10px;padding:2px;margin:6px 0}
 .seg button{padding:7px 0;border-radius:8px;font-weight:600;color:var(--mut)}
 .seg button.on{background:var(--card);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.15)}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}
@@ -79,6 +79,40 @@ h3{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)
 .menu button:last-child{border:0}
 .menu small{display:block;color:var(--mut);font-size:12px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + var(--safe-b));background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:999px;z-index:30;font-size:14px}
+.cal{padding:8px 8px 0}
+.cal .nav{display:flex;align-items:center;justify-content:space-between;padding:4px 6px}
+.cal .nav b{font-size:16px;text-transform:capitalize}
+.cal .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.cal .wd{text-align:center;font-size:11px;color:var(--mut);padding:4px 0}
+.cal .c{aspect-ratio:1/1.05;border-radius:10px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:5px;font-size:14px;border:1px solid transparent;position:relative}
+.cal .c.out{background:transparent;color:var(--mut);opacity:.55}
+.cal .c.today{color:var(--acc);font-weight:800}
+.cal .c.sel{background:var(--hi);border-color:var(--acc);font-weight:700}
+.cal .dots{display:flex;gap:3px;margin-top:4px;flex-wrap:wrap;justify-content:center;max-width:90%}
+.cal .dot{width:7px;height:7px;border-radius:50%;background:var(--alp)}
+.cal .dot.b{background:var(--bia)}
+.cal .legend{display:flex;gap:14px;padding:8px 8px 0;font-size:12px;color:var(--mut)}
+.cal .legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.cal .dayh{padding:14px 8px 4px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+.full{position:fixed;inset:0;z-index:23;background:var(--bg);display:flex;flex-direction:column;max-width:640px;margin:0 auto}
+.full .hd{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + var(--safe-t)) 8px 6px 16px;border-bottom:1px solid var(--line)}
+.full .hd h2{margin:0;font-size:17px}
+.full .bd{overflow:auto;flex:1;padding:0 8px calc(16px + var(--safe-b))}
+.full table{font-size:12.5px}
+.full td.nm{white-space:normal;line-height:1.2}
+.full td.nm small{color:var(--mut);margin-left:4px}
+.full th{position:sticky;top:0;background:var(--bg);white-space:nowrap}
+.full tr.out td{color:var(--mut)}
+textarea,input.in{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:inherit;margin:4px 0}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 12px}
+.sec h3{margin-top:0}
+.sec p{margin:6px 0;font-size:13px;color:var(--mut)}
+.sec ol{margin:6px 0;padding-left:20px;font-size:13px;color:var(--fg)}
+.sec ol li{margin:4px 0}
+.sec code{background:var(--bg);padding:1px 5px;border-radius:4px;word-break:break-all;font-size:12px}
+.warn-bar{margin:10px 12px 0;padding:10px 12px;border-radius:10px;border:1px solid var(--warn);color:var(--warn);font-size:13px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.warn-bar button{font-weight:700;text-decoration:underline;white-space:nowrap}
+.warn-bar.bad{border-color:var(--bad);color:var(--bad)}
 @keyframes pulse{50%{opacity:.5}}.badge.live{animation:pulse 1.6s infinite}
 </style>
 </head>
@@ -99,6 +133,30 @@ const store={
   get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
   set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 };
+
+/* ---------- Einstellungen & Dienste ---------- */
+const REPO='GhRG4/Sport-TV-App';
+const RAW='https://raw.githubusercontent.com/'+REPO+'/main/data/';
+const NTFY='https://ntfy.sh/';
+const GH_HEAD=t=>({'Accept':'application/vnd.github+json','Authorization':'Bearer '+t,'X-GitHub-Api-Version':'2022-11-28'});
+async function fetchData(name){
+  try{const r=await fetch(RAW+name+'.json?v='+Math.floor(Date.now()/60000),{cache:'no-store'});if(r.ok)return await r.json()}catch(e){}
+  const r2=await fetch('data/'+name+'.json',{cache:'no-cache'});
+  if(!r2.ok)throw new Error(name+': '+r2.status);return r2.json();
+}
+function newTopic(){return 'sport-'+Array.from(crypto.getRandomValues(new Uint8Array(10))).map(b=>(b%36).toString(36)).join('')}
+const ntfyPublish=async(topic,body)=>{const r=await fetch(NTFY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({topic},body))});if(!r.ok)throw new Error('ntfy '+r.status);return r.json()};
+const ntfyDelete=async(topic,id)=>{try{await fetch(NTFY+topic+'/'+id,{method:'DELETE'})}catch(e){}};
+async function dispatchUpdate(token){
+  const r=await fetch('https://api.github.com/repos/'+REPO+'/actions/workflows/update.yml/dispatches',{method:'POST',headers:GH_HEAD(token),body:JSON.stringify({ref:'main'})});
+  return r.status;
+}
+async function latestRun(token){
+  const r=await fetch('https://api.github.com/repos/'+REPO+'/actions/workflows/update.yml/runs?event=workflow_dispatch&per_page=3',{headers:GH_HEAD(token)});
+  if(!r.ok)throw new Error('runs '+r.status);
+  return (await r.json()).workflow_runs||[];
+}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
 /* ---------- Namen & Formate ---------- */
 const DISC_DE={SL:'Slalom',GS:'Riesenslalom',SG:'Super-G',DH:'Abfahrt',AC:'Kombination',PAR:'Parallel',PGS:'Parallel-RS',PSL:'Parallel-Slalom',TE:'Teamevent'};
@@ -136,7 +194,7 @@ function normalize(alp,bia){
     id:r.id,kind:'race',sport:'alpine',gender:r.gender,discipline:DISC_DE[r.discipline]||r.discipline||r.disciplineName,
     title:(DISC_DE[r.discipline]||r.discipline||'Rennen'),place:r.place,country:r.country,
     start:new Date(r.start),status:r.status,note:r.note,localRuns:r.localRuns||[],
-    results:r.results,resultsCount:r.resultsCount,resultsUrl:r.resultsUrl,tv:r.tv,dur:(r.localRuns||[]).length>1?3:2}));
+    results:r.results,resultsCount:r.resultsCount,hasFull:r.hasFull,resultsUrl:r.resultsUrl,tv:r.tv,dur:(r.localRuns||[]).length>1?3:2}));
   (bia?.races||[]).forEach(r=>{raceEvents.add(r.eventId);items.push({
     id:r.id,kind:'race',sport:'biathlon',gender:r.gender,discipline:r.discipline,title:bTitle(r),
     place:r.place,country:r.country,venue:r.venue,start:new Date(r.start),status:r.status,note:r.note,localRuns:[],
@@ -153,30 +211,11 @@ function normalize(alp,bia){
 const isPast=(r,now)=>r.kind==='event'?(r.end<now):(r.start.getTime()+(r.dur||2)*3600e3<now);
 const isLive=(r,now)=>r.status==='live'||(r.status==='scheduled'&&r.kind==='race'&&r.start<=now&&now<r.start.getTime()+(r.dur||2)*3600e3);
 
-/* ---------- Kalender ---------- */
-const pad=n=>String(n).padStart(2,'0');
-const utc=d=>d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate())+'T'+pad(d.getUTCHours())+pad(d.getUTCMinutes())+pad(d.getUTCSeconds())+'Z';
-function calTitle(r){return (SPORT_DE[r.sport]+': '+r.title+(r.gender?' '+GEN_DE[r.gender]:'')+' – '+(r.place||''))}
-function gcalUrl(r){
-  const end=new Date(r.start.getTime()+(r.dur||2)*3600e3);
-  const p=new URLSearchParams({action:'TEMPLATE',text:calTitle(r),dates:utc(r.start)+'/'+utc(end),location:[r.place,r.country].filter(Boolean).join(', '),details:r.resultsUrl||''});
-  return 'https://calendar.google.com/calendar/render?'+p.toString();
-}
-const esc=s=>String(s||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
-function makeIcs(list){
-  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Sport-TV-App//DE','CALSCALE:GREGORIAN'];
-  list.filter(r=>r.kind==='race'&&r.status!=='cancelled').forEach(r=>{
-    const end=new Date(r.start.getTime()+(r.dur||2)*3600e3);
-    L.push('BEGIN:VEVENT','UID:'+r.id+'@sport-tv-app','DTSTAMP:'+utc(new Date()),'DTSTART:'+utc(r.start),'DTEND:'+utc(end),
-      'SUMMARY:'+esc(calTitle(r)),'LOCATION:'+esc([r.place,r.country].filter(Boolean).join(', ')),
-      'DESCRIPTION:'+esc(r.resultsUrl||''),'BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:Start in 30 Minuten','END:VALARM','END:VEVENT');
-  });
-  L.push('END:VCALENDAR');return L.join('\r\n');
-}
-function download(name,text){
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([text],{type:'text/calendar'}));a.download=name;
-  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+/* ---------- Zeiten ---------- */
+function runTimes(r){
+  const m=(r.localRuns||[]).map(x=>x.match(/(\d+):\s*(\d{1,2}):(\d{2})/)).filter(Boolean).map(x=>({n:+x[1],min:+x[2]*60+ +x[3]}));
+  if(m.length<2)return [];
+  return m.map(x=>({n:x.n,t:new Date(r.start.getTime()+(x.min-m[0].min)*60000)}));
 }
 
 /* ---------- Komponenten ---------- */
@@ -213,7 +252,7 @@ function Sheet({title,onClose,children,sub}){
     <button class="icb" onClick=${onClose} aria-label="Schließen">✕</button></div>
     <div class="bd">${children}</div></div><//>`;
 }
-function Detail({r,now,fav,onFav,onClose,toast}){
+function Detail({r,now,fav,onFav,onClose,onFull,cfg,sched}){
   const gen=r.gender?GEN_DE[r.gender]:'';
   const isEv=r.kind==='event';
   const rows=r.results||[];
@@ -222,15 +261,16 @@ function Detail({r,now,fav,onFav,onClose,toast}){
     <dl class="kv">
       <dt>Datum</dt><dd>${isEv?dfShort.format(r.start)+' – '+dfShort.format(r.end):dfLong.format(r.start)}</dd>
       ${!isEv&&html`<${Frag}><dt>Start</dt><dd><b>${tf.format(r.start)} Uhr</b> (deine Zeit)</dd><//>`}
-      ${r.localRuns&&r.localRuns.length>0&&html`<${Frag}><dt>Ortszeit</dt><dd>${r.localRuns.map(x=>x.replace(/^(\d):/,'Lauf $1:')).join(', ')}</dd><//>`}
+      ${runTimes(r).length>0&&html`<${Frag}><dt>Läufe</dt><dd>${runTimes(r).map(x=>'Lauf '+x.n+' '+tf.format(x.t)).join(' · ')}</dd><//>`}
       ${r.venue&&html`<${Frag}><dt>Ort</dt><dd>${r.venue}</dd><//>`}
+      ${fav&&!isEv&&!isPast(r,now)&&r.status!=='cancelled'&&html`<${Frag}><dt>Erinnerung</dt><dd>${!cfg.on?'Aus (Einstellungen)':sched[r.id]?cfg.min+' Min. vorher ✓ geplant':(r.start-now>3*864e5?'Wird geplant, sobald weniger als 3 Tage bis zum Start sind (App dann kurz öffnen)':'Wird geplant …')}</dd><//>`}
       ${r.tv&&html`<${Frag}><dt>TV</dt><dd>${typeof r.tv==='string'?r.tv:JSON.stringify(r.tv)}</dd><//>`}
       ${r.note&&!/cancel|postpone|reschedul|moved/i.test(r.note)&&html`<${Frag}><dt>Hinweis</dt><dd>${r.note}</dd><//>`}
       ${isEv&&html`<${Frag}><dt>Hinweis</dt><dd>Die Rennzeiten werden veröffentlicht, sobald die Station näher rückt.</dd><//>`}
     </dl>
     ${!isEv&&html`<div class="btns">
       <button class=${'btn'+(fav?'':' pri')} onClick=${()=>onFav(r.id)}>${fav?'★ Favorit entfernen':'☆ Als Favorit'}</button>
-      <a class="btn" target="_blank" rel="noopener" href=${gcalUrl(r)}>In Google Kalender</a>
+      ${r.hasFull&&html`<button class="btn" onClick=${onFull}>Komplettes Ergebnis</button>`}
     </div>`}
     ${rows.length>0&&html`<${Frag}><h3>Ergebnis (Top 10 + deutsche Starter)</h3>
       <table><thead><tr><th class="n">Pl.</th><th>Name</th><th></th><th class="n">Zeit</th></tr></thead><tbody>
@@ -239,9 +279,119 @@ function Detail({r,now,fav,onFav,onClose,toast}){
         <td class="n">${x.diff||x.time||''}</td></tr>`)}
       </tbody></table>
       <div class="sub" style=${st("margin-top:6px")}>Platz 1 mit Gesamtzeit${rows[0]?': '+rows[0].time:''}, danach Rückstand.</div><//>`}
-    ${!isEv&&r.resultsUrl&&html`<div class="btns"><a class="btn" target="_blank" rel="noopener" href=${r.resultsUrl}>${rows.length>0?'Komplettes Ergebnis':'Startliste / Ergebnis'} öffnen</a></div>`}
   <//>`;
 }
+function FullResults({r,onClose}){
+  const [rows,setRows]=useState(null),[err,setErr]=useState(false),[ger,setGer]=useState(false);
+  useEffect(()=>{
+    fetchData('results/'+r.id).then(j=>setRows(j.rows)).catch(()=>setErr(true));
+  },[r.id]);
+  const two=rows&&rows.some(x=>x.runs&&x.runs.length>1);
+  const list=rows?rows.filter(x=>!ger||x.nation==='GER'):[];
+  const gen=r.gender?GEN_DE[r.gender]:'';
+  return html`<div class="full"><div class="hd"><div><h2>${r.title+(gen?' · '+gen:'')}</h2><div class="sub">${r.place+' · '+dfShort.format(r.start)+' · '+(rows?rows.length+' Starter':'')}</div></div>
+    <button class="icb" onClick=${onClose} aria-label="Schließen">✕</button></div>
+    <div class="bd">
+      <div class="chips" style=${st("padding:8px 0")}><button class=${'chip'+(ger?' on':'')} onClick=${()=>setGer(!ger)}>Nur deutsche Starter</button></div>
+      ${err&&html`<div class="empty">Das komplette Ergebnis wird beim nächsten Daten-Update geladen.</div>`}
+      ${!rows&&!err&&html`<div class="empty">Lade …</div>`}
+      ${rows&&html`<${Frag}><table><thead><tr><th class="n">Pl.</th><th>Name</th>${two?html`<${Frag}><th class="n">Lauf 1</th><th class="n">Lauf 2</th><//>`:html`<th class="n">Lauf</th>`}<th class="n">Zeit</th></tr></thead><tbody>
+        ${list.map(x=>html`<tr key=${(x.bib||'')+x.name} class=${(x.nation==='GER'?'de ':'')+(x.rank==null?'out':'')}>
+          <td class="n">${x.rank==null?'–':x.rank}</td>
+          <td class="nm">${x.name}<small>${x.nation}</small></td>
+          ${two?html`<${Frag}><td class="n">${(x.runs||[])[0]||''}</td><td class="n">${(x.runs||[])[1]||''}</td><//>`:html`<td class="n">${x.rank==null?'':(x.runs||[])[0]||''}</td>`}
+          <td class="n">${x.rank==null?html`<small>${x.status||''}</small>`:(x.diff||x.time||'')}</td></tr>`)}
+      </tbody></table>
+      <div class="sub" style=${st("margin:8px 0")}>Platz 1 mit Gesamtzeit, danach Rückstand. Zeiten in Rennzeit, nicht Tageszeit.</div><//>`}
+    </div></div>`;
+}
+const MONTHS=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+function Calendar({items,now,favs,onFav,onOpen}){
+  const [ym,setYm]=useState(()=>({y:now.getFullYear(),m:now.getMonth()}));
+  const [sel,setSel]=useState(()=>dayKey(now));
+  const first=new Date(ym.y,ym.m,1);
+  const lead=(first.getDay()+6)%7;
+  const cells=[];
+  for(let i=0;i<42;i++){const d=new Date(ym.y,ym.m,1-lead+i);cells.push(d)}
+  const onDay=k=>items.filter(r=>{
+    if(r.status==='cancelled'||r.status==='removed')return false;
+    if(r.kind==='event'){const a=dayKey(r.start),e=dayKey(r.end);const kd=k.split('-').map(Number);const t=new Date(kd[0],kd[1]-1,kd[2]).getTime();
+      return t>=new Date(r.start.getFullYear(),r.start.getMonth(),r.start.getDate()).getTime()&&t<=new Date(r.end.getFullYear(),r.end.getMonth(),r.end.getDate()).getTime()}
+    return dayKey(r.start)===k});
+  const byDay=useMemo(()=>{const m={};cells.forEach(d=>{m[dayKey(d)]=onDay(dayKey(d))});return m},[items,ym]);
+  const move=n=>setYm(p=>{const d=new Date(p.y,p.m+n,1);return {y:d.getFullYear(),m:d.getMonth()}});
+  const list=(byDay[sel]||onDay(sel));
+  const sd=sel.split('-').map(Number);const sdate=new Date(sd[0],sd[1]-1,sd[2]);
+  return html`<div class="cal">
+    <div class="nav"><button class="icb" onClick=${()=>move(-1)} aria-label="Voriger Monat">‹</button><b>${MONTHS[ym.m]+' '+ym.y}</b><button class="icb" onClick=${()=>move(1)} aria-label="Nächster Monat">›</button></div>
+    <div class="grid">${['Mo','Di','Mi','Do','Fr','Sa','So'].map(w=>html`<div key=${w} class="wd">${w}</div>`)}
+      ${cells.map(d=>{const k=dayKey(d);const its=byDay[k]||[];const kinds=[...new Set(its.map(x=>x.sport))];
+        const dots=its.slice(0,6);
+        return html`<button key=${k} class=${'c'+(d.getMonth()!==ym.m?' out':'')+(k===dayKey(now)?' today':'')+(k===sel?' sel':'')} onClick=${()=>setSel(k)}>
+          ${d.getDate()}<div class="dots">${dots.map((x,i)=>html`<span key=${i} class=${'dot'+(x.sport==='biathlon'?' b':'')}></span>`)}</div></button>`})}
+    </div>
+    <div class="legend"><span><i style=${st("background:var(--alp)")}></i>Ski alpin</span><span><i style=${st("background:var(--bia)")}></i>Biathlon</span></div>
+    <div class="dayh">${dayLabel(sdate)+' · '+dfShort.format(sdate)}</div>
+    ${list.length===0&&html`<div class="empty" style=${st("padding:18px")}>Keine Termine an diesem Tag.</div>`}
+    ${list.map(r=>html`<${Row} key=${r.id} r=${r} now=${now} fav=${favs.includes(r.id)} onFav=${onFav} onOpen=${onOpen}/>`)}
+  </div>`;
+}
+
+function TokenSteps(){
+  return html`<ol>
+    <li>Öffne <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Neuer Token</a> und melde dich an.</li>
+    <li>Name: <code>Sport-App</code>. Ablauf: z. B. 90 Tage. <b>Merke dir das Datum</b> und trage es unten ein.</li>
+    <li>Repository access: <b>Only select repositories</b> → <code>Sport-TV-App</code>.</li>
+    <li>Permissions → Repository permissions → <b>Actions: Read and write</b>.</li>
+    <li>„Generate token“, dann den Token kopieren (beginnt mit <code>github_pat_</code>).</li>
+    <li>Hier einfügen, Ablaufdatum eintragen, speichern.</li>
+  </ol>`;
+}
+function TokenForm({token,exp,onSave,onClear}){
+  const [t,setT]=useState(''),[d,setD]=useState(exp||'');
+  return html`<div>
+    ${token&&html`<p>Gespeichert: <code>${token.slice(0,11)}…${token.slice(-4)}</code>${exp?' · läuft ab am '+new Date(exp).toLocaleDateString('de-DE'):' · kein Ablaufdatum eingetragen'}</p>`}
+    <input class="in" type="password" autoComplete="off" placeholder=${token?'Neuen Token einfügen (ersetzt den alten)':'Token einfügen (github_pat_…)'} value=${t} onInput=${e=>setT(e.target.value)}/>
+    <label class="sub">Ablaufdatum des Tokens</label>
+    <input class="in" type="date" value=${d} onInput=${e=>setD(e.target.value)}/>
+    <div class="btns"><button class="btn pri" onClick=${()=>{onSave(t.trim()||token,d);setT('')}}>Speichern</button>
+      ${token&&html`<button class="btn" onClick=${onClear}>Token entfernen</button>`}</div>
+  </div>`;
+}
+function HelpSheet({reason,token,exp,onSave,onClear,onClose}){
+  return html`<${Sheet} title="Token erneuern" onClose=${onClose} sub="Nötig für „Jetzt aktualisieren“">
+    ${reason&&html`<div class="note err" style=${st("margin:0 0 10px")}>${reason}</div>`}
+    <div class="sec"><p>Ein GitHub-Token erlaubt der App, die Datenaktualisierung zu starten. Er läuft nach einiger Zeit ab und muss dann erneuert werden:</p>
+      <${TokenSteps}/><${TokenForm} token=${token} exp=${exp} onSave=${onSave} onClear=${onClear}/></div>
+    <p class="sub">Ohne Token funktioniert die App weiter. Die Daten werden dann automatisch alle 3 Stunden aktualisiert.</p>
+  <//>`;
+}
+function SettingsSheet({token,exp,onSave,onClear,cfg,setCfg,topic,onTest,onNewTopic,stamps,onHelp,onClose,sched,favCount,say}){
+  const copy=async()=>{try{await navigator.clipboard.writeText(topic);say('Thema kopiert')}catch(e){say('Kopieren nicht möglich')}};
+  return html`<${Sheet} title="Einstellungen" onClose=${onClose}>
+    <div class="sec"><h3>Erinnerungen</h3>
+      <div class="chips" style=${st("padding:0 0 6px;flex-wrap:wrap;overflow:visible")}>
+        <button class=${'chip'+(cfg.on?' on':'')} onClick=${()=>setCfg({...cfg,on:!cfg.on})}>${cfg.on?'An':'Aus'}</button>
+        ${[5,15,30].map(m=>html`<button key=${m} class=${'chip'+(cfg.min===m?' on':'')} onClick=${()=>setCfg({...cfg,min:m})}>${m} Min. vorher</button>`)}
+      </div>
+      <p>Erinnerungen kommen per Push über die kostenlose App <b>ntfy</b>:</p>
+      <ol><li>ntfy aus dem Play Store installieren.</li><li>In ntfy auf „+“ tippen, den Standard-Server <code>ntfy.sh</code> lassen und dieses Thema eintragen:</li></ol>
+      <p><code>${topic}</code></p>
+      <div class="btns"><button class="btn" onClick=${copy}>Thema kopieren</button><button class="btn" onClick=${onTest}>Testnachricht senden</button></div>
+      <p>${Object.keys(sched).length} Erinnerung(en) geplant, ${favCount} Favorit(en). Geplant wird höchstens 3 Tage im Voraus, öffne die App dazu ab und zu kurz. Das Thema ist wie ein Passwort: wer es kennt, kann dir Nachrichten schicken.</p>
+      <button class="sub" style=${st("text-decoration:underline")} onClick=${onNewTopic}>Neues Thema erzeugen</button>
+    </div>
+    <div class="sec"><h3>Aktualisieren aus der App</h3>
+      <p>Mit Token startet „Jetzt aktualisieren“ im Menü den Daten-Lauf bei GitHub. Die neuen Daten erscheinen nach etwa 2 Minuten.</p>
+      <${TokenForm} token=${token} exp=${exp} onSave=${onSave} onClear=${onClear}/>
+      <button class="sub" style=${st("text-decoration:underline")} onClick=${onHelp}>Anleitung: Token erstellen oder erneuern</button>
+    </div>
+    <div class="sec"><h3>Datenstand</h3>
+      ${stamps.map(x=>html`<p key=${x[0]}>${x[0]}: ${x[1]}</p>`)}
+    </div>
+  <//>`;
+}
+
 function FilterSheet({f,setF,opts,count,onClose}){
   const tog=(key,val)=>setF(p=>{const a=p[key]||[];return {...p,[key]:a.includes(val)?a.filter(x=>x!==val):[...a,val]}});
   const grp=(label,key,list,fmt)=>html`<div class="grp"><h3>${label}</h3><div class="chips" style=${st("flex-wrap:wrap;overflow:visible")}>
@@ -267,6 +417,18 @@ function App(){
   const [favs,setFavs]=useState(()=>store.get('sp.fav',[]));
   const [open,setOpen]=useState(null);
   const [fsheet,setFsheet]=useState(false);
+  const [full,setFull]=useState(false);
+  const [panel,setPanel]=useState(null);
+  const [helpWhy,setHelpWhy]=useState('');
+  const [token,setToken]=useState(()=>store.get('sp.token',''));
+  const [tokexp,setTokexp]=useState(()=>store.get('sp.tokexp',''));
+  const [cfg,setCfg]=useState(()=>({on:true,min:15,...store.get('sp.remind',{})}));
+  const [topic,setTopic]=useState(()=>{let t=store.get('sp.topic','');if(!t){t=newTopic();store.set('sp.topic',t)}return t});
+  const [sched,setSched]=useState(()=>store.get('sp.sched',{}));
+  const [refreshing,setRefreshing]=useState(false);
+  const pending=useRef(null);
+  const syncing=useRef(false);
+  const fullRef=useRef(false);
   const [menu,setMenu]=useState(false);
   const [toast,setToast]=useState('');
   const [now,setNow]=useState(new Date());
@@ -276,7 +438,7 @@ function App(){
   const load=useCallback(async(manual)=>{
     setLoading(true);setErr(null);
     try{
-      const get=async n=>{const r=await fetch('data/'+n+'.json',{cache:'no-cache'});if(!r.ok)throw new Error(n+': '+r.status);return r.json()};
+      const get=n=>fetchData(n);
       const [alpine,biathlon]=await Promise.all([get('alpine').catch(e=>({err:e})),get('biathlon').catch(e=>({err:e}))]);
       if(alpine.err&&biathlon.err)throw alpine.err;
       const prev=store.get('sp.data',{})||{};
@@ -295,11 +457,13 @@ function App(){
   },[load]);
   useEffect(()=>store.set('sp.filter',f),[f]);
   useEffect(()=>store.set('sp.fav',favs),[favs]);
+  useEffect(()=>store.set('sp.remind',cfg),[cfg]);
 
   /* Zurück-Taste schließt Fenster */
-  const anyOpen=!!(open||fsheet||menu);
-  useEffect(()=>{if(anyOpen)history.pushState({m:1},'')},[open?open.id:null,fsheet,menu]);
-  useEffect(()=>{const p=()=>{setOpen(null);setFsheet(false);setMenu(false)};window.addEventListener('popstate',p);return()=>window.removeEventListener('popstate',p)},[]);
+  const anyOpen=!!(open||fsheet||menu||panel);
+  useEffect(()=>{if(anyOpen)history.pushState({m:1},'')},[open?open.id:null,fsheet,menu,panel]);
+  useEffect(()=>{fullRef.current=full;if(full)history.pushState({m:2},'')},[full]);
+  useEffect(()=>{const p=()=>{if(fullRef.current){setFull(false);return}const pp=pending.current;pending.current=null;setOpen(null);setFsheet(false);setMenu(false);setPanel(pp||null)};window.addEventListener('popstate',p);return()=>window.removeEventListener('popstate',p)},[]);
   const closeAll=()=>{setOpen(null);setFsheet(false);setMenu(false)};
 
   const all=useMemo(()=>raw?normalize(raw.alpine,raw.biathlon):[],[raw]);
@@ -326,25 +490,84 @@ function App(){
     list.forEach(r=>{const kk=dayKey(r.start);if(kk!==k){g.push({k:kk,d:r.start,items:[]});k=kk}g[g.length-1].items.push(r)});
     return g;
   },[list]);
-  const toggleFav=id=>setFavs(p=>p.includes(id)?p.filter(x=>x!==id):[...p,id]);
+  const stamps=[['Ski alpin',raw&&raw.alpine&&raw.alpine.updated?new Date(raw.alpine.updated).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'}):'–'],
+    ['Biathlon',raw&&raw.biathlon&&raw.biathlon.updated?new Date(raw.biathlon.updated).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'}):'–'],
+    ['App zuletzt geladen',raw&&raw.fetched?new Date(raw.fetched).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'}):'–']];
+  const tokDays=token&&tokexp?(()=>{const t=new Date();const a=new Date(t.getFullYear(),t.getMonth(),t.getDate()).getTime();const b=tokexp.split('-').map(Number);return Math.round((new Date(b[0],b[1]-1,b[2]).getTime()-a)/864e5)})():null;
+  const saveToken=(t,d)=>{setToken(t||'');store.set('sp.token',t||'');setTokexp(d||'');store.set('sp.tokexp',d||'');say(t?'Token gespeichert':'Kein Token eingegeben')};
+  const clearToken=()=>{setToken('');setTokexp('');store.set('sp.token','');store.set('sp.tokexp','');say('Token entfernt')};
+  const openHelp=(why)=>{setHelpWhy(why||'');setPanel('help')};
+  const goPanel=(name)=>{pending.current=name;history.back()};
+  const refresh=async()=>{
+    if(refreshing)return;
+    await sleep(200);
+    if(!token){await load(true);say('Neu geladen. Für Server-Aktualisierung: Token in den Einstellungen');return}
+    setRefreshing(true);
+    const t0=Date.now()-10000;
+    try{
+      const st=await dispatchUpdate(token);
+      if(st===401||st===403||st===404){setRefreshing(false);openHelp(st===401?'GitHub meldet: Token ungültig oder abgelaufen.':'GitHub verweigert den Zugriff: Token ohne Berechtigung „Actions: Read and write“ oder falsches Repository.');return}
+      if(st!==204)throw new Error('HTTP '+st);
+      say('Aktualisierung gestartet');
+      let done=null;
+      for(let i=0;i<30&&!done;i++){
+        await sleep(8000);
+        const runs=await latestRun(token);
+        const run=runs.find(r=>new Date(r.created_at).getTime()>=t0);
+        if(run&&run.status==='completed')done=run;
+      }
+      if(!done){say('Aktualisierung dauert länger. Später erneut laden.')}
+      else if(done.conclusion!=='success'){say('Aktualisierung bei GitHub fehlgeschlagen')}
+      else{await sleep(5000);await load(true);say('Daten aktualisiert')}
+    }catch(e){say('Aktualisierung nicht möglich (offline?)')}
+    setRefreshing(false);
+  };
+  const toggleFav=id=>{
+    if(!favs.includes(id)&&!store.get('sp.hint',false)){store.set('sp.hint',true);say('Erinnerung: erst in ⋮ → Einstellungen ntfy einrichten')}
+    setFavs(p=>p.includes(id)?p.filter(x=>x!==id):[...p,id]);};
   const activeCount=f.discs.length+f.places.length+f.genders.length+f.sports.length;
   const chipTog=(key,val)=>setF(p=>{const a=p[key];return {...p,[key]:a.includes(val)?a.filter(x=>x!==val):[...a,val]}});
-  const exportIcs=(onlyFav)=>{
-    const l=(onlyFav?all.filter(r=>favs.includes(r.id)):filtered).filter(r=>r.kind==='race'&&!isPast(r,now)&&r.status!=='cancelled');
-    if(!l.length){say('Keine Termine zum Exportieren');return}
-    download(onlyFav?'favoriten.ics':'auswahl.ics',makeIcs(l));say(l.length+' Termine exportiert');history.back();
-  };
   const openItem=r=>setOpen(r);
+  const sync=useCallback(async()=>{
+    if(syncing.current||!all.length)return;
+    syncing.current=true;
+    try{
+      const sc=store.get('sp.sched',{});const now=Date.now();const byId=new Map(all.map(r=>[r.id,r]));let failed=false;
+      const bad=r=>!r||r.kind!=='race'||['cancelled','removed','finished'].includes(r.status);
+      for(const id of Object.keys(sc)){
+        const r=byId.get(id);const e=sc[id];
+        if(e.fireAt<now){delete sc[id];continue}
+        if(!cfg.on||!favs.includes(id)||bad(r)||e.start!==r.start.toISOString()||e.min!==cfg.min){await ntfyDelete(topic,e.msg);delete sc[id]}
+      }
+      if(cfg.on)for(const id of favs){
+        const r=byId.get(id);if(bad(r)||sc[id])continue;
+        const fireAt=r.start.getTime()-cfg.min*60000;const delay=Math.round((fireAt-now)/1000);
+        if(delay<15||delay>3*86400-900)continue;
+        const gen=r.gender?' · '+GEN_DE[r.gender]:'';
+        try{const res=await ntfyPublish(topic,{title:(r.sport==='alpine'?'⛷️ ':'🎯 ')+'In '+cfg.min+' Min.: '+r.title+gen,message:[r.place,tf.format(r.start)+' Uhr'].filter(Boolean).join(' · '),delay:delay+'s',click:location.href.split('#')[0]});
+          sc[id]={msg:res.id,start:r.start.toISOString(),min:cfg.min,fireAt}}catch(e){failed=true}
+      }
+      store.set('sp.sched',sc);setSched(sc);
+      if(failed)say('Erinnerung konnte nicht geplant werden (offline?)');
+    }finally{syncing.current=false}
+  },[all,favs,cfg,topic,say]);
+  useEffect(()=>{const t=setTimeout(sync,1200);return()=>clearTimeout(t)},[sync]);
+  const testPush=async()=>{try{await ntfyPublish(topic,{title:'Test Wintersport-App',message:'Erinnerungen funktionieren.'});say('Testnachricht gesendet')}catch(e){say('Senden fehlgeschlagen')}};
+  const newTopicNow=async()=>{
+    for(const id of Object.keys(sched))await ntfyDelete(topic,sched[id].msg);
+    const t=newTopic();store.set('sp.topic',t);store.set('sp.sched',{});setSched({});setTopic(t);say('Neues Thema. In ntfy neu abonnieren.');
+  };
   const cur=open?(all.find(x=>x.id===open.id)||open):null;
 
   return html`<div>
     <div class="top">
       <div class="bar"><div><h1>Wintersport</h1>
-        <div class="sub">${loading?'Lade …':(raw&&raw.fetched?'Aktualisiert '+ago(raw.fetched):'')}</div></div>
-        <div style=${st("display:flex")}><button class="icb" aria-label="Filter" onClick=${()=>setFsheet(true)}>⚙${activeCount>0?html`<span class="badge" style=${st("margin-left:2px;background:var(--acc);color:var(--accfg)")}>${activeCount}</span>`:null}</button>
+        <div class="sub">${refreshing?'Aktualisierung läuft …':loading?'Lade …':(raw&&raw.fetched?'Aktualisiert '+ago(raw.fetched):'')}</div></div>
+        <div style=${st("display:flex")}><button class="icb" aria-label="Filter" onClick=${()=>setFsheet(true)}>${html`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/></svg>`}${activeCount>0?html`<span class="badge" style=${st("margin-left:2px;background:var(--acc);color:var(--accfg)")}>${activeCount}</span>`:null}</button>
         <button class="icb" aria-label="Menü" onClick=${()=>setMenu(m=>!m)}>⋮</button></div></div>
       <div class="seg"><button class=${tab==='next'?'on':''} onClick=${()=>setTab('next')}>Als Nächstes</button>
-        <button class=${tab==='past'?'on':''} onClick=${()=>setTab('past')}>Ergebnisse</button></div>
+        <button class=${tab==='past'?'on':''} onClick=${()=>setTab('past')}>Ergebnisse</button>
+        <button class=${tab==='cal'?'on':''} onClick=${()=>setTab('cal')}>Kalender</button></div>
       <div class="chips">
         <button class=${'chip'+(f.fav?' on':'')} onClick=${()=>setF(p=>({...p,fav:!p.fav}))}>★ Favoriten</button>
         <button class=${'chip'+(f.sports.includes('alpine')?' on':'')} onClick=${()=>chipTog('sports','alpine')}>Ski alpin</button>
@@ -354,22 +577,26 @@ function App(){
         <button class="chip" onClick=${()=>setFsheet(true)}>Mehr …</button>
       </div>
     </div>
+    ${tokDays!==null&&tokDays<=7&&html`<div class=${'warn-bar'+(tokDays<0?' bad':'')}><span>${tokDays<0?'Dein GitHub-Token ist abgelaufen.':tokDays===0?'Dein GitHub-Token läuft heute ab.':'Dein GitHub-Token läuft in '+tokDays+' Tag'+(tokDays===1?'':'en')+' ab.'}</span><button onClick=${()=>openHelp('')}>Erneuern</button></div>`}
     ${err&&html`<div class="note err">${err} <button style=${st("text-decoration:underline")} onClick=${()=>load(true)}>Erneut versuchen</button></div>`}
     ${!raw&&!err&&html`<div class="empty">Lade Termine …</div>`}
-    ${raw&&groups.length===0&&html`<div class="empty">${tab==='next'?'Keine kommenden Termine für diese Auswahl.':'Noch keine Ergebnisse für diese Auswahl.'}
+    ${raw&&tab!=='cal'&&groups.length===0&&html`<div class="empty">${tab==='next'?'Keine kommenden Termine für diese Auswahl.':'Noch keine Ergebnisse für diese Auswahl.'}
       ${(activeCount>0||f.fav)&&html`<div><button onClick=${()=>setF(EMPTY_F)}>Filter zurücksetzen</button></div>`}</div>`}
-    ${groups.map(g=>html`<div key=${g.k}>
+    ${tab==='cal'&&raw&&html`<${Calendar} items=${filtered} now=${now} favs=${favs} onFav=${toggleFav} onOpen=${openItem}/>`}
+    ${tab!=='cal'&&groups.map(g=>html`<div key=${g.k}>
       <div class=${'day'+(dayLabel(g.d)==='Heute'?' today':'')}>${dayLabel(g.d)}${dayLabel(g.d).length<9?' · '+dfShort.format(g.d):''}</div>
       ${g.items.map(r=>html`<${Row} key=${r.id} r=${r} now=${now} fav=${favs.includes(r.id)} onFav=${toggleFav} onOpen=${openItem}/>`)}
     </div>`)}
     ${menu&&html`<${Frag}><div class="back" style=${st("background:transparent")} onClick=${()=>history.back()}></div>
       <div class="menu">
-        <button onClick=${()=>{history.back();load(true)}}>Jetzt aktualisieren</button>
-        <button onClick=${()=>exportIcs(false)}>Aktuelle Auswahl als .ics<small>Kommende Termine, mit Erinnerung 30 Min. vorher</small></button>
-        <button onClick=${()=>exportIcs(true)}>Favoriten als .ics</button>
-      </div><//>`}
+        <button onClick=${()=>{history.back();refresh()}}>Jetzt aktualisieren${token?'':html`<small>Ohne Token wird nur neu geladen</small>`}</button>
+        <button onClick=${()=>goPanel('settings')}>Einstellungen<small>Erinnerungen, Token, Datenstand</small></button>
+        </div><//>`}
     ${fsheet&&html`<${FilterSheet} f=${f} setF=${setF} opts=${opts} count=${filtered.filter(r=>tab==='next'?!isPast(r,now):isPast(r,now)).length} onClose=${()=>history.back()}/>`}
-    ${cur&&html`<${Detail} r=${cur} now=${now} fav=${favs.includes(cur.id)} onFav=${toggleFav} onClose=${()=>history.back()}/>`}
+    ${cur&&html`<${Detail} r=${cur} now=${now} fav=${favs.includes(cur.id)} onFav=${toggleFav} onClose=${()=>history.back()} onFull=${()=>setFull(true)} cfg=${cfg} sched=${sched}/>`}
+    ${full&&cur&&html`<${FullResults} r=${cur} onClose=${()=>history.back()}/>`}
+    ${panel==='settings'&&html`<${SettingsSheet} token=${token} exp=${tokexp} onSave=${saveToken} onClear=${clearToken} cfg=${cfg} setCfg=${setCfg} topic=${topic} onTest=${testPush} onNewTopic=${newTopicNow} stamps=${stamps} onHelp=${()=>openHelp('')} onClose=${()=>history.back()} sched=${sched} favCount=${favs.length} say=${say}/>`}
+    ${panel==='help'&&html`<${HelpSheet} reason=${helpWhy} token=${token} exp=${tokexp} onSave=${saveToken} onClear=${clearToken} onClose=${()=>history.back()}/>`}
     ${toast&&html`<div class="toast">${toast}</div>`}
   </div>`;
 }
