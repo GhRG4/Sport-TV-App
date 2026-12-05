@@ -1,0 +1,82 @@
+[
+ {
+  "name": "events",
+  "url": "https://bw.biathlonresults.com/modules/sportapi/api/Events?SeasonId=2627&Level=1",
+  "status": 200,
+  "bytes": 6178,
+  "ms": 589,
+  "cors": "https://www.biathlonworld.com"
+ },
+ {
+  "name": "events-plain",
+  "url": "https://bw.biathlonresults.com/modules/sportapi/api/Events?SeasonId=2627&Level=1",
+  "status": 200,
+  "bytes": 6178,
+  "ms": 412,
+  "cors": null
+ },
+ {
+  "name": "comp-01",
+  "url": "https://bw.biathlonresults.com/modules/sportapi/api/Competitions?EventId=BT2627SWRLCP01&Language=EN",
+  "status": 200,
+  "bytes": 3877,
+  "ms": 402,
+  "cors": "https://www.biathlonworld.com"
+ },
+ {
+  "name": "comp-02",
+  "url": "https://bw.biathlonresults.com/modules/sportapi/api/Competitions?EventId=BT2627SWRLCP02&Language=EN",
+  "status": 200,
+  "bytes": 3853,
+  "ms": 393,
+  "cors": "https://www.biathlonworld.com"
+ },
+ {
+  "name": "res-w-sprint",
+  "url": "https://bw.biathlonresults.com/modules/sportapi/api/Results?RaceId=BT2627SWRLCP01SWSP&Language=EN",
+  "status": 200,
+  "bytes": 76599,
+  "ms": 721,
+  "cors": "https://www.biathlonworld.com"
+ },
+ {
+  "name": "res-w-sprint-plain",
+  "url": "https://bw.biathlonresults.com/modules/sportapi/api/Results?RaceId=BT2627SWRLCP01SWSP&Language=EN",
+  "status": 200,
+  "bytes": 76599,
+  "ms": 636,
+  "cors": null
+ },
+ {
+  "name": "res-m-sprint",
+  "url": "https://bw.biathlonresults.com/modules/sportapi/api/Results?RaceId=BT2627SWRLCP01SMSP&Language=EN",
+  "status": 200,
+  "bytes": 81850,
+  "ms": 655,
+  "cors": "https://www.biathlonworld.com"
+ },
+ {
+  "name": "cup-w",
+  "url": "https://bw.biathlonresults.com/modules/sportapi/api/CupResults?CupId=BT2627SWRLCP__SWTS",
+  "status": 200,
+  "bytes": 17807,
+  "ms": 398,
+  "cors": "https://www.biathlonworld.com"
+ },
+ {
+  "name": "cup-m",
+  "url": "https://bw.biathlonresults.com/modules/sportapi/api/CupResults?CupId=BT2627SWRLCP__SMTS",
+  "status": 200,
+  "bytes": 18585,
+  "ms": 388,
+  "cors": "https://www.biathlonworld.com"
+ },
+ {
+  "name": "startlist-w",
+  "url": "https://bw.biathlonresults.com/modules/sportapi/api/StartList?RaceId=BT2627SWRLCP02SWSP&Language=EN",
+  "status": 200,
+  "bytes": 29053,
+  "ms": 520,
+  "cors": "https://www.biathlonworld.com"
+ }
+]
