@@ -1,0 +1,84 @@
+[
+ {
+  "name": "ibu-cups",
+  "url": "https://bw.biathlonresults.com/modules/sportapi/api/Cups?SeasonId=2627",
+  "status": 200,
+  "bytes": 10597,
+  "ms": 346
+ },
+ {
+  "name": "ibu-sprint-w",
+  "url": "https://bw.biathlonresults.com/modules/sportapi/api/CupResults?CupId=BT2627SWRLCP__SWSP",
+  "status": 200,
+  "bytes": 15755,
+  "ms": 331
+ },
+ {
+  "name": "ibu-pursuit-m",
+  "url": "https://bw.biathlonresults.com/modules/sportapi/api/CupResults?CupId=BT2627SWRLCP__SMPU",
+  "status": 200,
+  "bytes": 11253,
+  "ms": 342
+ },
+ {
+  "name": "ibu-nations",
+  "url": "https://bw.biathlonresults.com/modules/sportapi/api/CupResults?CupId=BT2627SWRLCP__SWNC",
+  "status": 200,
+  "bytes": 7036,
+  "ms": 371
+ },
+ {
+  "name": "ibu-nations-total",
+  "url": "https://bw.biathlonresults.com/modules/sportapi/api/CupResults?CupId=BT2627SWRLCP__NTSO",
+  "status": 200,
+  "bytes": 189,
+  "ms": 312
+ },
+ {
+  "name": "fis-default",
+  "url": "https://www.fis-ski.com/DB/alpine-skiing/cup-standings.html",
+  "status": 200,
+  "bytes": 719368,
+  "ms": 1173,
+  "links": [
+   "cup-standings.html?cupcode=WC\\u0026disciplinecode=AE\\u0026mi=menu-cup-standings",
+   "cup-standings.html?cupcode=WC\\u0026disciplinecode=OPP\\u0026mi=menu-cup-standings",
+   "cup-standings.html?cupcode=WC\\u0026disciplinecode=PAR\\u0026mi=menu-cup-standings",
+   "cup-standings.html?cupcode=WC\\u0026disciplinecode=SBX\\u0026mi=menu-cup-standings",
+   "cup-standings.html?cupcode=WC\\u0026disciplinecode=SX\\u0026mi=menu-cup-standings",
+   "cup-standings.html?mi=menu-cup-standings",
+   "cup-standings.html?sectorcode=AL&seasoncode=2027&cupcode=RSS&gendercode=M",
+   "cup-standings.html?sectorcode=AL\\u0026mi=menu-cup-standings",
+   "cup-standings.html?sectorcode=CC\\u0026cupcode=WCPR\\u0026disciplinecode=ALL\\u0026gendercode=M\\u0026mi=menu-prize-money",
+   "cup-standings.html?sectorcode=CC\\u0026mi=menu-cup-standings",
+   "cup-standings.html?sectorcode=JP\\u0026cupcode=WCPR\\u0026disciplinecode=ALL\\u0026mi=menu-prize-money",
+   "cup-standings.html?sectorcode=JP\\u0026mi=menu-cup-standings",
+   "cup-standings.html?sectorcode=NK\\u0026cupcode=WCPR\\u0026disciplinecode=ALL\\u0026gendercode=M\\u0026mi=menu-prize-money",
+   "cup-standings.html?sectorcode=NK\\u0026mi=menu-cup-standings",
+   "cup-standings.html?sectorcode=PAL\\u0026mi=menu-cup-standings",
+   "cup-standings.html?sectorcode=PCC\\u0026mi=menu-cup-standings",
+   "cup-standings.html?sectorcode=PSB\\u0026mi=menu-cup-standings"
+  ]
+ },
+ {
+  "name": "fis-all-w",
+  "url": "https://www.fis-ski.com/DB/alpine-skiing/cup-standings.html?sectorcode=AL&seasoncode=2027&cupcode=WC&disciplinecode=ALL&gendercode=W&position=1-100",
+  "status": 200,
+  "bytes": 399746,
+  "ms": 899
+ },
+ {
+  "name": "fis-all-m",
+  "url": "https://www.fis-ski.com/DB/alpine-skiing/cup-standings.html?sectorcode=AL&seasoncode=2027&cupcode=WC&disciplinecode=ALL&gendercode=M&position=1-100",
+  "status": 200,
+  "bytes": 689716,
+  "ms": 1019
+ },
+ {
+  "name": "fis-gs-w",
+  "url": "https://www.fis-ski.com/DB/alpine-skiing/cup-standings.html?sectorcode=AL&seasoncode=2027&cupcode=WC&disciplinecode=GS&gendercode=W&position=1-100",
+  "status": 200,
+  "bytes": 399249,
+  "ms": 878
+ }
+]
