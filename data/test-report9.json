@@ -1,0 +1,20 @@
+[
+ {
+  "race": "BT2627SWRLCP01MXRL",
+  "url": "https://bw.biathlonresults.com/modules/sportapi/api/Results?RaceId=BT2627SWRLCP01MXRL&Language=EN",
+  "status": 200,
+  "bytes": 82724
+ },
+ {
+  "race": "BT2627SWRLCP02SWRL",
+  "url": "https://bw.biathlonresults.com/modules/sportapi/api/Results?RaceId=BT2627SWRLCP02SWRL&Language=EN",
+  "status": 200,
+  "bytes": 72188
+ },
+ {
+  "race": "BT2627SWRLCP01MXSR",
+  "url": "https://bw.biathlonresults.com/modules/sportapi/api/Results?RaceId=BT2627SWRLCP01MXSR&Language=EN",
+  "status": 200,
+  "bytes": 93539
+ }
+]
