@@ -481,4 +481,45 @@ def update_biathlon():
                 r["hasFull"], r["listType"], r["fmt"] = True, "result", RESULT_FMT
                 if now > st + timedelta(hours=48):
                     r["resultsFinal"] = True
-            elif r["status"] in ("scheduled", "changed") and now < st < now 
+            elif r["status"] in ("scheduled", "changed") and now < st < now + timedelta(hours=36):
+                fetched += 1
+                res = bt_get("StartList?RaceId=%s&Language=EN" % r["id"])
+                rows = bt_rows(res, True)
+                if rows:
+                    write_result_file(r["id"], rows)
+                    r["hasFull"], r["listType"] = True, "start"
+        except Exception as ex:
+            print("Biathlon Details", r["id"], "Fehler:", ex)
+    payload = {"sport": "biathlon", "season": sid,
+               "events": sorted(ev_map.values(), key=lambda x: x.get("start") or ""),
+               "races": sorted(race_map.values(), key=lambda x: x.get("start") or "")}
+    save_if_changed("biathlon.json", payload)
+    return len(events), len(race_map)
+
+
+def write_status(status):
+    os.makedirs(DATA, exist_ok=True)
+    with open(os.path.join(DATA, "status.json"), "w", encoding="utf-8") as f:
+        json.dump(status, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+
+
+def main():
+    errors = 0
+    status = load("status.json") or {}
+    for key, name, fn in (("alpine", "Alpin", update_alpine), ("biathlon", "Biathlon", update_biathlon)):
+        entry = status.get(key, {})
+        try:
+            print(name, "OK:", fn())
+            entry = {"checked": iso(now_utc()), "ok": True}
+        except Exception as e:
+            errors += 1
+            print(name, "FEHLER:", e)
+            entry = {"checked": entry.get("checked"), "lastTry": iso(now_utc()), "ok": False, "error": str(e)[:120]}
+        status[key] = entry
+    write_status(status)
+    # Nur wenn beide Quellen ausfallen, den Lauf als fehlgeschlagen markieren
+    sys.exit(1 if errors == 2 else 0)
+
+
+if __name__ == "__main__":
+    main()
