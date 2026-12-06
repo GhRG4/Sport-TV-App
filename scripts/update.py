@@ -289,6 +289,7 @@ def update_alpine():
 
 
 # ---------------------------------------------------------------- Biathlon
+RESULT_FMT = 2
 BT_API = "https://bw.biathlonresults.com/modules/sportapi/api/"
 BT_DISC = {"SP": "Sprint", "PU": "Verfolgung", "IN": "Einzel", "MS": "Massenstart",
            "RL": "Staffel", "SR": "Single-Mixed-Staffel"}
@@ -328,12 +329,47 @@ def bt_status(c):
     return "scheduled"
 
 
+def t_tenths(t):
+    try:
+        parts = [float(x) for x in str(t).split(":")]
+    except ValueError:
+        return None
+    v = 0.0
+    for x in parts:
+        v = v * 60 + x
+    return int(round(v * 10))
+
+
+def t_fmt(tenths):
+    if tenths is None or tenths < 0:
+        return None
+    h, rest = divmod(tenths, 36000)
+    m, rest = divmod(rest, 600)
+    sec = rest / 10.0
+    if h:
+        return "%d:%02d:%04.1f" % (h, m, sec)
+    return "%d:%04.1f" % (m, sec)
+
+
 def bt_rows(res, start_list):
     rows = []
     items = res.get("Results") or []
     team = any(x.get("IsTeam") for x in items)
+    cur = None
+    prev_total = 0
     for x in items:
         if team and not x.get("IsTeam"):
+            if cur is not None and x.get("Leg") and str(x.get("Bib")) == str(cur.get("_bib")):
+                tot = t_tenths(x.get("TotalTime"))
+                leg_t = (tot - prev_total) if tot is not None else None
+                if tot is not None:
+                    prev_total = tot
+                lr, tr = x.get("LegRank"), x.get("TeamRankAfterLeg")
+                cur["legs"].append({"leg": x.get("Leg"), "name": x.get("Name"), "nation": x.get("Nat"),
+                                    "shoot": x.get("Shootings"), "time": t_fmt(leg_t),
+                                    "legRank": int(lr) if str(lr or "").isdigit() else None,
+                                    "teamRank": int(tr) if str(tr or "").isdigit() else None,
+                                    "status": x.get("IRM")})
             continue
         rank = x.get("Rank")
         row = {"name": x.get("Name"), "nation": x.get("Nat"),
@@ -355,7 +391,14 @@ def bt_rows(res, start_list):
             if x.get("IRM"):
                 row["status"] = x["IRM"]
                 row["time"] = None
+        if team and not start_list:
+            row["legs"] = []
+            row["_bib"] = x.get("Bib")
+            cur = row
+            prev_total = 0
         rows.append(row)
+    for r in rows:
+        r.pop("_bib", None)
     if start_list:
         rows.sort(key=lambda r: (r["bib"] is None, r["bib"] or 0))
     return rows
@@ -407,6 +450,7 @@ def update_biathlon():
                 "scheduleStatus": c.get("ScheduleStatus"), "resultStatus": c.get("ResultStatus"),
                 "note": "", "results": prev.get("results"), "hasFull": prev.get("hasFull", False),
                 "listType": prev.get("listType"), "resultsFinal": prev.get("resultsFinal", False),
+                "fmt": prev.get("fmt"),
                 "tv": prev.get("tv"),
             }
     # Startlisten und Ergebnisse
@@ -419,7 +463,7 @@ def update_biathlon():
         st = datetime.strptime(r["start"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
         try:
             if r["status"] == "finished":
-                if r.get("resultsFinal"):
+                if r.get("resultsFinal") and r.get("fmt") == RESULT_FMT:
                     continue
                 fetched += 1
                 res = bt_get("Results?RaceId=%s&Language=EN" % r["id"])
@@ -434,37 +478,7 @@ def update_biathlon():
                                  "time": x["time"], "diff": x["diff"], "points": x["points"]}
                                 for x in ranked if x["rank"] <= 10 or x["nation"] == "GER"]
                 r["resultsCount"] = len(ranked)
-                r["hasFull"], r["listType"] = True, "result"
+                r["hasFull"], r["listType"], r["fmt"] = True, "result", RESULT_FMT
                 if now > st + timedelta(hours=48):
                     r["resultsFinal"] = True
-            elif r["status"] in ("scheduled", "changed") and now < st < now + timedelta(hours=36):
-                fetched += 1
-                res = bt_get("StartList?RaceId=%s&Language=EN" % r["id"])
-                rows = bt_rows(res, True)
-                if rows:
-                    write_result_file(r["id"], rows)
-                    r["hasFull"], r["listType"] = True, "start"
-        except Exception as ex:
-            print("Biathlon Details", r["id"], "Fehler:", ex)
-    payload = {"sport": "biathlon", "season": sid,
-               "events": sorted(ev_map.values(), key=lambda x: x.get("start") or ""),
-               "races": sorted(race_map.values(), key=lambda x: x.get("start") or "")}
-    save_if_changed("biathlon.json", payload)
-    return len(events), len(race_map)
-
-
-def main():
-    errors = 0
-    for name, fn in (("Alpin", update_alpine), ("Biathlon", update_biathlon)):
-        try:
-            print(name, "OK:", fn())
-        except Exception as e:
-            errors += 1
-            print(name, "FEHLER:", e)
-    # Nur wenn beide Quellen ausfallen, den Lauf als fehlgeschlagen markieren
-    sys.exit(1 if errors == 2 else 0)
-
-
-if __name__ == "__main__":
-    main()
-        
+            elif r["status"] in ("scheduled", "changed") and now < st < now 
