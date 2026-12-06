@@ -289,69 +289,168 @@ def update_alpine():
 
 
 # ---------------------------------------------------------------- Biathlon
+BT_API = "https://bw.biathlonresults.com/modules/sportapi/api/"
 BT_DISC = {"SP": "Sprint", "PU": "Verfolgung", "IN": "Einzel", "MS": "Massenstart",
-           "RL": "Staffel", "SR": "Single-Mixed-Staffel", "MX": "Mixed-Staffel"}
-BT_SCHEDULE = {"CANCELLED": "cancelled", "POSTPONED": "postponed", "DELAYED": "changed"}
+           "RL": "Staffel", "SR": "Single-Mixed-Staffel"}
+BT_HDR = {
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+    "Accept": "application/json, text/plain, */*",
+    "Origin": "https://www.biathlonworld.com",
+    "Referer": "https://www.biathlonworld.com/",
+}
 
 
-def parse_biathlon(html):
-    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', html, re.S)
-    if not m:
-        raise RuntimeError("Biathlon: eingebettete Daten nicht gefunden")
-    props = json.loads(m.group(1))["props"]["pageProps"]
-    events = props.get("eventInitialState", {}).get("events", [])
-    comps = props.get("competitionsInitialState") or []
-    races = [c for c in comps if isinstance(c, dict) and c.get("RaceId")]
-    return events, races
+def bt_get(path):
+    last = None
+    for i in range(3):
+        try:
+            req = urllib.request.Request(BT_API + path, headers=BT_HDR)
+            with urllib.request.urlopen(req, timeout=40) as r:
+                return json.loads(r.read().decode("utf-8", "replace"))
+        except Exception as e:
+            last = e
+            time.sleep(2 * (i + 1))
+    raise RuntimeError("Biathlon-Abruf fehlgeschlagen: %s (%s)" % (path, last))
+
+
+def bt_status(c):
+    sch = (c.get("ScheduleStatus") or "").upper()
+    if c.get("IsLive"):
+        return "live"
+    if "CANCEL" in sch:
+        return "cancelled"
+    if "POSTPON" in sch:
+        return "postponed"
+    if "DELAY" in sch or "RESCHED" in sch:
+        return "changed"
+    if sch == "FINISHED":
+        return "finished"
+    return "scheduled"
+
+
+def bt_rows(res, start_list):
+    rows = []
+    items = res.get("Results") or []
+    team = any(x.get("IsTeam") for x in items)
+    for x in items:
+        if team and not x.get("IsTeam"):
+            continue
+        rank = x.get("Rank")
+        row = {"name": x.get("Name"), "nation": x.get("Nat"),
+               "bib": int(x["Bib"]) if str(x.get("Bib") or "").isdigit() else None,
+               "rank": int(rank) if str(rank or "").isdigit() else None,
+               "runs": [], "shoot": x.get("Shootings"), "time": None, "diff": None,
+               "points": None, "status": None, "year": None}
+        if start_list:
+            row["rank"] = None
+            row["startTime"] = x.get("StartTime")
+            row["status"] = None
+        else:
+            row["time"] = x.get("TotalTime") or x.get("Result")
+            beh = x.get("Behind")
+            if row["rank"] and row["rank"] > 1 and beh:
+                row["diff"] = beh if beh.startswith("+") else "+" + beh
+            wc = x.get("WC")
+            row["points"] = int(wc) if str(wc or "").isdigit() else None
+            if x.get("IRM"):
+                row["status"] = x["IRM"]
+                row["time"] = None
+        rows.append(row)
+    if start_list:
+        rows.sort(key=lambda r: (r["bib"] is None, r["bib"] or 0))
+    return rows
 
 
 def update_biathlon():
     now = now_utc()
-    html = fetch(BW + "/calendar?CupLevel=1")
-    events, races = parse_biathlon(html)
+    sc = season_code(now)
+    sid = "%02d%02d" % ((sc - 1) % 100, sc % 100)
+    events = [e for e in bt_get("Events?SeasonId=%s&Level=1" % sid) if e.get("Level") == 1]
     if not events:
         raise RuntimeError("Biathlon: keine Events gefunden")
     old = load("biathlon.json") or {}
     ev_map = {e["id"]: e for e in old.get("events", [])}
+    race_map = {r["id"]: r for r in old.get("races", [])}
     for e in events:
-        if e.get("Level") != 1:
-            continue
         ev_map[e["EventId"]] = {
             "id": e["EventId"], "place": e.get("ShortDescription") or e.get("Organizer"),
             "country": e.get("Nat"), "name": e.get("Description"),
-            "start": e.get("StartDate"), "end": e.get("EndDate"),
+            "start": (e.get("StartDate") or "")[:10], "end": (e.get("EndDate") or "")[:10],
             "firstRace": e.get("FirstCompetitionDate"),
             "status": (e.get("EventStatus") or "").strip(), "notes": e.get("Notes"),
         }
-    race_map = {r["id"]: r for r in old.get("races", [])}
-    for c in races:
-        rid = c["RaceId"]
-        eid = rid[:14]
-        ev = ev_map.get(eid, {})
-        sched = (c.get("ScheduleStatus") or "").upper()
-        resst = (c.get("ResultStatus") or "").upper()
-        status = BT_SCHEDULE.get(sched, "scheduled")
-        if status == "scheduled" and resst in ("OFFICIAL", "FINAL", "UNOFFICIAL", "RESULTS", "COMPLETE", "COMPLETED"):
-            status = "finished"
-        if status == "scheduled" and c.get("IsLive"):
-            status = "live"
-        cat = c.get("catId")
-        race_map[rid] = {
-            "id": rid, "sport": "biathlon",
-            "gender": {"SW": "W", "SM": "M"}.get(cat),
-            "discipline": BT_DISC.get(c.get("DisciplineId"), c.get("DisciplineId")),
-            "disciplineName": c.get("Description"), "place": ev.get("place"),
-            "country": ev.get("country"), "venue": c.get("Location"),
-            "start": c.get("StartTime"), "eventId": eid,
-            "status": status, "scheduleStatus": sched, "resultStatus": resst,
-            "note": "", "resultsUrl": "%s/competitions/world-cup/events/x/%s/race/x/%s" % (BW, eid.lower(), rid.lower()),
-            "results": None, "tv": None,
-        }
-    payload = {"sport": "biathlon", "season": events[0].get("SeasonId"),
+    # Rennen je Event
+    for e in events:
+        end = datetime.strptime(e["EndDate"][:10], "%Y-%m-%d").replace(tzinfo=timezone.utc)
+        start = datetime.strptime(e["StartDate"][:10], "%Y-%m-%d").replace(tzinfo=timezone.utc)
+        if now > end + timedelta(days=7) and any(r.get("eventId") == e["EventId"] for r in race_map.values()):
+            continue  # abgeschlossene Events nicht mehr neu abfragen
+        if now < start - timedelta(days=40):
+            continue
+        try:
+            comps = bt_get("Competitions?EventId=%s&Language=EN" % e["EventId"])
+        except Exception as ex:
+            print("Competitions", e["EventId"], "Fehler:", ex)
+            continue
+        for c in comps:
+            rid = c["RaceId"]
+            prev = race_map.get(rid, {})
+            cat = c.get("catId")
+            race_map[rid] = {
+                "id": rid, "sport": "biathlon",
+                "gender": {"SW": "W", "SM": "M", "MX": "X"}.get(cat),
+                "discipline": BT_DISC.get(c.get("DisciplineId"), c.get("DisciplineId")),
+                "disciplineName": c.get("Description"),
+                "place": ev_map[e["EventId"]]["place"], "country": e.get("Nat"),
+                "venue": c.get("Location"), "start": c.get("StartTime"),
+                "eventId": e["EventId"], "status": bt_status(c),
+                "scheduleStatus": c.get("ScheduleStatus"), "resultStatus": c.get("ResultStatus"),
+                "note": "", "results": prev.get("results"), "hasFull": prev.get("hasFull", False),
+                "listType": prev.get("listType"), "resultsFinal": prev.get("resultsFinal", False),
+                "tv": prev.get("tv"),
+            }
+    # Startlisten und Ergebnisse
+    fetched = 0
+    for r in sorted(race_map.values(), key=lambda x: x.get("start") or ""):
+        if fetched >= MAX_RESULT_FETCHES:
+            break
+        if r["status"] in ("cancelled", "postponed") or not r.get("start"):
+            continue
+        st = datetime.strptime(r["start"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        try:
+            if r["status"] == "finished":
+                if r.get("resultsFinal"):
+                    continue
+                fetched += 1
+                res = bt_get("Results?RaceId=%s&Language=EN" % r["id"])
+                if not res.get("IsResult"):
+                    continue
+                rows = bt_rows(res, False)
+                if not rows:
+                    continue
+                write_result_file(r["id"], rows)
+                ranked = [x for x in rows if x["rank"]]
+                r["results"] = [{"rank": x["rank"], "bib": x["bib"], "name": x["name"], "nation": x["nation"],
+                                 "time": x["time"], "diff": x["diff"], "points": x["points"]}
+                                for x in ranked if x["rank"] <= 10 or x["nation"] == "GER"]
+                r["resultsCount"] = len(ranked)
+                r["hasFull"], r["listType"] = True, "result"
+                if now > st + timedelta(hours=48):
+                    r["resultsFinal"] = True
+            elif r["status"] in ("scheduled", "changed") and now < st < now + timedelta(hours=36):
+                fetched += 1
+                res = bt_get("StartList?RaceId=%s&Language=EN" % r["id"])
+                rows = bt_rows(res, True)
+                if rows:
+                    write_result_file(r["id"], rows)
+                    r["hasFull"], r["listType"] = True, "start"
+        except Exception as ex:
+            print("Biathlon Details", r["id"], "Fehler:", ex)
+    payload = {"sport": "biathlon", "season": sid,
                "events": sorted(ev_map.values(), key=lambda x: x.get("start") or ""),
                "races": sorted(race_map.values(), key=lambda x: x.get("start") or "")}
     save_if_changed("biathlon.json", payload)
-    return len(events), len(races)
+    return len(events), len(race_map)
 
 
 def main():
@@ -368,4 +467,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-                  
+        
