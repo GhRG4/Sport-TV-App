@@ -161,7 +161,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 /* ---------- Namen & Formate ---------- */
 const DISC_DE={SL:'Slalom',GS:'Riesenslalom',SG:'Super-G',DH:'Abfahrt',AC:'Kombination',PAR:'Parallel',PGS:'Parallel-RS',PSL:'Parallel-Slalom',TE:'Teamevent'};
 const SPORT_DE={alpine:'Ski alpin',biathlon:'Biathlon'};
-const GEN_DE={M:'Herren',W:'Damen'};
+const GEN_DE={M:'Herren',W:'Damen',X:'Mixed'};
 const tf=new Intl.DateTimeFormat('de-DE',{hour:'2-digit',minute:'2-digit'});
 const dfDay=new Intl.DateTimeFormat('de-DE',{weekday:'short',day:'numeric',month:'short'});
 const dfLong=new Intl.DateTimeFormat('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
@@ -194,16 +194,16 @@ function normalize(alp,bia){
     id:r.id,kind:'race',sport:'alpine',gender:r.gender,discipline:DISC_DE[r.discipline]||r.discipline||r.disciplineName,
     title:(DISC_DE[r.discipline]||r.discipline||'Rennen'),place:r.place,country:r.country,
     start:new Date(r.start),status:r.status,note:r.note,localRuns:r.localRuns||[],
-    results:r.results,resultsCount:r.resultsCount,hasFull:r.hasFull,resultsUrl:r.resultsUrl,tv:r.tv,dur:(r.localRuns||[]).length>1?3:2}));
+    results:r.results,resultsCount:r.resultsCount,hasFull:r.hasFull,listType:'result',tv:r.tv,dur:(r.localRuns||[]).length>1?3:2}));
   (bia?.races||[]).forEach(r=>{raceEvents.add(r.eventId);items.push({
     id:r.id,kind:'race',sport:'biathlon',gender:r.gender,discipline:r.discipline,title:bTitle(r),
     place:r.place,country:r.country,venue:r.venue,start:new Date(r.start),status:r.status,note:r.note,localRuns:[],
-    results:r.results,resultsUrl:r.resultsUrl,tv:r.tv,dur:/Staffel/i.test(r.discipline||'')?2:1.5})});
+    results:r.results,resultsCount:r.resultsCount,hasFull:r.hasFull,listType:r.listType,tv:r.tv,dur:/Staffel/i.test(r.discipline||'')?2:1.5})});
   (bia?.events||[]).forEach(e=>{
     if(raceEvents.has(e.id)||!e.start)return;
-    const end=new Date(e.end||e.start);
+    const end=new Date((e.end||e.start).slice(0,10)+'T23:59:59');
     items.push({id:e.id,kind:'event',sport:'biathlon',title:'Weltcup '+e.place,place:e.place,country:e.country,
-      start:new Date(e.start),end,status:(e.status||'').toLowerCase().includes('cancel')?'cancelled':'scheduled',localRuns:[],dur:0});
+      start:new Date(e.start.slice(0,10)+'T00:00:00'),end,status:(e.status||'').toLowerCase().includes('cancel')?'cancelled':'scheduled',localRuns:[],dur:0});
   });
   items.sort((a,b)=>a.start-b.start);
   return items;
@@ -270,7 +270,7 @@ function Detail({r,now,fav,onFav,onClose,onFull,cfg,sched}){
     </dl>
     ${!isEv&&html`<div class="btns">
       <button class=${'btn'+(fav?'':' pri')} onClick=${()=>onFav(r.id)}>${fav?'★ Favorit entfernen':'☆ Als Favorit'}</button>
-      ${r.hasFull&&html`<button class="btn" onClick=${onFull}>Komplettes Ergebnis</button>`}
+      ${r.hasFull&&html`<button class="btn" onClick=${onFull}>${r.listType==='start'?'Startliste':'Komplettes Ergebnis'}</button>`}
     </div>`}
     ${rows.length>0&&html`<${Frag}><h3>Ergebnis (Top 10 + deutsche Starter)</h3>
       <table><thead><tr><th class="n">Pl.</th><th>Name</th><th></th><th class="n">Zeit</th></tr></thead><tbody>
@@ -286,23 +286,30 @@ function FullResults({r,onClose}){
   useEffect(()=>{
     fetchData('results/'+r.id).then(j=>setRows(j.rows)).catch(()=>setErr(true));
   },[r.id]);
+  const isStart=!!(rows&&rows.some(x=>x.startTime));
   const two=rows&&rows.some(x=>x.runs&&x.runs.length>1);
+  const shoot=rows&&rows.some(x=>x.shoot);
   const list=rows?rows.filter(x=>!ger||x.nation==='GER'):[];
   const gen=r.gender?GEN_DE[r.gender]:'';
-  return html`<div class="full"><div class="hd"><div><h2>${r.title+(gen?' · '+gen:'')}</h2><div class="sub">${r.place+' · '+dfShort.format(r.start)+' · '+(rows?rows.length+' Starter':'')}</div></div>
+  const hm=iso=>{try{return tf.format(new Date(iso))}catch(e){return ''}};
+  return html`<div class="full"><div class="hd"><div><h2>${(isStart?'Startliste: ':'')+r.title+(gen?' · '+gen:'')}</h2><div class="sub">${r.place+' · '+dfShort.format(r.start)+' · '+(rows?rows.length+' Starter':'')}</div></div>
     <button class="icb" onClick=${onClose} aria-label="Schließen">✕</button></div>
     <div class="bd">
       <div class="chips" style=${st("padding:8px 0")}><button class=${'chip'+(ger?' on':'')} onClick=${()=>setGer(!ger)}>Nur deutsche Starter</button></div>
-      ${err&&html`<div class="empty">Das komplette Ergebnis wird beim nächsten Daten-Update geladen.</div>`}
+      ${err&&html`<div class="empty">Die Liste wird beim nächsten Daten-Update geladen.</div>`}
       ${!rows&&!err&&html`<div class="empty">Lade …</div>`}
-      ${rows&&html`<${Frag}><table><thead><tr><th class="n">Pl.</th><th>Name</th>${two?html`<${Frag}><th class="n">Lauf 1</th><th class="n">Lauf 2</th><//>`:html`<th class="n">Lauf</th>`}<th class="n">Zeit</th></tr></thead><tbody>
-        ${list.map(x=>html`<tr key=${(x.bib||'')+x.name} class=${(x.nation==='GER'?'de ':'')+(x.rank==null?'out':'')}>
-          <td class="n">${x.rank==null?'–':x.rank}</td>
+      ${rows&&html`<${Frag}><table><thead><tr><th class="n">${isStart?'Nr.':'Pl.'}</th><th>Name</th>
+        ${two?html`<${Frag}><th class="n">Lauf 1</th><th class="n">Lauf 2</th><//>`:null}
+        ${shoot&&!isStart?html`<th class="n">Schießen</th>`:null}
+        <th class="n">${isStart?'Start':'Zeit'}</th></tr></thead><tbody>
+        ${list.map(x=>html`<tr key=${(x.bib||'')+x.name} class=${(x.nation==='GER'?'de ':'')+(x.rank==null&&!isStart?'out':'')}>
+          <td class="n">${isStart?(x.bib==null?'':x.bib):(x.rank==null?'–':x.rank)}</td>
           <td class="nm">${x.name}<small>${x.nation}</small></td>
-          ${two?html`<${Frag}><td class="n">${(x.runs||[])[0]||''}</td><td class="n">${(x.runs||[])[1]||''}</td><//>`:html`<td class="n">${x.rank==null?'':(x.runs||[])[0]||''}</td>`}
-          <td class="n">${x.rank==null?html`<small>${x.status||''}</small>`:(x.diff||x.time||'')}</td></tr>`)}
+          ${two?html`<${Frag}><td class="n">${(x.runs||[])[0]||''}</td><td class="n">${(x.runs||[])[1]||''}</td><//>`:null}
+          ${shoot&&!isStart?html`<td class="n">${x.shoot||''}</td>`:null}
+          <td class="n">${isStart?hm(x.startTime):(x.rank==null?html`<small>${x.status||''}</small>`:(x.diff||x.time||''))}</td></tr>`)}
       </tbody></table>
-      <div class="sub" style=${st("margin:8px 0")}>Platz 1 mit Gesamtzeit, danach Rückstand. Zeiten in Rennzeit, nicht Tageszeit.</div><//>`}
+      <div class="sub" style=${st("margin:8px 0")}>${isStart?'Startzeiten in deiner Zeit.':'Platz 1 mit Gesamtzeit, danach Rückstand.'+(shoot?' Schießen: Fehler je Schießen (z. B. 0+1).':'')}</div><//>`}
     </div></div>`;
 }
 const MONTHS=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
