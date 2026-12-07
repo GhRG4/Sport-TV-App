@@ -1,0 +1,72 @@
+[
+ {
+  "name": "ibu-AthletBio",
+  "url": "https://bw.biathlonresults.com/modules/sportapi/api/AthletBio?IBUId=BTGER21606199601",
+  "status": 404,
+  "error": "HTTP Error 404: Not Found"
+ },
+ {
+  "name": "ibu-CISBIOC",
+  "url": "https://bw.biathlonresults.com/modules/sportapi/api/CISBIOC?IBUId=BTGER21606199601",
+  "status": 404,
+  "error": "HTTP Error 404: Not Found"
+ },
+ {
+  "name": "ibu-CISBIOS",
+  "url": "https://bw.biathlonresults.com/modules/sportapi/api/CISBIOS?IBUId=BTGER21606199601",
+  "status": 200,
+  "bytes": 15867,
+  "ms": 358
+ },
+ {
+  "name": "ibu-Athletes",
+  "url": "https://bw.biathlonresults.com/modules/sportapi/api/Athletes?FamilyName=Hettich&GivenName=",
+  "status": 200,
+  "bytes": 356,
+  "ms": 311
+ },
+ {
+  "name": "ibu-AthleteResults",
+  "url": "https://bw.biathlonresults.com/modules/sportapi/api/AthleteResults?IBUId=BTGER21606199601",
+  "status": 404,
+  "error": "HTTP Error 404: Not Found"
+ },
+ {
+  "name": "ibu-Results-athlete",
+  "url": "https://bw.biathlonresults.com/modules/sportapi/api/Results?IBUId=BTGER21606199601",
+  "status": 404,
+  "error": "HTTP Error 404: Not Found"
+ },
+ {
+  "name": "fis-bio-269077",
+  "url": "https://www.fis-ski.com/DB/general/athlete-biography.html?sectorcode=AL&competitorid=269077",
+  "status": 200,
+  "bytes": 226181,
+  "ms": 628,
+  "links": [
+   "athlete-biography.html?sectorcode=AL&seasoncode=2025&categorycode=WC&position=4&type=result&competitorid=269077",
+   "athlete-biography.html?sectorcode=AL&seasoncode=2026&categorycode=WC&position=4&type=result&competitorid=269077",
+   "athlete-biography.html?sectorcode=AL&seasoncode=2027&categorycode=WC&position=4&type=result&competitorid=269077"
+  ]
+ },
+ {
+  "name": "fis-bio-269077-cups",
+  "url": "https://www.fis-ski.com/DB/general/athlete-biography.html?sectorcode=AL&competitorid=269077&type=cups&cupcode=WC",
+  "status": 200,
+  "bytes": 196382,
+  "ms": 483,
+  "links": []
+ },
+ {
+  "name": "fis-bio-221779",
+  "url": "https://www.fis-ski.com/DB/general/athlete-biography.html?sectorcode=AL&competitorid=221779",
+  "status": 200,
+  "bytes": 226243,
+  "ms": 735,
+  "links": [
+   "athlete-biography.html?sectorcode=AL&seasoncode=2025&categorycode=WC&position=4&type=result&competitorid=221779",
+   "athlete-biography.html?sectorcode=AL&seasoncode=2026&categorycode=WC&position=4&type=result&competitorid=221779",
+   "athlete-biography.html?sectorcode=AL&seasoncode=2027&categorycode=WC&position=4&type=result&competitorid=221779"
+  ]
+ }
+]
