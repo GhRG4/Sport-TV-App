@@ -26,8 +26,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .bar h1{font-size:19px;margin:0;font-weight:700}
 .sub{font-size:12px;color:var(--mut)}
 .icb{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-size:20px;color:var(--mut)}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--line);border-radius:10px;padding:2px;margin:6px 0}
-.seg button{padding:7px 0;border-radius:8px;font-weight:600;color:var(--mut)}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);background:var(--line);border-radius:10px;padding:2px;margin:6px 0}
+.seg button{padding:7px 0;border-radius:8px;font-weight:600;color:var(--mut);font-size:13.5px}
 .seg button.on{background:var(--card);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.15)}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
@@ -117,6 +117,12 @@ textarea,input.in{width:100%;padding:10px;border:1px solid var(--line);border-ra
 .full tr.tap td{cursor:pointer}
 .full tr.tap td.nm::after{content:'›';color:var(--mut);margin-left:6px;font-weight:700}
 .full .hint{font-size:12px;color:var(--mut);margin:0 0 6px}
+.cup{padding:6px 12px 0}
+.cup table{background:var(--card);border-radius:10px;overflow:hidden}
+.cup td.nm small{color:var(--mut);margin-left:6px}
+.cup .info{font-size:12px;color:var(--mut);margin:6px 2px 8px}
+.yb{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--mut)}
+.yb.yellow{background:#f2b01e}.yb.red{background:#d32f2f}.yb.green{background:#2e9e5b}.yb.blue{background:#1a73e8}
 @keyframes pulse{50%{opacity:.5}}.badge.live{animation:pulse 1.6s infinite}
 </style>
 </head>
@@ -417,6 +423,58 @@ function TeamSheet({t,r,onClose}){
     <div class="sub" style=${st("margin:8px 0")}>Schießen: Strafrunden + Nachlader je Schießen. Zeit: Etappenzeit. Pl.: Platz der Mannschaft nach der Etappe.${t.shoot?' Summe der Mannschaft: liegend '+sp(t.shoot)[0]+', stehend '+sp(t.shoot)[1]+'.':''}</div>
   <//>`;
 }
+const GER_ONLY='Nur deutsche';
+const GORD=['W','M','X'],CORD=['ALL','TS','DH','SG','GS','SL','AC','SP','PU','IN','MS','RL','NC'];
+function Standings(){
+  const [data,setData]=useState(()=>store.get('sp.stand',null));
+  const [sel,setSel]=useState(()=>({sport:'alpine',g:'W',cup:'ALL',ger:false,...store.get('sp.cupsel',{})}));
+  const [err,setErr]=useState(false);
+  useEffect(()=>{
+    Promise.all([fetchData('standings-alpine').catch(()=>null),fetchData('standings-biathlon').catch(()=>null)]).then(([a,b])=>{
+      if(!a&&!b){setErr(true);return}
+      const prev=store.get('sp.stand',{})||{};
+      const d={alpine:a||prev.alpine,biathlon:b||prev.biathlon};
+      store.set('sp.stand',d);setData(d);setErr(false);
+    });
+  },[]);
+  useEffect(()=>store.set('sp.cupsel',sel),[sel]);
+  const sd=data&&data[sel.sport];
+  const gens=sd?GORD.filter(x=>sd.cups[x]):[];
+  const g=gens.includes(sel.g)?sel.g:gens[0];
+  const cups=(sd&&g&&sd.cups[g])||{};
+  const keys=CORD.filter(k=>cups[k]);
+  const ck=cups[sel.cup]?sel.cup:keys[0];
+  const cup=cups[ck];
+  const rows=cup?cup.rows.filter(r=>!sel.ger||r.nation==='GER'):[];
+  const gl={W:'Damen',M:'Herren',X:'Mixed'};
+  const chip=(label,on,fn,k)=>html`<button key=${k||label} class=${'chip'+(on?' on':'')} onClick=${fn}>${label}</button>`;
+  const asOf=cup&&cup.asOf?new Date(cup.asOf).toLocaleDateString('de-DE',{day:'numeric',month:'numeric'}):null;
+  return html`<div class="cup">
+    <div class="chips" style=${st("padding:4px 0")}>
+      ${['alpine','biathlon'].map(k=>chip(SPORT_DE[k],sel.sport===k,()=>setSel(p=>({...p,sport:k})),k))}
+      ${chip(GER_ONLY,sel.ger,()=>setSel(p=>({...p,ger:!p.ger})),'ger')}
+    </div>
+    <div class="chips" style=${st("padding:0 0 4px")}>
+      ${gens.map(x=>chip(gl[x]||x,g===x,()=>setSel(p=>({...p,g:x})),x))}
+    </div>
+    <div class="chips" style=${st("padding:0 0 4px")}>
+      ${keys.map(k=>chip(cups[k].name,ck===k,()=>setSel(p=>({...p,cup:k})),k))}
+    </div>
+    ${err&&!data&&html`<div class="empty">Der Weltcupstand wird beim nächsten Daten-Update geladen.</div>`}
+    ${!data&&!err&&html`<div class="empty">Lade …</div>`}
+    ${data&&!cup&&html`<div class="empty">Noch keine Wertung vorhanden.</div>`}
+    ${cup&&html`<${Frag}>
+      <div class="info">${cup.total&&cup.done?'Stand nach '+cup.done+' von '+cup.total+' Rennen':'Wertung der Saison'}${asOf?' · '+asOf:''}${sd.cups&&sel.sport==='biathlon'?' · Punkt: Trikot der Führenden':''}</div>
+      <table><thead><tr><th class="n">Pl.</th><th>Name</th><th class="n">Punkte</th></tr></thead><tbody>
+        ${rows.map((r,i)=>html`<tr key=${r.rank+r.name+i} class=${r.nation==='GER'?'de':''}>
+          <td class="n">${r.rank}</td>
+          <td class="nm">${r.bib?html`<span class=${'yb '+r.bib}></span>`:null}${r.name}<small>${r.nation}</small></td>
+          <td class="n">${r.points==null?'':r.points}</td></tr>`)}
+      </tbody></table>
+      ${rows.length===0&&html`<div class="empty">Keine deutschen Starter in dieser Wertung.</div>`}
+    <//>`}
+  </div>`;
+}
 function FilterSheet({f,setF,opts,count,onClose}){
   const tog=(key,val)=>setF(p=>{const a=p[key]||[];return {...p,[key]:a.includes(val)?a.filter(x=>x!==val):[...a,val]}});
   const grp=(label,key,list,fmt)=>html`<div class="grp"><h3>${label}</h3><div class="chips" style=${st("flex-wrap:wrap;overflow:visible")}>
@@ -493,10 +551,10 @@ function App(){
   useEffect(()=>{teamRef.current=team;if(team)history.pushState({m:3},'')},[team]);
   useEffect(()=>{const p=()=>{if(teamRef.current){setTeam(null);return}if(fullRef.current){setFull(false);return}const pp=pending.current;pending.current=null;setOpen(null);setFsheet(false);setMenu(false);setPanel(pp||null)};window.addEventListener('popstate',p);return()=>window.removeEventListener('popstate',p)},[]);
   const touch=useRef(null);
-  const onTS=e=>{const t=e.touches&&e.touches[0];if(!t||anyOpen||(e.target.closest&&e.target.closest('.chips,.sheet,.full,.menu,.back,table,input'))){touch.current=null;return}touch.current={x:t.clientX,y:t.clientY}};
+  const onTS=e=>{const t=e.touches&&e.touches[0];if(!t||anyOpen||(e.target.closest&&e.target.closest('.chips,.sheet,.full,.menu,.back,input'))){touch.current=null;return}touch.current={x:t.clientX,y:t.clientY}};
   const onTE=e=>{const s0=touch.current;if(!s0)return;touch.current=null;const t=e.changedTouches[0];const dx=t.clientX-s0.x,dy=t.clientY-s0.y;
     if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6)return;
-    const order=['next','past','cal'];const i=order.indexOf(tab);const j=dx<0?i+1:i-1;
+    const order=['next','past','cal','cup'];const i=order.indexOf(tab);const j=dx<0?i+1:i-1;
     if(j>=0&&j<order.length){setTab(order[j]);window.scrollTo(0,0)}};
   const closeAll=()=>{setOpen(null);setFsheet(false);setMenu(false)};
 
@@ -600,11 +658,12 @@ function App(){
         <button class="icb" aria-label="Menü" onClick=${()=>setMenu(m=>!m)}>${html`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>`}</button>
         <div><h1>Wintersport</h1>
         <div class="sub">${refreshing?'Aktualisierung läuft …':loading?'Lade …':(raw&&raw.fetched?'Aktualisiert '+ago(raw.fetched):'')}</div></div></div>
-        <button class="icb" aria-label="Filter" onClick=${()=>setFsheet(true)}>${html`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/></svg>`}${activeCount>0?html`<span class="badge" style=${st("margin-left:2px;background:var(--acc);color:var(--accfg)")}>${activeCount}</span>`:null}</button></div>
-      <div class="seg"><button class=${tab==='next'?'on':''} onClick=${()=>setTab('next')}>Als Nächstes</button>
+        <button class="icb" aria-label="Filter" style=${st(tab==='cup'?'visibility:hidden':'')} onClick=${()=>setFsheet(true)}>${html`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/></svg>`}${activeCount>0?html`<span class="badge" style=${st("margin-left:2px;background:var(--acc);color:var(--accfg)")}>${activeCount}</span>`:null}</button></div>
+      <div class="seg"><button class=${tab==='next'?'on':''} onClick=${()=>setTab('next')}>Termine</button>
         <button class=${tab==='past'?'on':''} onClick=${()=>setTab('past')}>Ergebnisse</button>
-        <button class=${tab==='cal'?'on':''} onClick=${()=>setTab('cal')}>Kalender</button></div>
-      <div class="chips">
+        <button class=${tab==='cal'?'on':''} onClick=${()=>setTab('cal')}>Kalender</button>
+        <button class=${tab==='cup'?'on':''} onClick=${()=>setTab('cup')}>Weltcup</button></div>
+      <div class="chips" style=${st(tab==='cup'?'display:none':'')}>
         <button class=${'chip'+(f.fav?' on':'')} onClick=${()=>setF(p=>({...p,fav:!p.fav}))}>★ Favoriten</button>
         <button class=${'chip'+(f.sports.includes('alpine')?' on':'')} onClick=${()=>chipTog('sports','alpine')}>Ski alpin</button>
         <button class=${'chip'+(f.sports.includes('biathlon')?' on':'')} onClick=${()=>chipTog('sports','biathlon')}>Biathlon</button>
@@ -616,10 +675,11 @@ function App(){
     ${tokDays!==null&&tokDays<=7&&html`<div class=${'warn-bar'+(tokDays<0?' bad':'')}><span>${tokDays<0?'Dein GitHub-Token ist abgelaufen.':tokDays===0?'Dein GitHub-Token läuft heute ab.':'Dein GitHub-Token läuft in '+tokDays+' Tag'+(tokDays===1?'':'en')+' ab.'}</span><button onClick=${()=>openHelp('')}>Erneuern</button></div>`}
     ${err&&html`<div class="note err">${err} <button style=${st("text-decoration:underline")} onClick=${()=>load(true)}>Erneut versuchen</button></div>`}
     ${!raw&&!err&&html`<div class="empty">Lade Termine …</div>`}
-    ${raw&&tab!=='cal'&&groups.length===0&&html`<div class="empty">${tab==='next'?'Keine kommenden Termine für diese Auswahl.':'Noch keine Ergebnisse für diese Auswahl.'}
+    ${raw&&(tab==='next'||tab==='past')&&groups.length===0&&html`<div class="empty">${tab==='next'?'Keine kommenden Termine für diese Auswahl.':'Noch keine Ergebnisse für diese Auswahl.'}
       ${(activeCount>0||f.fav)&&html`<div><button onClick=${()=>setF(EMPTY_F)}>Filter zurücksetzen</button></div>`}</div>`}
+    ${tab==='cup'&&html`<${Standings}/>`}
     ${tab==='cal'&&raw&&html`<${Calendar} items=${filtered} now=${now} favs=${favs} onFav=${toggleFav} onOpen=${openItem}/>`}
-    ${tab!=='cal'&&groups.map(g=>html`<div key=${g.k}>
+    ${(tab==='next'||tab==='past')&&groups.map(g=>html`<div key=${g.k}>
       <div class=${'day'+(dayLabel(g.d)==='Heute'?' today':'')}>${dayLabel(g.d)}${dayLabel(g.d).length<9?' · '+dfShort.format(g.d):''}</div>
       ${g.items.map(r=>html`<${Row} key=${r.id} r=${r} now=${now} fav=${favs.includes(r.id)} onFav=${toggleFav} onOpen=${openItem}/>`)}
     </div>`)}
