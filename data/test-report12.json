@@ -1,0 +1,56 @@
+[
+ {
+  "race": "131601",
+  "variant": "res",
+  "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=131601&seasoncode=2027",
+  "status": 200,
+  "bytes": 207886,
+  "athlete_rows": 0,
+  "has_startlist_word": false
+ },
+ {
+  "race": "131601",
+  "variant": "start",
+  "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=131601&seasoncode=2027&type=startlist",
+  "status": 200,
+  "bytes": 207931,
+  "athlete_rows": 0,
+  "has_startlist_word": true
+ },
+ {
+  "race": "131706",
+  "variant": "res",
+  "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=131706&seasoncode=2027",
+  "status": 200,
+  "bytes": 207465,
+  "athlete_rows": 0,
+  "has_startlist_word": false
+ },
+ {
+  "race": "131706",
+  "variant": "start",
+  "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=131706&seasoncode=2027&type=startlist",
+  "status": 200,
+  "bytes": 207525,
+  "athlete_rows": 0,
+  "has_startlist_word": true
+ },
+ {
+  "race": "131707",
+  "variant": "res",
+  "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=131707&seasoncode=2027",
+  "status": 200,
+  "bytes": 207459,
+  "athlete_rows": 0,
+  "has_startlist_word": false
+ },
+ {
+  "race": "131707",
+  "variant": "start",
+  "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=131707&seasoncode=2027&type=startlist",
+  "status": 200,
+  "bytes": 207519,
+  "athlete_rows": 0,
+  "has_startlist_word": true
+ }
+]
