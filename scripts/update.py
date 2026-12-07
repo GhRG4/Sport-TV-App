@@ -2,6 +2,7 @@
 """Holt Wintersport-Daten (Ski alpin: FIS, Biathlon: biathlonworld.com)
 und schreibt data/alpine.json und data/biathlon.json."""
 import json, os, re, sys, time, urllib.request, urllib.error
+import standings
 from datetime import datetime, timezone, timedelta
 
 UA = {
@@ -517,6 +518,17 @@ def main():
             entry = {"checked": entry.get("checked"), "lastTry": iso(now_utc()), "ok": False, "error": str(e)[:120]}
         status[key] = entry
     write_status(status)
+    # Weltcupstand (Fehler hier lassen den Lauf nicht scheitern)
+    try:
+        sc = season_code(now_utc())
+        standings.update_alpine_standings(fetch, FIS, sc, load("alpine.json"), save_if_changed)
+    except Exception as e:
+        print("Weltcupstand Alpin FEHLER:", e)
+    try:
+        sc = season_code(now_utc())
+        standings.update_biathlon_standings(bt_get, "%02d%02d" % ((sc - 1) % 100, sc % 100), save_if_changed)
+    except Exception as e:
+        print("Weltcupstand Biathlon FEHLER:", e)
     # Nur wenn beide Quellen ausfallen, den Lauf als fehlgeschlagen markieren
     sys.exit(1 if errors == 2 else 0)
 
