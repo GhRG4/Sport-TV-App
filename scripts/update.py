@@ -3,6 +3,7 @@
 und schreibt data/alpine.json und data/biathlon.json."""
 import json, os, re, sys, time, urllib.request, urllib.error
 import standings
+import profiles
 from datetime import datetime, timezone, timedelta
 
 UA = {
@@ -13,7 +14,8 @@ UA = {
 FIS = "https://www.fis-ski.com/DB"
 BW = "https://www.biathlonworld.com"
 DATA = "data"
-MAX_RESULT_FETCHES = 12
+MAX_RESULT_FETCHES = 20
+RESULT_FMT = 3
 
 
 def fetch(url, tries=3):
@@ -154,7 +156,9 @@ def parse_results(html, top=10, extra_nation="GER"):
         if rank > 1 and dedup and dedup[-1].startswith("+"):
             diff = dedup.pop()
         total = dedup.pop() if dedup else None
+        pid_m = re.search(r"competitorid=(\d+)", r)
         out.append({"rank": rank, "bib": int(bib_m.group(1)) if bib_m else None,
+                    "pid": "AL" + pid_m.group(1) if pid_m else None,
                     "name": strip_tags(name_m.group(1)), "nation": nat_m.group(1),
                     "time": total, "diff": diff, "points": points})
     keep = [x for x in out if x["rank"] <= top or x["nation"] == extra_nation]
@@ -183,7 +187,9 @@ def parse_results_full(html):
         for c in cells:
             if not dedup or dedup[-1] != c:
                 dedup.append(c)
+        pid_m = re.search(r"competitorid=(\d+)", r)
         row = {"name": strip_tags(name_m.group(1)), "nation": nat_m.group(1),
+               "pid": "AL" + pid_m.group(1) if pid_m else None,
                "year": int(year_m[-1]) if year_m else None,
                "bib": int(bib_m.group(1)) if bib_m else None,
                "rank": int(rank_m.group(1)) if rank_m else None,
@@ -211,10 +217,12 @@ def parse_results_full(html):
     return out
 
 
-def write_result_file(race_id, rows):
+def write_result_file(race_id, rows, start_list=False):
     os.makedirs(os.path.join(DATA, 'results'), exist_ok=True)
     path = os.path.join(DATA, 'results', race_id + '.json')
     payload = {'id': race_id, 'rows': rows}
+    if start_list:
+        payload['startList'] = True
     new = json.dumps(payload, ensure_ascii=False, separators=(',', ':'), sort_keys=True)
     try:
         if open(path, encoding='utf-8').read() == new:
@@ -243,6 +251,10 @@ def update_alpine():
             r["resultsFinal"] = prev.get("resultsFinal", False)
             r["resultTries"] = prev.get("resultTries", 0)
             r["hasFull"] = prev.get("hasFull", False)
+            r["listType"] = prev.get("listType")
+            r["fmt"] = prev.get("fmt")
+            if prev.get("results") and r["status"] == "scheduled":
+                r["status"] = "finished"
         races[r["id"]] = r
     # Rennen, die früher im Kalender standen und jetzt fehlen
     for rid, prev in old_races.items():
@@ -260,12 +272,12 @@ def update_alpine():
         start = datetime.strptime(r["start"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
         if now < start + timedelta(hours=3):
             continue
-        if r.get("resultsFinal") and r.get("hasFull"):
+        if r.get("resultsFinal") and r.get("hasFull") and r.get("fmt") == RESULT_FMT:
             continue
         if not r.get("results") and r.get("resultTries", 0) >= 3 and now > start + timedelta(days=7):
             continue
         recent = now < start + timedelta(hours=48)
-        if r.get("results") and not recent and r.get("hasFull"):
+        if r.get("results") and not recent and r.get("hasFull") and r.get("fmt") == RESULT_FMT:
             r["resultsFinal"] = True
             continue
         if fetched >= MAX_RESULT_FETCHES:
@@ -278,11 +290,30 @@ def update_alpine():
                 r["results"], r["resultsCount"] = res, total
                 r["status"] = "finished"
                 write_result_file(r["id"], parse_results_full(html))
-                r["hasFull"] = True
+                r["hasFull"], r["listType"], r["fmt"] = True, "result", RESULT_FMT
             else:
                 r["resultTries"] = r.get("resultTries", 0) + 1
         except Exception as e:
             print("Ergebnisse", r["id"], "Fehler:", e)
+    starts = 0
+    for r in sorted(races.values(), key=lambda x: x["start"]):
+        if starts >= 8 or r["status"] != "scheduled":
+            continue
+        start = datetime.strptime(r["start"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        if not (now < start < now + timedelta(days=3)):
+            continue
+        starts += 1
+        try:
+            html = fetch("%s/general/results.html?sectorcode=AL&raceid=%s&seasoncode=%d" % (FIS, r["raceId"], sc))
+            rows = parse_results_full(html)
+            if len(rows) >= 10 and not any(x["rank"] for x in rows):
+                for x in rows:
+                    x["status"], x["runs"] = None, []
+                rows.sort(key=lambda x: (x["bib"] is None, x["bib"] or 0))
+                write_result_file(r["id"], rows, True)
+                r["hasFull"], r["listType"] = True, "start"
+        except Exception as e:
+            print("Startliste", r["id"], "Fehler:", e)
     payload = {"sport": "alpine", "season": "%d/%02d" % (sc - 1, sc % 100),
                "races": sorted(races.values(), key=lambda x: x["start"])}
     save_if_changed("alpine.json", payload)
@@ -290,7 +321,6 @@ def update_alpine():
 
 
 # ---------------------------------------------------------------- Biathlon
-RESULT_FMT = 2
 BT_API = "https://bw.biathlonresults.com/modules/sportapi/api/"
 BT_DISC = {"SP": "Sprint", "PU": "Verfolgung", "IN": "Einzel", "MS": "Massenstart",
            "RL": "Staffel", "SR": "Single-Mixed-Staffel"}
@@ -367,6 +397,7 @@ def bt_rows(res, start_list):
                     prev_total = tot
                 lr, tr = x.get("LegRank"), x.get("TeamRankAfterLeg")
                 cur["legs"].append({"leg": x.get("Leg"), "name": x.get("Name"), "nation": x.get("Nat"),
+                                    "pid": x.get("IBUId"),
                                     "shoot": x.get("Shootings"), "time": t_fmt(leg_t),
                                     "legRank": int(lr) if str(lr or "").isdigit() else None,
                                     "teamRank": int(tr) if str(tr or "").isdigit() else None,
@@ -374,6 +405,7 @@ def bt_rows(res, start_list):
             continue
         rank = x.get("Rank")
         row = {"name": x.get("Name"), "nation": x.get("Nat"),
+               "pid": None if x.get("IsTeam") else x.get("IBUId"),
                "bib": int(x["Bib"]) if str(x.get("Bib") or "").isdigit() else None,
                "rank": int(rank) if str(rank or "").isdigit() else None,
                "runs": [], "shoot": x.get("Shootings"), "time": None, "diff": None,
@@ -475,19 +507,19 @@ def update_biathlon():
                     continue
                 write_result_file(r["id"], rows)
                 ranked = [x for x in rows if x["rank"]]
-                r["results"] = [{"rank": x["rank"], "bib": x["bib"], "name": x["name"], "nation": x["nation"],
+                r["results"] = [{"rank": x["rank"], "bib": x["bib"], "pid": x.get("pid"), "name": x["name"], "nation": x["nation"],
                                  "time": x["time"], "diff": x["diff"], "points": x["points"]}
                                 for x in ranked if x["rank"] <= 10 or x["nation"] == "GER"]
                 r["resultsCount"] = len(ranked)
                 r["hasFull"], r["listType"], r["fmt"] = True, "result", RESULT_FMT
                 if now > st + timedelta(hours=48):
                     r["resultsFinal"] = True
-            elif r["status"] in ("scheduled", "changed") and now < st < now + timedelta(hours=36):
+            elif r["status"] in ("scheduled", "changed") and now < st < now + timedelta(days=7):
                 fetched += 1
                 res = bt_get("StartList?RaceId=%s&Language=EN" % r["id"])
                 rows = bt_rows(res, True)
                 if rows:
-                    write_result_file(r["id"], rows)
+                    write_result_file(r["id"], rows, True)
                     r["hasFull"], r["listType"] = True, "start"
         except Exception as ex:
             print("Biathlon Details", r["id"], "Fehler:", ex)
@@ -518,17 +550,26 @@ def main():
             entry = {"checked": entry.get("checked"), "lastTry": iso(now_utc()), "ok": False, "error": str(e)[:120]}
         status[key] = entry
     write_status(status)
-    # Weltcupstand (Fehler hier lassen den Lauf nicht scheitern)
+    # Weltcupstand und Profile (Fehler hier lassen den Lauf nicht scheitern)
+    sc = season_code(now_utc())
+    sid = "%02d%02d" % ((sc - 1) % 100, sc % 100)
     try:
-        sc = season_code(now_utc())
-        standings.update_alpine_standings(fetch, FIS, sc, load("alpine.json"), save_if_changed)
+        scales = standings.compute_scales(DATA, load)
+    except Exception as e:
+        scales = {}
+        print("Punkteskalen FEHLER:", e)
+    try:
+        standings.update_alpine_standings(fetch, FIS, sc, load("alpine.json"), save_if_changed, scales.get("alpine"))
     except Exception as e:
         print("Weltcupstand Alpin FEHLER:", e)
     try:
-        sc = season_code(now_utc())
-        standings.update_biathlon_standings(bt_get, "%02d%02d" % ((sc - 1) % 100, sc % 100), save_if_changed)
+        standings.update_biathlon_standings(bt_get, sid, save_if_changed, scales.get("biathlon"))
     except Exception as e:
         print("Weltcupstand Biathlon FEHLER:", e)
+    try:
+        profiles.update_profiles(fetch, bt_get, FIS, DATA, load)
+    except Exception as e:
+        print("Profile FEHLER:", e)
     # Nur wenn beide Quellen ausfallen, den Lauf als fehlgeschlagen markieren
     sys.exit(1 if errors == 2 else 0)
 
