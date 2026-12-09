@@ -28,6 +28,8 @@ def parse_fis_cups(html):
         if not name:
             continue
         rest = leaf[leaf.index(name) + 1:] if name in leaf else leaf
+        pm = re.search(r"competitorid=(\d+)", p)
+        pid = "AL" + pm.group(1) if pm else None
         i = 0
         while i < len(rest):
             lab = rest[i]
@@ -40,7 +42,7 @@ def parse_fis_cups(html):
             i += 4
             if rank is None or pts is None:
                 continue
-            cups.setdefault(code, []).append({"rank": rank, "name": name,
+            cups.setdefault(code, []).append({"rank": rank, "name": name, "pid": pid,
                                               "nation": nat.group(1) if nat else "", "points": pts})
     for rows in cups.values():
         rows.sort(key=lambda r: (r["rank"], r["name"]))
@@ -61,7 +63,7 @@ def race_counts(alpine):
     return out
 
 
-def update_alpine_standings(fetch, fis_base, season, alpine, save):
+def update_alpine_standings(fetch, fis_base, season, alpine, save, scale=None):
     counts = race_counts(alpine)
     result = {"sport": "alpine", "season": season, "cups": {}}
     for g in ("W", "M"):
@@ -75,11 +77,13 @@ def update_alpine_standings(fetch, fis_base, season, alpine, save):
             if code in cups:
                 done, total = counts.get((g, code), [0, 0])
                 out[code] = {"name": A_NAMES.get(code, code), "done": done, "total": total, "rows": cups[code]}
+                if scale:
+                    out[code]["scale"] = scale
         result["cups"][g] = out
     save("standings-alpine.json", result)
 
 
-def update_biathlon_standings(bt_get, sid, save):
+def update_biathlon_standings(bt_get, sid, save, scales=None):
     result = {"sport": "biathlon", "season": sid, "cups": {}}
     plan = [("W", "SW", [c for c in B_CUPS]), ("M", "SM", [c for c in B_CUPS]), ("X", "MX", [("RL", "Mixed-Staffel")])]
     for g, pre, cups in plan:
@@ -98,13 +102,56 @@ def update_biathlon_standings(bt_get, sid, save):
                     continue
                 bibs = x.get("Bibs") or []
                 rows.append({"rank": rk, "name": x.get("Name"), "nation": x.get("Nat"),
+                             "pid": x.get("IBUId") if code not in ("RL", "NC") else None,
                              "points": _num(x.get("Score")), "bib": bibs[0].get("Color") if bibs else None})
             if rows:
                 out[code] = {"name": label, "done": c.get("RaceCount"), "total": c.get("TotalRaces"),
                              "asOf": c.get("AsOf"), "rows": rows}
+                if scales and g in ("W", "M") and scales.get(code):
+                    out[code]["scale"] = scales[code]
         if out:
             result["cups"][g] = out
     if not result["cups"]:
         raise RuntimeError("Biathlon-Wertungen: nichts gefunden")
     save("standings-biathlon.json", result)
-  
+
+
+B_CODES = {"Sprint": "SP", "Verfolgung": "PU", "Einzel": "IN", "Massenstart": "MS", "Staffel": "RL"}
+
+
+def _mode_scale(counter):
+    scale = []
+    for rank in sorted(counter):
+        pts, n = max(counter[rank].items(), key=lambda kv: (kv[1], kv[0]))
+        if pts and pts > 0:
+            scale.append([rank, pts])
+    return scale
+
+
+def compute_scales(data_dir, load):
+    """Punkte je Platz, abgeleitet aus den echten Ergebnisdateien."""
+    import os
+    out = {}
+    for sport in ("alpine", "biathlon"):
+        d = load(sport + ".json") or {}
+        pools = {}
+        for r in d.get("races", []):
+            if r.get("status") != "finished" or not r.get("hasFull") or r.get("listType") == "start":
+                continue
+            key = "ALL" if sport == "alpine" else B_CODES.get(r.get("discipline"))
+            if not key:
+                continue
+            path = os.path.join(data_dir, "results", r["id"] + ".json")
+            try:
+                rows = json.load(open(path, encoding="utf-8")).get("rows", [])
+            except Exception:
+                continue
+            pool = pools.setdefault(key, {})
+            for x in rows:
+                if x.get("rank") and x.get("points") is not None:
+                    pool.setdefault(x["rank"], {}).setdefault(x["points"], 0)
+                    pool[x["rank"]][x["points"]] += 1
+        res = {k: _mode_scale(v) for k, v in pools.items()}
+        out[sport] = res["ALL"] if sport == "alpine" and "ALL" in res else {k: v for k, v in res.items() if v}
+    return out
+          
