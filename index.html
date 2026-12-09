@@ -114,8 +114,12 @@ textarea,input.in{width:100%;padding:10px;border:1px solid var(--line);border-ra
 .warn-bar button{font-weight:700;text-decoration:underline;white-space:nowrap}
 .warn-bar.bad{border-color:var(--bad);color:var(--bad)}
 .back.over{z-index:25}.sheet.over{z-index:26}
-.full tr.tap td{cursor:pointer}
-.full tr.tap td.nm::after{content:'›';color:var(--mut);margin-left:6px;font-weight:700}
+tr.tap td{cursor:pointer}
+.full tr.team td.nm::after{content:'›';color:var(--mut);margin-left:6px;font-weight:700}
+.prof img.ph{width:72px;height:72px;border-radius:50%;object-fit:cover;background:var(--line)}
+.prof .hd2{display:flex;gap:12px;align-items:center;margin:4px 0 8px}
+.prof .tt{font-size:12px;color:var(--mut)}
+.small a,.small button.lnk{color:var(--acc);font-weight:600}
 .full .hint{font-size:12px;color:var(--mut);margin:0 0 6px}
 .cup{padding:6px 12px 0}
 .cup table{background:var(--card);border-radius:10px;overflow:hidden}
@@ -204,7 +208,7 @@ function normalize(alp,bia){
     id:r.id,kind:'race',sport:'alpine',gender:r.gender,discipline:DISC_DE[r.discipline]||r.discipline||r.disciplineName,
     title:(DISC_DE[r.discipline]||r.discipline||'Rennen'),place:r.place,country:r.country,
     start:new Date(r.start),status:r.status,note:r.note,localRuns:r.localRuns||[],
-    results:r.results,resultsCount:r.resultsCount,hasFull:r.hasFull,listType:'result',tv:r.tv,dur:(r.localRuns||[]).length>1?3:2}));
+    results:r.results,resultsCount:r.resultsCount,hasFull:r.hasFull,listType:r.listType||'result',tv:r.tv,dur:(r.localRuns||[]).length>1?3:2}));
   (bia?.races||[]).forEach(r=>{raceEvents.add(r.eventId);items.push({
     id:r.id,kind:'race',sport:'biathlon',gender:r.gender,discipline:r.discipline,title:bTitle(r),
     place:r.place,country:r.country,venue:r.venue,start:new Date(r.start),status:r.status,note:r.note,localRuns:[],
@@ -262,7 +266,7 @@ function Sheet({title,onClose,children,sub,top}){
     <button class="icb" onClick=${onClose} aria-label="Schließen">✕</button></div>
     <div class="bd">${children}</div></div><//>`;
 }
-function Detail({r,now,fav,onFav,onClose,onFull,cfg,sched}){
+function Detail({r,now,fav,onFav,onClose,onFull,cfg,sched,onProfile}){
   const gen=r.gender?GEN_DE[r.gender]:'';
   const isEv=r.kind==='event';
   const rows=r.results||[];
@@ -274,6 +278,7 @@ function Detail({r,now,fav,onFav,onClose,onFull,cfg,sched}){
       ${runTimes(r).length>0&&html`<${Frag}><dt>Läufe</dt><dd>${runTimes(r).map(x=>'Lauf '+x.n+' '+tf.format(x.t)).join(' · ')}</dd><//>`}
       ${r.venue&&html`<${Frag}><dt>Ort</dt><dd>${r.venue}</dd><//>`}
       ${fav&&!isEv&&!isPast(r,now)&&r.status!=='cancelled'&&html`<${Frag}><dt>Erinnerung</dt><dd>${!cfg.on?'Aus (Einstellungen)':sched[r.id]?cfg.min+' Min. vorher ✓ geplant':(r.start-now>3*864e5?'Wird geplant, sobald weniger als 3 Tage bis zum Start sind (App dann kurz öffnen)':'Wird geplant …')}</dd><//>`}
+      ${!isEv&&r.kind==='race'&&!r.hasFull&&r.start>now&&r.status==='scheduled'&&html`<${Frag}><dt>Startliste</dt><dd>noch keine Startliste</dd><//>`}
       ${r.tv&&html`<${Frag}><dt>TV</dt><dd>${typeof r.tv==='string'?r.tv:JSON.stringify(r.tv)}</dd><//>`}
       ${r.note&&!/cancel|postpone|reschedul|moved/i.test(r.note)&&html`<${Frag}><dt>Hinweis</dt><dd>${r.note}</dd><//>`}
       ${isEv&&html`<${Frag}><dt>Hinweis</dt><dd>Die Rennzeiten werden veröffentlicht, sobald die Station näher rückt.</dd><//>`}
@@ -284,19 +289,20 @@ function Detail({r,now,fav,onFav,onClose,onFull,cfg,sched}){
     </div>`}
     ${rows.length>0&&html`<${Frag}><h3>Ergebnis (Top 10 + deutsche Starter)</h3>
       <table><thead><tr><th class="n">Pl.</th><th>Name</th><th></th><th class="n">Zeit</th></tr></thead><tbody>
-      ${rows.map(x=>html`<tr key=${x.rank+x.name} class=${x.nation==='GER'?'de':''}>
+      ${rows.map(x=>html`<tr key=${x.rank+x.name} class=${(x.nation==='GER'?'de':'')+(x.pid?' tap':'')} onClick=${x.pid?()=>onProfile(x):undefined}>
         <td class="n">${x.rank}</td><td>${x.name}</td><td>${x.nation}</td>
         <td class="n">${x.diff||x.time||''}</td></tr>`)}
       </tbody></table>
       <div class="sub" style=${st("margin-top:6px")}>Platz 1 mit Gesamtzeit${rows[0]?': '+rows[0].time:''}, danach Rückstand.</div><//>`}
   <//>`;
 }
-function FullResults({r,onClose,onTeam}){
-  const [rows,setRows]=useState(null),[err,setErr]=useState(false),[ger,setGer]=useState(false);
+function FullResults({r,onClose,onTeam,onProfile}){
+  const [rows,setRows]=useState(null),[err,setErr]=useState(false),[ger,setGer]=useState(false),[meta,setMeta]=useState(null);
   useEffect(()=>{
-    fetchData('results/'+r.id).then(j=>setRows(j.rows)).catch(()=>setErr(true));
+    fetchData('results/'+r.id).then(j=>{setRows(j.rows);setMeta(j)}).catch(()=>setErr(true));
   },[r.id]);
-  const isStart=!!(rows&&rows.some(x=>x.startTime));
+  const isStart=!!(meta&&meta.startList)||!!(rows&&rows.some(x=>x.startTime));
+  const hasTime=!!(rows&&rows.some(x=>x.startTime));
   const two=rows&&rows.some(x=>x.runs&&x.runs.length>1);
   const shoot=rows&&rows.some(x=>x.shoot);
   const list=rows?rows.filter(x=>!ger||x.nation==='GER'):[];
@@ -306,21 +312,21 @@ function FullResults({r,onClose,onTeam}){
     <button class="icb" onClick=${onClose} aria-label="Schließen">✕</button></div>
     <div class="bd">
       <div class="chips" style=${st("padding:8px 0")}><button class=${'chip'+(ger?' on':'')} onClick=${()=>setGer(!ger)}>Nur deutsche Starter</button></div>
-      ${rows&&rows.some(x=>x.legs&&x.legs.length)&&html`<div class="hint">Tippe auf eine Mannschaft für Starter und Schießergebnisse.</div>`}
+      ${rows&&rows.some(x=>x.legs&&x.legs.length)?html`<div class="hint">Tippe auf eine Mannschaft für Starter und Schießergebnisse.</div>`:(rows&&rows.some(x=>x.pid)?html`<div class="hint">Tippe auf einen Namen für das Athletenprofil.</div>`:null)}
       ${err&&html`<div class="empty">Die Liste wird beim nächsten Daten-Update geladen.</div>`}
       ${!rows&&!err&&html`<div class="empty">Lade …</div>`}
       ${rows&&html`<${Frag}><table><thead><tr><th class="n">${isStart?'Nr.':'Pl.'}</th><th>Name</th>
         ${two?html`<${Frag}><th class="n">Lauf 1</th><th class="n">Lauf 2</th><//>`:null}
         ${shoot&&!isStart?html`<th class="n">Schießen</th>`:null}
-        <th class="n">${isStart?'Start':'Zeit'}</th></tr></thead><tbody>
-        ${list.map(x=>html`<tr key=${(x.bib||'')+x.name} class=${(x.nation==='GER'?'de ':'')+(x.rank==null&&!isStart?'out':'')+(x.legs&&x.legs.length?' tap':'')} onClick=${x.legs&&x.legs.length?()=>onTeam(x):undefined}>
+        ${isStart&&!hasTime?null:html`<th class="n">${isStart?'Start':'Zeit'}</th>`}</tr></thead><tbody>
+        ${list.map(x=>html`<tr key=${(x.bib||'')+x.name} class=${(x.nation==='GER'?'de ':'')+(x.rank==null&&!isStart?'out ':'')+(x.legs&&x.legs.length?'tap team':(x.pid?'tap':''))} onClick=${x.legs&&x.legs.length?()=>onTeam(x):(x.pid?()=>onProfile(x):undefined)}>
           <td class="n">${isStart?(x.bib==null?'':x.bib):(x.rank==null?'–':x.rank)}</td>
           <td class="nm">${x.name}<small>${x.nation}</small></td>
           ${two?html`<${Frag}><td class="n">${(x.runs||[])[0]||''}</td><td class="n">${(x.runs||[])[1]||''}</td><//>`:null}
           ${shoot&&!isStart?html`<td class="n">${x.shoot||''}</td>`:null}
-          <td class="n">${isStart?hm(x.startTime):(x.rank==null?html`<small>${x.status||''}</small>`:(x.diff||x.time||''))}</td></tr>`)}
+          ${isStart&&!hasTime?null:html`<td class="n">${isStart?hm(x.startTime):(x.rank==null?html`<small>${x.status||''}</small>`:(x.diff||x.time||''))}</td>`}</tr>`)}
       </tbody></table>
-      <div class="sub" style=${st("margin:8px 0")}>${isStart?'Startzeiten in deiner Zeit.':'Platz 1 mit Gesamtzeit, danach Rückstand.'+(shoot?' Schießen: Fehler je Schießen (z. B. 0+1).':'')}</div><//>`}
+      <div class="sub" style=${st("margin:8px 0")}>${isStart?(hasTime?'Startzeiten in deiner Zeit.':'Sortiert nach Startnummer.'):'Platz 1 mit Gesamtzeit, danach Rückstand.'+(shoot?' Schießen: Fehler je Schießen (z. B. 0+1).':'')}</div><//>`}
     </div></div>`;
 }
 const MONTHS=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
@@ -410,11 +416,11 @@ function SettingsSheet({token,exp,onSave,onClear,cfg,setCfg,topic,onTest,onNewTo
   <//>`;
 }
 
-function TeamSheet({t,r,onClose}){
+function TeamSheet({t,r,onClose,onProfile}){
   const sp=x=>String(x||'').split(' ');
   return html`<${Sheet} top=${true} title=${t.name+(t.rank?' · Platz '+t.rank:'')} sub=${r.title+(r.place?' · '+r.place:'')+(t.time?' · '+t.time:'')} onClose=${onClose}>
     <table><thead><tr><th class="n">Et.</th><th>Starter</th><th class="n">Liegend</th><th class="n">Stehend</th><th class="n">Zeit</th><th class="n">Pl.</th></tr></thead><tbody>
-      ${t.legs.map(l=>html`<tr key=${l.leg}>
+      ${t.legs.map(l=>html`<tr key=${l.leg} class=${l.pid?'tap':''} onClick=${l.pid?()=>onProfile(l):undefined}>
         <td class="n">${l.leg}</td><td class="nm">${l.name}</td>
         <td class="n">${sp(l.shoot)[0]||''}</td><td class="n">${sp(l.shoot)[1]||''}</td>
         <td class="n">${l.time||''}${l.legRank?html`<small style=${st("display:block;color:var(--mut)")}>${l.legRank}. Etappe</small>`:null}</td>
@@ -425,7 +431,7 @@ function TeamSheet({t,r,onClose}){
 }
 const GER_ONLY='Nur deutsche';
 const GORD=['W','M','X'],CORD=['ALL','TS','DH','SG','GS','SL','AC','SP','PU','IN','MS','RL','NC'];
-function Standings(){
+function Standings({onProfile,onScale}){
   const [data,setData]=useState(()=>store.get('sp.stand',null));
   const [sel,setSel]=useState(()=>({sport:'alpine',g:'W',cup:'ALL',ger:false,...store.get('sp.cupsel',{})}));
   const [err,setErr]=useState(false);
@@ -464,9 +470,10 @@ function Standings(){
     ${!data&&!err&&html`<div class="empty">Lade …</div>`}
     ${data&&!cup&&html`<div class="empty">Noch keine Wertung vorhanden.</div>`}
     ${cup&&html`<${Frag}>
-      <div class="info">${cup.total&&cup.done?'Stand nach '+cup.done+' von '+cup.total+' Rennen':'Wertung der Saison'}${asOf?' · '+asOf:''}${sd.cups&&sel.sport==='biathlon'?' · Punkt: Trikot der Führenden':''}</div>
+      <div class="info">${cup.total?'Stand nach '+(cup.done||0)+' von '+cup.total+' Rennen':'Wertung der Saison'}${asOf?' · '+asOf:''}${sel.sport==='biathlon'?' · Punkt: Trikot der Führenden':''}</div>
+      ${cup.scale&&cup.scale.length>0&&html`<div class="info small" style=${st("margin-top:-4px")}>Punkte pro Platz: ${cup.scale.slice(0,5).map(x=>x[0]+'. '+x[1]).join(' · ')} · <button class="lnk" style=${st("font-weight:600;color:var(--acc)")} onClick=${()=>onScale({title:'Punkte pro Platz',sub:cup.name+' · '+(sel.sport==='alpine'?'Ski alpin':'Biathlon'),scale:cup.scale})}>alle Plätze ›</button></div>`}
       <table><thead><tr><th class="n">Pl.</th><th>Name</th><th class="n">Punkte</th></tr></thead><tbody>
-        ${rows.map((r,i)=>html`<tr key=${r.rank+r.name+i} class=${r.nation==='GER'?'de':''}>
+        ${rows.map((r,i)=>html`<tr key=${r.rank+r.name+i} class=${(r.nation==='GER'?'de':'')+(r.pid?' tap':'')} onClick=${r.pid?()=>onProfile(r):undefined}>
           <td class="n">${r.rank}</td>
           <td class="nm">${r.bib?html`<span class=${'yb '+r.bib}></span>`:null}${r.name}<small>${r.nation}</small></td>
           <td class="n">${r.points==null?'':r.points}</td></tr>`)}
@@ -474,6 +481,78 @@ function Standings(){
       ${rows.length===0&&html`<div class="empty">Keine deutschen Starter in dieser Wertung.</div>`}
     <//>`}
   </div>`;
+}
+function ScaleSheet({sc,onClose}){
+  return html`<${Sheet} top=${true} title=${sc.title} sub=${sc.sub} onClose=${onClose}>
+    <table><thead><tr><th class="n">Platz</th><th class="n">Punkte</th></tr></thead><tbody>
+      ${sc.scale.map(x=>html`<tr key=${x[0]}><td class="n">${x[0]}</td><td class="n">${x[1]}</td></tr>`)}
+    </tbody></table>
+    <div class="sub" style=${st("margin:8px 0")}>Aus den bisherigen Ergebnissen abgeleitet. Plätze ohne Eintrag bringen keine Punkte.</div>
+  <//>`;
+}
+const BIA_L={'Born in':'Geboren in','Residence':'Wohnort','Club':'Verein','Biath.since':'Biathlon seit','WC debut':'Weltcup-Debüt','WC Starts':'Weltcupstarts','Skis':'Ski','Rifle':'Gewehr','Pers.Sponsor':'Sponsoren'};
+const dShort=iso=>{try{return new Date(iso).toLocaleDateString('de-DE',{day:'numeric',month:'numeric',year:'numeric'})}catch(e){return iso||''}};
+const DISC_EN={'Giant Slalom':'Riesenslalom','Slalom':'Slalom','Super G':'Super-G','Downhill':'Abfahrt','Alpine Combined':'Kombination','Parallel':'Parallel'};
+const rk=v=>v==null||v===''?'–':(/^\d+$/.test(String(v))?v+'.':v);
+const BT_EN=[[/Single Mixed Relay/i,'Single-Mixed-Staffel'],[/Mixed Relay/i,'Mixed-Staffel'],[/Relay/i,'Staffel'],[/Pursuit/i,'Verfolgung'],[/Mass Start/i,'Massenstart'],[/Individual/i,'Einzel']];
+const deRace=s=>{let r=String(s||'');for(const [a,b] of BT_EN)if(a.test(r)){r=r.replace(a,b);break}return r.replace(/(\d)\.(\d)/,'$1,$2').replace(/(\d)km/,'$1 km')};
+function ProfileSheet({p,onClose}){
+  const [d,setD]=useState(null),[state,setState]=useState(p.pid?'load':'none');
+  useEffect(()=>{
+    if(!p.pid)return;
+    fetchData('athletes/'+p.pid).then(j=>{setD(j);setState('ok')}).catch(()=>setState('wait'));
+  },[p.pid]);
+  const bia=d&&d.sport==='biathlon',alp=d&&d.sport==='alpine';
+  const kv=[];
+  if(d&&d.birth)kv.push(['Geboren',(/^\d{4}-\d{2}-\d{2}$/.test(d.birth)?dShort(d.birth):String(d.birth).replace(/-/g,'.'))+(d.age?' ('+d.age+' Jahre)':'')]);
+  if(bia)(d.info||[]).forEach(x=>kv.push([BIA_L[x[0]]||x[0],x[1]]));
+  if(alp){if(d.club)kv.push(['Verein',d.club]);if(d.skis)kv.push(['Ski',d.skis]);if(d.boots)kv.push(['Schuhe',d.boots])}
+  const dn={ALL:'Gesamt',SL:'Slalom',GS:'Riesenslalom',SG:'Super-G',DH:'Abfahrt',AC:'Komb.'};
+  const aCols=alp?['ALL','DH','SG','GS','SL','AC'].filter(c=>(d.seasons||[]).some(x=>x.cups&&x.cups[c])):[];
+  return html`<${Sheet} top=${true} title=${p.name||'Athlet'} sub=${[p.nation,SPORT_DE[d?d.sport:'']].filter(Boolean).join(' · ')} onClose=${onClose}>
+    ${state==='load'&&html`<div class="empty">Lade …</div>`}
+    ${state==='none'&&html`<div class="empty">Kein Profil verfügbar.</div>`}
+    ${state==='wait'&&html`<div class="empty">Das Profil wird beim nächsten Daten-Update vorbereitet.</div>`}
+    ${d&&html`<div class="prof">
+      ${bia&&d.photo&&html`<div class="hd2"><img class="ph" src=${d.photo} alt="" onError=${e=>{e.target.style.display='none'}}/><div><b>${d.name}</b><div class="tt">${d.nation}</div></div></div>`}
+      ${kv.length>0&&html`<dl class="kv">${kv.map(x=>html`<${Frag} key=${x[0]}><dt>${x[0]}</dt><dd>${x[1]}</dd><//>`)}</dl>`}
+      ${bia&&html`<${Frag}>
+        <h3>Podien (Einzel und Team)</h3>
+        <table><thead><tr><th></th><th class="n">Gold</th><th class="n">Silber</th><th class="n">Bronze</th><th class="n">Gesamt</th></tr></thead><tbody>
+          ${[['WC','Weltcup'],['WCH','WM'],['OWG','Olympia']].map(x=>html`<tr key=${x[0]}><td>${x[1]}</td>${(d.podiums[x[0]]||[0,0,0,0]).map((v,i)=>html`<td key=${i} class="n">${v}</td>`)}</tr>`)}
+        </tbody></table>
+        ${d.seasons&&d.seasons.length>0&&html`<${Frag}><h3>Gesamtweltcup der letzten Jahre</h3>
+          <table><thead><tr><th>Saison</th><th class="n">Gesamt</th><th class="n">Sprint</th><th class="n">Verf.</th><th class="n">Einzel</th><th class="n">Mass</th></tr></thead><tbody>
+            ${d.seasons.map(x=>html`<tr key=${x.s}><td>${x.s}</td><td class="n">${rk(x.rank)}${x.score?' ('+x.score+')':''}</td><td class="n">${rk(x.sp)}</td><td class="n">${rk(x.pu)}</td><td class="n">${rk(x.in)}</td><td class="n">${rk(x.ms)}</td></tr>`)}
+          </tbody></table><//>`}
+        ${d.champs&&d.champs.length>0&&html`<${Frag}><h3>Olympia und WM</h3>
+          <table><thead><tr><th>Jahr</th><th>Ort</th><th class="n">Einzel</th><th class="n">Sprint</th><th class="n">Verf.</th><th class="n">Mass</th><th class="n">Staf.</th></tr></thead><tbody>
+            ${d.champs.map((x,i)=>html`<tr key=${i}><td>${x.type+' '+x.year}</td><td>${x.place||''}</td><td class="n">${rk(x.in)}</td><td class="n">${rk(x.sp)}</td><td class="n">${rk(x.pu)}</td><td class="n">${rk(x.ms)}</td><td class="n">${rk(x.rl)}</td></tr>`)}
+          </tbody></table><//>`}
+        ${d.recent&&d.recent.length>0&&html`<${Frag}><h3>Letzte Ergebnisse</h3>
+          <table><tbody>${d.recent.map((x,i)=>html`<tr key=${i}><td>${deRace(x.race)}<div class="tt">${x.place+' · '+x.season}</div></td><td class="n">${rk(x.rank)}</td></tr>`)}</tbody></table><//>`}
+        ${d.top&&d.top.length>0&&html`<${Frag}><h3>Beste Ergebnisse</h3>
+          <table><tbody>${d.top.map((x,i)=>html`<tr key=${i}><td>${deRace(x.race)}<div class="tt">${x.level+' · '+x.place+' · '+x.season}</div></td><td class="n">${rk(x.rank)}</td></tr>`)}</tbody></table><//>`}
+        ${d.shoot&&d.shoot.s&&d.shoot.s.length>0&&html`<${Frag}><h3>Schießquote</h3>
+          <table><thead><tr><th>Saison</th><th class="n">Gesamt</th><th class="n">Liegend</th><th class="n">Stehend</th></tr></thead><tbody>
+            ${d.shoot.s.map((x,i)=>html`<tr key=${i}><td>${x}</td><td class="n">${d.shoot.all[i]||'–'}</td><td class="n">${d.shoot.prone[i]||'–'}</td><td class="n">${d.shoot.standing[i]||'–'}</td></tr>`)}
+          </tbody></table><//>`}
+      <//>`}
+      ${alp&&html`<${Frag}>
+        ${d.podiums&&d.podiums.length>0&&html`<${Frag}><h3>Weltcup-Podien</h3>
+          <table><thead><tr><th>Saison</th><th class="n">1.</th><th class="n">2.</th><th class="n">3.</th><th class="n">Podien</th></tr></thead><tbody>
+            ${d.podiums.map(x=>html`<tr key=${x[0]}><td>${x[0]}</td><td class="n">${x[1]}</td><td class="n">${x[2]}</td><td class="n">${x[3]}</td><td class="n">${x[4]}</td></tr>`)}
+          </tbody></table><//>`}
+        ${d.seasons&&d.seasons.length>0&&html`<${Frag}><h3>Weltcup-Wertungen der letzten Jahre</h3>
+          <table><thead><tr><th>Saison</th>${aCols.map(c=>html`<th key=${c} class="n">${dn[c]}</th>`)}</tr></thead><tbody>
+            ${d.seasons.map(x=>html`<tr key=${x.s}><td>${x.s}</td>${aCols.map(c=>html`<td key=${c} class="n">${x.cups[c]?x.cups[c][0]+'. ('+x.cups[c][1]+')':'–'}</td>`)}</tr>`)}
+          </tbody></table><//>`}
+        ${d.recent&&d.recent.length>0&&html`<${Frag}><h3>Letzte Weltcup-Rennen</h3>
+          <table><tbody>${d.recent.map((x,i)=>html`<tr key=${i}><td>${DISC_EN[x.disc]||x.disc}<div class="tt">${x.place+' · '+String(x.date).replace(/-/g,'.')}</div></td><td class="n">${rk(x.rank)}${x.points?' ('+x.points+')':''}</td></tr>`)}</tbody></table><//>`}
+      <//>`}
+      <div class="sub" style=${st("margin:10px 0 4px")}>Stand: ${d.fetched?dShort(d.fetched):''}. Quelle: ${bia?'IBU':'FIS'}.</div>
+    </div>`}
+  <//>`;
 }
 function FilterSheet({f,setF,opts,count,onClose}){
   const tog=(key,val)=>setF(p=>{const a=p[key]||[];return {...p,[key]:a.includes(val)?a.filter(x=>x!==val):[...a,val]}});
@@ -504,6 +583,11 @@ function App(){
   const [panel,setPanel]=useState(null);
   const [team,setTeam]=useState(null);
   const teamRef=useRef(null);
+  const [prof,setProf]=useState(null);
+  const profRef=useRef(null);
+  const [scale,setScale]=useState(null);
+  const scaleRef=useRef(null);
+  const openProfile=x=>setProf({pid:x.pid,name:x.name,nation:x.nation});
   const [helpWhy,setHelpWhy]=useState('');
   const [token,setToken]=useState(()=>store.get('sp.token',''));
   const [tokexp,setTokexp]=useState(()=>store.get('sp.tokexp',''));
@@ -549,7 +633,9 @@ function App(){
   useEffect(()=>{if(anyOpen)history.pushState({m:1},'')},[open?open.id:null,fsheet,menu,panel]);
   useEffect(()=>{fullRef.current=full;if(full)history.pushState({m:2},'')},[full]);
   useEffect(()=>{teamRef.current=team;if(team)history.pushState({m:3},'')},[team]);
-  useEffect(()=>{const p=()=>{if(teamRef.current){setTeam(null);return}if(fullRef.current){setFull(false);return}const pp=pending.current;pending.current=null;setOpen(null);setFsheet(false);setMenu(false);setPanel(pp||null)};window.addEventListener('popstate',p);return()=>window.removeEventListener('popstate',p)},[]);
+  useEffect(()=>{profRef.current=prof;if(prof)history.pushState({m:4},'')},[prof]);
+  useEffect(()=>{scaleRef.current=scale;if(scale)history.pushState({m:5},'')},[scale]);
+  useEffect(()=>{const p=()=>{if(profRef.current){setProf(null);return}if(scaleRef.current){setScale(null);return}if(teamRef.current){setTeam(null);return}if(fullRef.current){setFull(false);return}const pp=pending.current;pending.current=null;setOpen(null);setFsheet(false);setMenu(false);setPanel(pp||null)};window.addEventListener('popstate',p);return()=>window.removeEventListener('popstate',p)},[]);
   const touch=useRef(null);
   const onTS=e=>{const t=e.touches&&e.touches[0];if(!t||anyOpen||(e.target.closest&&e.target.closest('.chips,.sheet,.full,.menu,.back,input'))){touch.current=null;return}touch.current={x:t.clientX,y:t.clientY}};
   const onTE=e=>{const s0=touch.current;if(!s0)return;touch.current=null;const t=e.changedTouches[0];const dx=t.clientX-s0.x,dy=t.clientY-s0.y;
@@ -677,7 +763,7 @@ function App(){
     ${!raw&&!err&&html`<div class="empty">Lade Termine …</div>`}
     ${raw&&(tab==='next'||tab==='past')&&groups.length===0&&html`<div class="empty">${tab==='next'?'Keine kommenden Termine für diese Auswahl.':'Noch keine Ergebnisse für diese Auswahl.'}
       ${(activeCount>0||f.fav)&&html`<div><button onClick=${()=>setF(EMPTY_F)}>Filter zurücksetzen</button></div>`}</div>`}
-    ${tab==='cup'&&html`<${Standings}/>`}
+    ${tab==='cup'&&html`<${Standings} onProfile=${openProfile} onScale=${setScale}/>`}
     ${tab==='cal'&&raw&&html`<${Calendar} items=${filtered} now=${now} favs=${favs} onFav=${toggleFav} onOpen=${openItem}/>`}
     ${(tab==='next'||tab==='past')&&groups.map(g=>html`<div key=${g.k}>
       <div class=${'day'+(dayLabel(g.d)==='Heute'?' today':'')}>${dayLabel(g.d)}${dayLabel(g.d).length<9?' · '+dfShort.format(g.d):''}</div>
@@ -689,9 +775,11 @@ function App(){
         <button onClick=${()=>goPanel('settings')}>Einstellungen<small>Erinnerungen, Token, Datenstand</small></button>
         </div><//>`}
     ${fsheet&&html`<${FilterSheet} f=${f} setF=${setF} opts=${opts} count=${filtered.filter(r=>tab==='next'?!isPast(r,now):isPast(r,now)).length} onClose=${()=>history.back()}/>`}
-    ${cur&&html`<${Detail} r=${cur} now=${now} fav=${favs.includes(cur.id)} onFav=${toggleFav} onClose=${()=>history.back()} onFull=${()=>setFull(true)} cfg=${cfg} sched=${sched}/>`}
-    ${full&&cur&&html`<${FullResults} r=${cur} onClose=${()=>history.back()} onTeam=${setTeam}/>`}
-    ${team&&cur&&html`<${TeamSheet} t=${team} r=${cur} onClose=${()=>history.back()}/>`}
+    ${cur&&html`<${Detail} r=${cur} now=${now} fav=${favs.includes(cur.id)} onFav=${toggleFav} onClose=${()=>history.back()} onFull=${()=>setFull(true)} cfg=${cfg} sched=${sched} onProfile=${openProfile}/>`}
+    ${full&&cur&&html`<${FullResults} r=${cur} onClose=${()=>history.back()} onTeam=${setTeam} onProfile=${openProfile}/>`}
+    ${team&&cur&&html`<${TeamSheet} t=${team} r=${cur} onClose=${()=>history.back()} onProfile=${openProfile}/>`}
+    ${scale&&html`<${ScaleSheet} sc=${scale} onClose=${()=>history.back()}/>`}
+    ${prof&&html`<${ProfileSheet} p=${prof} onClose=${()=>history.back()}/>`}
     ${panel==='settings'&&html`<${SettingsSheet} token=${token} exp=${tokexp} onSave=${saveToken} onClear=${clearToken} cfg=${cfg} setCfg=${setCfg} topic=${topic} onTest=${testPush} onNewTopic=${newTopicNow} stamps=${stamps} onHelp=${()=>openHelp('')} onClose=${()=>history.back()} sched=${sched} favCount=${favs.length} say=${say}/>`}
     ${panel==='help'&&html`<${HelpSheet} reason=${helpWhy} token=${token} exp=${tokexp} onSave=${saveToken} onClear=${clearToken} onClose=${()=>history.back()}/>`}
     ${toast&&html`<div class="toast">${toast}</div>`}
