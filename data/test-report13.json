@@ -1,0 +1,26 @@
+[
+ {
+  "name": "rss",
+  "url": "https://www.weltski.de/rss/index.rss",
+  "status": 403,
+  "error": "HTTP Error 403: Forbidden"
+ },
+ {
+  "name": "news-biathlon",
+  "url": "https://www.weltski.de/de/news/sp44/biathlon/to140/",
+  "status": 403,
+  "error": "HTTP Error 403: Forbidden"
+ },
+ {
+  "name": "news-alpin",
+  "url": "https://www.weltski.de/de/news/sp43/ski-alpin/to138/",
+  "status": 403,
+  "error": "HTTP Error 403: Forbidden"
+ },
+ {
+  "name": "artikel",
+  "url": "https://www.weltski.de/de/sport-news/sp44//ne17524175/kink-fuenfte-im-sprint---daempfer-fuer-hettich-walz/index.html",
+  "status": 403,
+  "error": "HTTP Error 403: Forbidden"
+ }
+]
