@@ -1,0 +1,433 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Alles zum Wintersport</title>
+    <link>https://www.sportschau.de/wintersport</link>
+    <description>Die aktuellen Beiträge der Seite https://www.sportschau.de/wintersport</description>
+    <language>de</language>
+    <copyright>WDR | sportschau.de</copyright>
+    <lastBuildDate>Thu, 10 Dec 2026 17:52:48 +0100</lastBuildDate>
+    <pubDate>Thu, 10 Dec 2026 17:52:48 +0100</pubDate>
+    <docs>http://blogs.law.harvard.edu/tech/rss</docs>
+    <ttl>90</ttl>
+    <dc:publisher>sportschau.de</dc:publisher>
+    <dc:language>de</dc:language>
+    <dc:rights>WDR | sportschau.de</dc:rights>
+    <dc:date>2026-12-08T14:42:18Z</dc:date>
+    <dc:source>sportschau.de</dc:source>
+    <item>
+      <title>DSV-Youngster überrascht: Biathletin Kink feiert bestes Weltcup-Ergebnis</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/biathletin-kink-feiert-bestes-weltcup-ergebnis,biathlon-le-grand-bornand-sprint-frauen-donnerstag-100.html</link>
+      <description>Julia Kink sorgt als einzige für Freude beim Deutschen Ski-Verband. Die 22-Jährige stürmt im Biathlon-Sprint in Le Grand Bornand zum besten Ergebnis ihrer Karriere.</description>
+      <pubDate>Thu, 10 Dec 2026 17:52:48 +0100</pubDate>
+      <guid>4ba22c2b-af0d-4b0b-be4a-1d872d06bbaf</guid>
+      <dc:date>2026-12-10T16:52:48Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/biathletin-kink-feiert-bestes-weltcup-ergebnis,biathlon-le-grand-bornand-sprint-frauen-donnerstag-100.html"><img src="https://images.sportschau.de/image/5fc13c26-472c-464e-ba5f-e37d5e544375/AAABomBMkv0/AAABnSSvrFg/16x9-big/julia-kink-104.jpg?width=1920" alt="Julia Kink in Aktion | IMAGO / Sven Simon" /></a> <br/> <br/>Julia Kink sorgt als einzige für Freude beim Deutschen Ski-Verband. Die 22-Jährige stürmt im Biathlon-Sprint in Le Grand Bornand zum besten Ergebnis ihrer Karriere.[<a href="https://www.sportschau.de/wintersport/biathlon/biathletin-kink-feiert-bestes-weltcup-ergebnis,biathlon-le-grand-bornand-sprint-frauen-donnerstag-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Sprint der Frauen in Le Grand Bornand - die Stimmen</title>
+      <link>https://www.sportschau.de/video/sprint-der-frauen-in-le-grand-bornand-die-stimmen,video-stimmen-biathlon-100.html</link>
+      <description>Die Stimmen nach dem Biathlon-Sprint in Le Grand Bornand von Anna Weidel, Elvira Oeberg, Marlene Fichtner und Julia Kink.</description>
+      <pubDate>Thu, 10 Dec 2026 16:02:48 +0100</pubDate>
+      <guid>sportschau-ffmpeg-video-1000305991</guid>
+      <dc:date>2026-12-10T15:02:48Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/video/sprint-der-frauen-in-le-grand-bornand-die-stimmen,video-stimmen-biathlon-100.html"><img src="https://images.sportschau.de/image/20f434f5-f2fc-414b-9c31-c1a4d05583ad/AAABomBxUqI/AAABnSSvrFg/16x9-big/marlene-fichtner-120.jpg?width=1920" alt="Marlene Fichtner | ddp/Sven Simon" /></a> <br/> <br/>Die Stimmen nach dem Biathlon-Sprint in Le Grand Bornand von Anna Weidel, Elvira Oeberg, Marlene Fichtner und Julia Kink.[<a href="https://www.sportschau.de/video/sprint-der-frauen-in-le-grand-bornand-die-stimmen,video-stimmen-biathlon-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Fourcade - "Kann nicht voll dahinterstehen"</title>
+      <link>https://www.sportschau.de/video/fourcade-kann-nicht-voll-dahinterstehen,video-interview-fouracde-100.html</link>
+      <description>Der sechsmalige Biathlon-Olympiasieger Martin Fourcade erklärt im Gespräch mit Michael Antwerpes und Arnd Peiffer, warum er das Angebot, im Organisationskomitee von "Le Grand Bornand 2030" mitzuwirken, abgelehnt hat.</description>
+      <pubDate>Thu, 10 Dec 2026 16:44:43 +0100</pubDate>
+      <guid>sportschau-ffmpeg-video-1000306015</guid>
+      <dc:date>2026-12-10T15:44:43Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/video/fourcade-kann-nicht-voll-dahinterstehen,video-interview-fouracde-100.html"><img src="https://images.sportschau.de/image/ef591256-2bf5-4748-b02d-b4402cbb8f06/AAABomCUSQ0/AAABnSSvrFg/16x9-big/fourcade-116.jpg?width=1920" alt="Martin Fourcade im Interview | ARD" /></a> <br/> <br/>Der sechsmalige Biathlon-Olympiasieger Martin Fourcade erklärt im Gespräch mit Michael Antwerpes und Arnd Peiffer, warum er das Angebot, im Organisationskomitee von "Le Grand Bornand 2030" mitzuwirken, abgelehnt hat.[<a href="https://www.sportschau.de/video/fourcade-kann-nicht-voll-dahinterstehen,video-interview-fouracde-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Le Grand Bornand - die Ringe "kommen zu Besuch"</title>
+      <link>https://www.sportschau.de/video/le-grand-bornand-die-ringe-kommen-zu-besuch,video-olympia-2030-100.html</link>
+      <description>Bei den Olympischen Spielen 2030 finden die Biathlon-Wettbewerbe in Le Grand Bornand statt. Drei Jahre vor Beginn der Spiele stehen die Zukunftspläne des französischen Austragungsortes im Fokus.</description>
+      <pubDate>Thu, 10 Dec 2026 17:19:35 +0100</pubDate>
+      <guid>sportschau-ffmpeg-video-1000306029</guid>
+      <dc:date>2026-12-10T16:19:35Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/video/le-grand-bornand-die-ringe-kommen-zu-besuch,video-olympia-2030-100.html"><img src="https://images.sportschau.de/image/3533f3ce-ad4f-4397-848f-20d506ee9868/AAABomCl30s/AAABnSSvrFg/16x9-big/le-grand-bornand-102.jpg?width=1920" alt="Le Grand Bornand | AFP / OLIVIER CHASSIGNOLE" /></a> <br/> <br/>Bei den Olympischen Spielen 2030 finden die Biathlon-Wettbewerbe in Le Grand Bornand statt. Drei Jahre vor Beginn der Spiele stehen die Zukunftspläne des französischen Austragungsortes im Fokus.[<a href="https://www.sportschau.de/video/le-grand-bornand-die-ringe-kommen-zu-besuch,video-olympia-2030-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Drei Änderungen im deutschen Team</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/biathlon-drei-aenderungen-im-deutschen-team,biathlon-438.html</link>
+      <description>Im deutschen Biathlon-Team wird rotiert. Zumindest ein wenig: Zwei Männer und eine Frau kommen neu in den Weltcup.</description>
+      <pubDate>Tue, 08 Dec 2026 12:24:53 +0100</pubDate>
+      <guid>954bbce9-35e9-413d-a20e-9c31d067d74a</guid>
+      <dc:date>2026-12-08T11:24:53Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/biathlon-drei-aenderungen-im-deutschen-team,biathlon-438.html"><img src="https://images.sportschau.de/image/709602a1-ebfa-41d5-a472-f86fa7505293/AAABolBKnM0/AAABnSSvrFg/16x9-big/roman-rees-biathlon-108.jpg?width=1920" alt="Der deutsche Biathlet Roman Rees | IMAGO/Harald Deubert" /></a> <br/> <br/>Im deutschen Biathlon-Team wird rotiert. Zumindest ein wenig: Zwei Männer und eine Frau kommen neu in den Weltcup.[<a href="https://www.sportschau.de/wintersport/biathlon/biathlon-drei-aenderungen-im-deutschen-team,biathlon-438.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Skispringen: Nach Helm-Fauxpas - Prevc in Titisee gesperrt</title>
+      <link>https://www.sportschau.de/wintersport/aktuelles-zum-wintersport,liveblog-wintersport-100.html</link>
+      <description>Die wichtigsten Meldungen, die neuesten Ergebnisse, Rennberichte und alle News zur Wintersport-Saison 2026/27.</description>
+      <pubDate>Thu, 10 Dec 2026 16:13:42 +0100</pubDate>
+      <guid>2d3f3afd-1500-4416-8ff2-97510c81f877</guid>
+      <dc:date>2026-12-10T15:13:42Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/aktuelles-zum-wintersport,liveblog-wintersport-100.html"><img src="https://images.sportschau.de/image/76ee1a26-f56a-492f-bbc7-9af34f986999/AAABol-LY3w/AAABnSSvrFg/16x9-big/domen-prevc-132.jpg?width=1920" alt="Domen Prevc | IMAGO/GEPA pictures" /></a> <br/> <br/>Die wichtigsten Meldungen, die neuesten Ergebnisse, Rennberichte und alle News zur Wintersport-Saison 2026/27. [<a href="https://www.sportschau.de/wintersport/aktuelles-zum-wintersport,liveblog-wintersport-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Malinin beim Grand-Prix-Finale erneut historisch - aber nicht perfekt</title>
+      <link>https://www.sportschau.de/wintersport/eiskunstlauf/malinin-erneut-historisch-aber-nicht-perfekt,grand-prix-chongqing-finale-100.html</link>
+      <description>Ilia Malinin beeindruckt im Kurzprogramm des Grand-Prix-Finales in Chongqing mit nie dagewesenen Schwierigkeiten. Ganz fehlerfrei ist er aber nicht.</description>
+      <pubDate>Thu, 10 Dec 2026 17:43:06 +0100</pubDate>
+      <guid>f78dd072-eaa2-4c20-803f-259b27432480</guid>
+      <dc:date>2026-12-10T16:43:06Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/eiskunstlauf/malinin-erneut-historisch-aber-nicht-perfekt,grand-prix-chongqing-finale-100.html"><img src="https://images.sportschau.de/image/a7ef32cd-623f-4001-943b-f7ac60cc6df9/AAABol-rpDM/AAABnSSvrFg/16x9-big/ilia-malinin-114.jpg?width=1920" alt="Ilia Malinin | IMAGO / SNA" /></a> <br/> <br/>Ilia Malinin beeindruckt im Kurzprogramm des Grand-Prix-Finales in Chongqing mit nie dagewesenen Schwierigkeiten. Ganz fehlerfrei ist er aber nicht.[<a href="https://www.sportschau.de/wintersport/eiskunstlauf/malinin-erneut-historisch-aber-nicht-perfekt,grand-prix-chongqing-finale-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Ilia Malinin - "Mein Körper tut ein wenig weh"</title>
+      <link>https://www.sportschau.de/video/ilia-malinin-mein-koerper-tut-ein-wenig-weh,video-malinin-interview-100.html</link>
+      <description>Nach seinem Auftritt beim Grand-Prix-Finale spricht Ilia Malinin im Interview über seine Leistung und erklärt, warum er sich nicht ganz fit gefühlt hat.</description>
+      <pubDate>Thu, 10 Dec 2026 17:39:15 +0100</pubDate>
+      <guid>sportschau-ffmpeg-video-1000306057</guid>
+      <dc:date>2026-12-10T16:39:15Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/video/ilia-malinin-mein-koerper-tut-ein-wenig-weh,video-malinin-interview-100.html"><img src="https://images.sportschau.de/image/c8d85164-1938-462d-840d-d4640241b02a/AAABomDIoXA/AAABnSSvrFg/16x9-big/malinin-126.jpg?width=1920" alt="Ilia Malinin | IMAGO/VCG" /></a> <br/> <br/>Nach seinem Auftritt beim Grand-Prix-Finale spricht Ilia Malinin im Interview über seine Leistung und erklärt, warum er sich nicht ganz fit gefühlt hat.[<a href="https://www.sportschau.de/video/ilia-malinin-mein-koerper-tut-ein-wenig-weh,video-malinin-interview-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Deutsche Paare wollen auf den Eiskunstlauf-Thron</title>
+      <link>https://www.sportschau.de/wintersport/eiskunstlauf/deutsche-paare-wollen-auf-eiskunstlauf-thron,vorschau-grand-prix-finale-100.html</link>
+      <description>Beim Grand-Prix-Finale der Eiskunstläufer hat das deutsche Team gleich zwei heiße Eisen im Feuer. Wobei die Rollen eigentlich klar verteilt sind.</description>
+      <pubDate>Wed, 09 Dec 2026 14:49:49 +0100</pubDate>
+      <guid>046c0af4-d8d4-40e6-a643-bdc9a302f026</guid>
+      <dc:date>2026-12-09T13:49:49Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/eiskunstlauf/deutsche-paare-wollen-auf-eiskunstlauf-thron,vorschau-grand-prix-finale-100.html"><img src="https://images.sportschau.de/image/7dda3f9a-2052-4c1c-bbfa-4e2e73c15409/AAABolqkvtQ/AAABnSSvrFg/16x9-big/eiskunstlauf-166.jpg?width=1920" alt="Annika Hocke and Robert Kunkel in Aktion | IMAGO / NurPhoto" /></a> <br/> <br/>Beim Grand-Prix-Finale der Eiskunstläufer hat das deutsche Team gleich zwei heiße Eisen im Feuer. Wobei die Rollen eigentlich klar verteilt sind.[<a href="https://www.sportschau.de/wintersport/eiskunstlauf/deutsche-paare-wollen-auf-eiskunstlauf-thron,vorschau-grand-prix-finale-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>So läuft der Wintersport ab Freitag in der Sportschau</title>
+      <link>https://www.sportschau.de/wintersport/so-laeuft-der-wintersport-am-wochenende-in-der-sportschau,so-laeuft-der-wintersport-in-der-sportschau-104.html</link>
+      <description>Hier gibt es den Überblick über alle Events.</description>
+      <pubDate>Tue, 08 Dec 2026 22:20:34 +0100</pubDate>
+      <guid>11554c8a-9721-4ba1-9d7a-29f13596addf</guid>
+      <dc:date>2026-12-08T21:20:34Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/so-laeuft-der-wintersport-am-wochenende-in-der-sportschau,so-laeuft-der-wintersport-in-der-sportschau-104.html"><img src="https://images.sportschau.de/image/1e73e104-5f70-4cd7-8d08-78839ab1e1d1/AAABoi0KSUU/AAABnSSvrFg/16x9-big/wintersport-4098.jpg?width=1920" alt="Wintersport | sportschau" /></a> <br/> <br/>Hier gibt es den Überblick über alle Events.[<a href="https://www.sportschau.de/wintersport/so-laeuft-der-wintersport-am-wochenende-in-der-sportschau,so-laeuft-der-wintersport-in-der-sportschau-104.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Weltcup-Start in Val Thorens: Skicrosserin Maier stark - DSV-Männer enttäuschen</title>
+      <link>https://www.sportschau.de/wintersport/freestyle/skicrosserin-maier-stark-deutsche-maenner-enttaeuschen,ski-cross-weltcup-auftakt-val-thorens-maenner-100.html</link>
+      <description>Nur eine Frau ist beim Saisonstart der Skicrosserinnen in Val Thorens schneller als Daniela Maier. Die deutschen Männer verpassen trotz XXL-Team das Podest.</description>
+      <pubDate>Thu, 10 Dec 2026 17:21:42 +0100</pubDate>
+      <guid>4f6d51a3-7a8a-46a0-b705-163f00ea287a</guid>
+      <dc:date>2026-12-10T16:21:42Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/freestyle/skicrosserin-maier-stark-deutsche-maenner-enttaeuschen,ski-cross-weltcup-auftakt-val-thorens-maenner-100.html"><img src="https://images.sportschau.de/image/60abadee-9cdb-4105-a42a-660ad5db306b/AAABomAItpw/AAABnSSvrFg/16x9-big/daniela-maier-170.jpg?width=1920" alt="Daniela Maier | IMAGO / GEPA pictures" /></a> <br/> <br/>Nur eine Frau ist beim Saisonstart der Skicrosserinnen in Val Thorens schneller als Daniela Maier. Die deutschen Männer verpassen trotz XXL-Team das Podest.[<a href="https://www.sportschau.de/wintersport/freestyle/skicrosserin-maier-stark-deutsche-maenner-enttaeuschen,ski-cross-weltcup-auftakt-val-thorens-maenner-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Größtes Team und eine Olympiasiegerin: Skicrosser starten in Saison</title>
+      <link>https://www.sportschau.de/wintersport/freestyle/groesstes-team-und-eine-olympiasiegerin-skicrosser-starten-in-saison,skicross-vor-saison-100.html</link>
+      <description>In der Quali für den ersten Weltcup haben die deutschen Skicrosser schon mal überzeugt: Zwei zweite Plätze und insgesamt neun Final-Tickets sprangen für Daniela Maier, Florian Wilsmann und Co. heraus.</description>
+      <pubDate>Tue, 08 Dec 2026 15:41:19 +0100</pubDate>
+      <guid>455b6092-ccf9-49bf-b259-f8ff62b2ff67</guid>
+      <dc:date>2026-12-08T14:41:19Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/freestyle/groesstes-team-und-eine-olympiasiegerin-skicrosser-starten-in-saison,skicross-vor-saison-100.html"><img src="https://images.sportschau.de/image/381bdc1b-8918-4704-a8e6-f9b8d5488f07/AAABolYMaFA/AAABnSSvrFg/16x9-big/daniela-maier-168.jpg?width=1920" alt="Daniela Maier in Aktion | Getty Images" /></a> <br/> <br/>In der Quali für den ersten Weltcup haben die deutschen Skicrosser schon mal überzeugt: Zwei zweite Plätze und insgesamt neun Final-Tickets sprangen für Daniela Maier, Florian Wilsmann und Co. heraus.[<a href="https://www.sportschau.de/wintersport/freestyle/groesstes-team-und-eine-olympiasiegerin-skicrosser-starten-in-saison,skicross-vor-saison-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>"Lex Hirscher": Wie fair ist die Wildcard für den Ski-Star?</title>
+      <link>https://www.sportschau.de/wintersport/ski-alpin/wie-fair-ist-der-rote-teppich-fuer-ski-star-hirscher,ski-alpin-264.html</link>
+      <description>Jahrelang dominiert Marcel Hirscher den Ski-Weltcup. Nun steht er vor dem zweiten Comeback. Mit den Umständen sind nicht alle happy.</description>
+      <pubDate>Thu, 10 Dec 2026 17:33:49 +0100</pubDate>
+      <guid>4319343a-cf68-4969-8a6e-f98a15236965</guid>
+      <dc:date>2026-12-10T16:33:49Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/ski-alpin/wie-fair-ist-der-rote-teppich-fuer-ski-star-hirscher,ski-alpin-264.html"><img src="https://images.sportschau.de/image/84608d50-1ddd-4154-a02a-0f698177c321/AAABol9xNM0/AAABnSSvrFg/16x9-big/marcel-hirscher-276.jpg?width=1920" alt="Marcel Hirscher | IMAGO / GEPA pictures" /></a> <br/> <br/>Jahrelang dominiert Marcel Hirscher den Ski-Weltcup. Nun steht er vor dem zweiten Comeback. Mit den Umständen sind nicht alle happy.[<a href="https://www.sportschau.de/wintersport/ski-alpin/wie-fair-ist-der-rote-teppich-fuer-ski-star-hirscher,ski-alpin-264.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Historisch gut: DSV-Starter überzeugen im Riesenslalom</title>
+      <link>https://www.sportschau.de/wintersport/ski-alpin/historisch-gut-dsv-starter-im-aufschwung,ski-alpin-dsv-story-100.html</link>
+      <description>Jahrelang waren Erfolge im Riesenslalom Mangelware. In Beaver Creek schafften die DSV-Starter aber Historisches. Der Erfolg kommt nicht von ungefähr.</description>
+      <pubDate>Mon, 07 Dec 2026 15:19:22 +0100</pubDate>
+      <guid>98303c79-4d8d-4192-bf52-c4f8d4d4e772</guid>
+      <dc:date>2026-12-07T14:19:22Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/ski-alpin/historisch-gut-dsv-starter-im-aufschwung,ski-alpin-dsv-story-100.html"><img src="https://images.sportschau.de/image/1ddfee00-e404-4583-b916-0de558354b39/AAABolCgllI/AAABnSSvrFg/16x9-big/anton-grammel-jubel-100.jpg?width=1920" alt="Anton Grammel freut sich über seinen dritten Platz beim Riesenslalom in Copper Mountain | AP Photo/John Locher" /></a> <br/> <br/>Jahrelang waren Erfolge im Riesenslalom Mangelware. In Beaver Creek schafften die DSV-Starter aber Historisches. Der Erfolg kommt nicht von ungefähr.[<a href="https://www.sportschau.de/wintersport/ski-alpin/historisch-gut-dsv-starter-im-aufschwung,ski-alpin-dsv-story-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Odermatt gewinnt schon wieder - DSV-Asse schaffen Historisches</title>
+      <link>https://www.sportschau.de/wintersport/ski-alpin/odermatt-feiert-double-dsv-asse-schaffen-historisches,ski-alpin-beaver-creek-riesenslalom-maenner-100.html</link>
+      <description>Marco Odermatt ist der König von Beaver Creek: Nach seinem Triumph in der Abfahrt gewinnt der Schweizer auch den Riesenslalom. Auch die Deutschen um Anton Grammel sorgen für Furore.</description>
+      <pubDate>Sun, 06 Dec 2026 23:20:23 +0100</pubDate>
+      <guid>faecd250-0a34-4ad5-8c35-e8fb6c51299e</guid>
+      <dc:date>2026-12-06T22:20:23Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/ski-alpin/odermatt-feiert-double-dsv-asse-schaffen-historisches,ski-alpin-beaver-creek-riesenslalom-maenner-100.html"><img src="https://images.sportschau.de/image/5cff6b83-ea9b-4343-b3e3-cb14f611eba6/AAABok0ysD4/AAABnSSvrFg/16x9-big/odermatt-178.jpg?width=1920" alt="Marco Odermatt | Robert F. Bukaty/FR172387 AP/AP/dpa" /></a> <br/> <br/>Marco Odermatt ist der König von Beaver Creek: Nach seinem Triumph in der Abfahrt gewinnt der Schweizer auch den Riesenslalom. Auch die Deutschen um Anton Grammel sorgen für Furore.[<a href="https://www.sportschau.de/wintersport/ski-alpin/odermatt-feiert-double-dsv-asse-schaffen-historisches,ski-alpin-beaver-creek-riesenslalom-maenner-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Österreicher Haaser rast zum Premieren-Sieg</title>
+      <link>https://www.sportschau.de/wintersport/ski-alpin/oesterreicher-haaser-rast-zum-premieren-sieg,super-g-beaver-creek-maenner-100.html</link>
+      <description>Marco Odermatt hatte es sich schon wieder in der Leaders Box gemütlich gemacht und auf seinen nächsten Weltcup-Sieg geschielt, da kam Raphael Haaser.</description>
+      <pubDate>Sat, 05 Dec 2026 20:22:51 +0100</pubDate>
+      <guid>24eea215-1881-4dcb-af03-42228c5e06d7</guid>
+      <dc:date>2026-12-05T19:22:51Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/ski-alpin/oesterreicher-haaser-rast-zum-premieren-sieg,super-g-beaver-creek-maenner-100.html"><img src="https://images.sportschau.de/image/f51b505c-e3b6-4a56-807c-b7b5be24b141/AAABokdo__g/AAABnSSvrFg/16x9-big/raphael-haaser-beaver-creek-100.jpg?width=1920" alt="Raphael Haaser beim Super-G in Beaver Creek | AP Photo/John Locher" /></a> <br/> <br/>Marco Odermatt hatte es sich schon wieder in der Leaders Box gemütlich gemacht und auf seinen nächsten Weltcup-Sieg geschielt, da kam Raphael Haaser.[<a href="https://www.sportschau.de/wintersport/ski-alpin/oesterreicher-haaser-rast-zum-premieren-sieg,super-g-beaver-creek-maenner-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>DSV sieht Wintersport bis 2040 gesichert</title>
+      <link>https://www.sportschau.de/wintersport/dsv-sieht-wintersport-bis-2040-gesichert,zukunfstkonzept-dsv-100.html</link>
+      <description>Der Klimawandel ist für den Wintersport ein großes Problem. Der DSV blickt positiv voraus und setzt auf Nachhaltigkeit und smarte Lösungen.</description>
+      <pubDate>Wed, 09 Dec 2026 18:16:38 +0100</pubDate>
+      <guid>2dd4fd76-f6c5-41e5-941b-f7d882bb0d27</guid>
+      <dc:date>2026-12-09T17:16:38Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/dsv-sieht-wintersport-bis-2040-gesichert,zukunfstkonzept-dsv-100.html"><img src="https://images.sportschau.de/image/aea69e2b-4149-4f39-8477-6f2264ca3e69/AAABolqLVrI/AAABnSSvrFg/16x9-big/wintersport-winterberg-102.jpg?width=1920" alt="Skiliftkarussell Winterberg | IMAGO / Jochen Tack" /></a> <br/> <br/>Der Klimawandel ist für den Wintersport ein großes Problem. Der DSV blickt positiv voraus und setzt auf Nachhaltigkeit und smarte Lösungen. [<a href="https://www.sportschau.de/wintersport/dsv-sieht-wintersport-bis-2040-gesichert,zukunfstkonzept-dsv-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Monoski-Queen Anna-Lena Forster: "Beweisen, dass man da oben bleiben kann"</title>
+      <link>https://www.sportschau.de/regional/swr/swr-monoski-queen-anna-lena-forster-beweisen-dass-man-da-oben-bleiben-kann-100.html</link>
+      <description>Anna-Lena Forster war die erfolgreichste deutsche Sportlerin bei den Paralympics 2026. Doch die Monoski-Queen hat noch lange nicht genug. In dieser Woche startet sie in die Weltcup-Saison.</description>
+      <pubDate>Tue, 08 Dec 2026 11:38:06 +0100</pubDate>
+      <guid>sportschau_fm-story-swr-c873b9c7-54e9-3009-a508-175038d8fd94</guid>
+      <dc:date>2026-12-08T10:38:06Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/regional/swr/swr-monoski-queen-anna-lena-forster-beweisen-dass-man-da-oben-bleiben-kann-100.html"><img src="https://images.sportschau.de/image/3d1ebcad-4a6e-47e4-9870-66ef8e0b3805/AAABolU-igE/AAABnSSvrFg/16x9-big/swr-anna-lena-forster-120.jpg?width=1920" alt="Anna-Lena Forster beißt in ihre Medaille | IMAGO, IMAGO / Laci Perenyi" /></a> <br/> <br/>Anna-Lena Forster war die erfolgreichste deutsche Sportlerin bei den Paralympics 2026. Doch die Monoski-Queen hat noch lange nicht genug. In dieser Woche startet sie in die Weltcup-Saison.[<a href="https://www.sportschau.de/regional/swr/swr-monoski-queen-anna-lena-forster-beweisen-dass-man-da-oben-bleiben-kann-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Skispringen: Die DSV-Adler und der schwierige Weg zurück</title>
+      <link>https://www.sportschau.de/wintersport/skispringen/die-dsv-adler-und-der-schwierige-weg-zurueck,skispringen-analyse-114.html</link>
+      <description>Die deutschen Skispringer stecken unter dem neuen Bundestrainer Andreas Mitter weiter im Formtief. Die Gründe sind vielschichtig.</description>
+      <pubDate>Tue, 08 Dec 2026 11:18:43 +0100</pubDate>
+      <guid>584bbe35-b1b0-4cb5-bd0e-eb51bd038fb0</guid>
+      <dc:date>2026-12-08T10:18:43Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/skispringen/die-dsv-adler-und-der-schwierige-weg-zurueck,skispringen-analyse-114.html"><img src="https://images.sportschau.de/image/9085b992-9da1-4f01-a6e2-1ba34c7c1248/AAABolE1j20/AAABnSSvrFg/16x9-big/paschke-enttaeuscht-100.jpg?width=1920" alt="Pius Paschke reagiert nach seinem Sprung in Lillehammer enttäuscht | IMAGO/NTB" /></a> <br/> <br/>Die deutschen Skispringer stecken unter dem neuen Bundestrainer Andreas Mitter weiter im Formtief. Die Gründe sind vielschichtig. [<a href="https://www.sportschau.de/wintersport/skispringen/die-dsv-adler-und-der-schwierige-weg-zurueck,skispringen-analyse-114.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>"Kleine Schritte", aber erneut kein Top-15-Platz für DSV-Springer</title>
+      <link>https://www.sportschau.de/wintersport/skispringen/kleine-schritte-aber-erneut-kein-top-15-platz-fuer-dsv-springer,einzel-maenner-wisla-sonntag-100.html</link>
+      <description>Die deutschen Skispringer hecheln der Weltspitze weiter hinterher. Beim zweiten Springen in Wisla schaffte es aber immerhin ein Trio ins Finale.</description>
+      <pubDate>Sun, 06 Dec 2026 17:49:45 +0100</pubDate>
+      <guid>7e8ba171-2cab-44e3-be58-8d0e493e1ed6</guid>
+      <dc:date>2026-12-06T16:49:45Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/skispringen/kleine-schritte-aber-erneut-kein-top-15-platz-fuer-dsv-springer,einzel-maenner-wisla-sonntag-100.html"><img src="https://images.sportschau.de/image/544c6537-a972-493f-b49f-af8092b9adf6/AAABokvxahM/AAABnSSvrFg/16x9-big/paschke-168.jpg?width=1920" alt="Pius Paschke in Aktion | Damian Klamka/ddp/ZUMA " /></a> <br/> <br/>Die deutschen Skispringer hecheln der Weltspitze weiter hinterher. Beim zweiten Springen in Wisla schaffte es aber immerhin ein Trio ins Finale.[<a href="https://www.sportschau.de/wintersport/skispringen/kleine-schritte-aber-erneut-kein-top-15-platz-fuer-dsv-springer,einzel-maenner-wisla-sonntag-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Skispringen: Reisch als beste Deutsche in Wisla auf Rang neun</title>
+      <link>https://www.sportschau.de/wintersport/skispringen/agnes-reisch-springt-in-wisla-auf-rang-neun,skispringen-wisla-frauen-104.html</link>
+      <description>Die deutschen Skispringerinnen haben erneut Topplätze verpasst. Ingvild Midtskogen feierte in Wisla ihren allerersten Weltcup-Sieg.</description>
+      <pubDate>Sat, 05 Dec 2026 14:46:55 +0100</pubDate>
+      <guid>42c40d00-a9c3-4ccb-9255-1ed9215672a2</guid>
+      <dc:date>2026-12-05T13:46:55Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/skispringen/agnes-reisch-springt-in-wisla-auf-rang-neun,skispringen-wisla-frauen-104.html"><img src="https://images.sportschau.de/image/f041e8bf-b679-47f1-8683-93d0d7a06b9d/AAABokZVuYM/AAABnSSvrFg/16x9-big/agnes-reisch-126.jpg?width=1920" alt="Agnes Reisch in der Luft | IMAGO/GEPA pictures" /></a> <br/> <br/>Die deutschen Skispringerinnen haben erneut Topplätze verpasst. Ingvild Midtskogen feierte in Wisla ihren allerersten Weltcup-Sieg.[<a href="https://www.sportschau.de/wintersport/skispringen/agnes-reisch-springt-in-wisla-auf-rang-neun,skispringen-wisla-frauen-104.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Bob-Anschieberin Leonie Fiebig: Neustart in den USA</title>
+      <link>https://www.sportschau.de/wintersport/bob/bob-anschieberin-fiebig-neustart-in-usa,anschieberin-leonie-fiebig-neustart-in-den-usa-100.html</link>
+      <description>Für Anschieberin Leonie Fiebig beginnt ein neues Kapitel. Nachdem sie zu Beginn des Jahres nicht für die Olympischen Spiele nominiert wurde, startet sie in dieser Saison für die USA. Trotz des finanziellen Risikos.</description>
+      <pubDate>Mon, 07 Dec 2026 11:55:30 +0100</pubDate>
+      <guid>24e0c680-7d50-47b4-9f8e-0c9da94ab16c</guid>
+      <dc:date>2026-12-07T10:55:30Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/bob/bob-anschieberin-fiebig-neustart-in-usa,anschieberin-leonie-fiebig-neustart-in-den-usa-100.html"><img src="https://images.sportschau.de/image/d41d4d02-841a-4413-af9a-9f4eac877abf/AAABokVyv3g/AAABnSSvrFg/16x9-big/leonie-fiebig-100.jpg?width=1920" alt="Leonie Fiebig | IMAGO/Marcel Hilger" /></a> <br/> <br/>Für Anschieberin Leonie Fiebig beginnt ein neues Kapitel. Nachdem sie zu Beginn des Jahres nicht für die Olympischen Spiele nominiert wurde, startet sie in dieser Saison für die USA. Trotz des finanziellen Risikos.[<a href="https://www.sportschau.de/wintersport/bob/bob-anschieberin-fiebig-neustart-in-usa,anschieberin-leonie-fiebig-neustart-in-den-usa-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Als die DDR in Innsbruck die Weltelite überraschte</title>
+      <link>https://www.sportschau.de/wintersport/bob/als-die-ddr-in-innsbruck-die-weltelite-ueberraschte,video-mima-historie-bobbahn-innsbruck-100.html</link>
+      <description>Bei den Olympischen Spielen 1976 feierte die DDR um Bobfahrer Meinhard Nehmer einen echten Coup. Dieser kam jedoch nicht von ungefähr, sondern war das Resultat einer intensiven Vorbereitung.</description>
+      <pubDate>Mon, 07 Dec 2026 16:32:14 +0100</pubDate>
+      <guid>sportschau-ffmpeg-video-1000303930</guid>
+      <dc:date>2026-12-07T15:32:14Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/bob/als-die-ddr-in-innsbruck-die-weltelite-ueberraschte,video-mima-historie-bobbahn-innsbruck-100.html"><img src="https://images.sportschau.de/image/16c4d888-d7e6-454b-8490-2f9409bd27c0/AAABolEKcAw/AAABnSSvrFg/16x9-big/nehmer-germeshausen-innsbruck-100.jpg?width=1920" alt="Meinhard Nehmer und Bernhard Germeshausen auf der Bahn in Innsbruck-Igls | IMAGO/Colorsport" /></a> <br/> <br/>Bei den Olympischen Spielen 1976 feierte die DDR um Bobfahrer Meinhard Nehmer einen echten Coup. Dieser kam jedoch nicht von ungefähr, sondern war das Resultat einer intensiven Vorbereitung.[<a href="https://www.sportschau.de/wintersport/bob/als-die-ddr-in-innsbruck-die-weltelite-ueberraschte,video-mima-historie-bobbahn-innsbruck-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Bob-Duell mit Ammour: Friedrich schlägt in Innsbruck zurück</title>
+      <link>https://www.sportschau.de/wintersport/bob/friedrich-schlaegt-in-innsbruck-zurueck,viererbob-innsbruck-108.html</link>
+      <description>Francesco Friedrich beim Weltcup in Innsbruck im Viererbob gewonnen. Der Sachse siegte vor Adam Ammour, der zuletzt in Altenberg triumphiert hatte.</description>
+      <pubDate>Sun, 06 Dec 2026 17:08:44 +0100</pubDate>
+      <guid>f8c51c93-d0c9-4893-9947-7e1428eafec5</guid>
+      <dc:date>2026-12-06T16:08:44Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/bob/friedrich-schlaegt-in-innsbruck-zurueck,viererbob-innsbruck-108.html"><img src="https://images.sportschau.de/image/24184c8c-aeb7-45a1-af3a-3c6c149c642a/AAABokvzPzE/AAABnSSvrFg/16x9-big/francesco-friedrich-330.jpg?width=1920" alt="Francesco Friedrich mit Simon Wulff, Matthias Sommer und Georg Fleischhauer (Deutschland) während des 1. Laufs im Viererbob der Männer im Rahmen des IBSF-Bob- und Skeleton-Weltcups.  | dpa/Expa" /></a> <br/> <br/>Francesco Friedrich beim Weltcup in Innsbruck im Viererbob gewonnen. Der Sachse siegte vor Adam Ammour, der zuletzt in Altenberg triumphiert hatte.[<a href="https://www.sportschau.de/wintersport/bob/friedrich-schlaegt-in-innsbruck-zurueck,viererbob-innsbruck-108.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Being Sven Hannawald: Der Traum vom Fliegen (E01)</title>
+      <link>https://www.ardmediathek.de/video/Y3JpZDovL3Nwb3J0c2NoYXUuZGUvNWI5ODZmMDYtNGMxZC00YTQ4LWE4MDAtOWIwNGE3NGVmNjcw</link>
+      <description>Ein Junge aus dem Erzgebirge träumt vom ganz großen Triumph: dem Sieg bei der Vierschanzentournee. Nach dem Mauerfall zieht er allein in ein Skiinternat im Schwarzwald. Seine Karriere nimmt Fahrt auf, doch der Weg an die Weltspitze ist steinig.</description>
+      <pubDate>Fri, 27 Nov 2026 11:28:23 +0100</pubDate>
+      <guid>5b986f06-4c1d-4a48-a800-9b04a74ef670</guid>
+      <dc:date>2026-11-27T10:28:23Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.ardmediathek.de/video/Y3JpZDovL3Nwb3J0c2NoYXUuZGUvNWI5ODZmMDYtNGMxZC00YTQ4LWE4MDAtOWIwNGE3NGVmNjcw"><img src="https://images.sportschau.de/image/4b50e7ab-d7ec-4114-911f-ccf5fc00db5f/AAABohdFMVc/AAABnSSvrFg/16x9-big/folge-1-cover-16-9-being-hannawald-100.jpg?width=1920" alt="Being Sven Hannawald - neue Doku-Serie in der ARD Mediathek. | SWR" /></a> <br/> <br/>Ein Junge aus dem Erzgebirge träumt vom ganz großen Triumph: dem Sieg bei der Vierschanzentournee. Nach dem Mauerfall zieht er allein in ein Skiinternat im Schwarzwald. Seine Karriere nimmt Fahrt auf, doch der Weg an die Weltspitze ist steinig.[<a href="https://www.ardmediathek.de/video/Y3JpZDovL3Nwb3J0c2NoYXUuZGUvNWI5ODZmMDYtNGMxZC00YTQ4LWE4MDAtOWIwNGE3NGVmNjcw">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Being Sven Hannawald: Freunde und Rivalen (E02)</title>
+      <link>https://www.ardmediathek.de/video/Y3JpZDovL3Nwb3J0c2NoYXUuZGUvMTcwNmEzN2ItODc5NC00NzJiLTlkMWMtNmYxZTQ1YWNhMjY3</link>
+      <description>Sven Hannawald schafft den Sprung an die Weltspitze. Olympia-Silber in Nagano, WM-Titel in Ramsau. Skispringen erlebt einen beispiellosen Boom. Doch der wachsende Druck hinterlässt Spuren. Ausgerechnet sein engster Freund wird zum größten Konkurrenten.</description>
+      <pubDate>Fri, 27 Nov 2026 14:04:43 +0100</pubDate>
+      <guid>1706a37b-8794-472b-9d1c-6f1e45aca267</guid>
+      <dc:date>2026-11-27T13:04:43Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.ardmediathek.de/video/Y3JpZDovL3Nwb3J0c2NoYXUuZGUvMTcwNmEzN2ItODc5NC00NzJiLTlkMWMtNmYxZTQ1YWNhMjY3"><img src="https://images.sportschau.de/image/3ab0cae2-0a52-4b0b-b0df-b62ab4d2e19f/AAABohdFJ8s/AAABnSSvrFg/16x9-big/folge-2-cover-16-9-being-hannawald-100.jpg?width=1920" alt="Being Sven Hannawald - neue Doku-Serie in der ARD Mediathek. | SWR" /></a> <br/> <br/>Sven Hannawald schafft den Sprung an die Weltspitze. Olympia-Silber in Nagano, WM-Titel in Ramsau. Skispringen erlebt einen beispiellosen Boom. Doch der wachsende Druck hinterlässt Spuren. Ausgerechnet sein engster Freund wird zum größten Konkurrenten.[<a href="https://www.ardmediathek.de/video/Y3JpZDovL3Nwb3J0c2NoYXUuZGUvMTcwNmEzN2ItODc5NC00NzJiLTlkMWMtNmYxZTQ1YWNhMjY3">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Being Sven Hannawald: Wenn der größte Triumph zur Last wird (E03)</title>
+      <link>https://www.ardmediathek.de/video/Y3JpZDovL3Nwb3J0c2NoYXUuZGUvYmM0MmM5MjAtOWNkYy00YjM0LTljZGItYjVjNTFlODQ4NWEz</link>
+      <description>Sven Hannawald schreibt Sportgeschichte: Vier Siege bei der Vierschanzentournee, ein Land im Jubel. Doch der Ruhm wird zur Belastung. Hannawald erkrankt an einer schweren Depression. Es dauert Jahre, bis er dorthin zurückkehren kann, wo alles begann.</description>
+      <pubDate>Fri, 27 Nov 2026 14:10:53 +0100</pubDate>
+      <guid>bc42c920-9cdc-4b34-9cdb-b5c51e8485a3</guid>
+      <dc:date>2026-11-27T13:10:53Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.ardmediathek.de/video/Y3JpZDovL3Nwb3J0c2NoYXUuZGUvYmM0MmM5MjAtOWNkYy00YjM0LTljZGItYjVjNTFlODQ4NWEz"><img src="https://images.sportschau.de/image/3b5a91a9-62dd-4468-b2ec-54de2a0a3659/AAABohdFFoU/AAABnSSvrFg/16x9-big/folge-3-cover-16-9-being-hannawald-100.jpg?width=1920" alt="Being Sven Hannawald - neue Doku-Serie in der ARD Mediathek. | SWR" /></a> <br/> <br/>Sven Hannawald schreibt Sportgeschichte: Vier Siege bei der Vierschanzentournee, ein Land im Jubel. Doch der Ruhm wird zur Belastung. Hannawald erkrankt an einer schweren Depression. Es dauert Jahre, bis er dorthin zurückkehren kann, wo alles begann.[<a href="https://www.ardmediathek.de/video/Y3JpZDovL3Nwb3J0c2NoYXUuZGUvYmM0MmM5MjAtOWNkYy00YjM0LTljZGItYjVjNTFlODQ4NWEz">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Kombinierer Schmid holt in Trondheim zweites Saisonpodest</title>
+      <link>https://www.sportschau.de/wintersport/nordische-kombination/kombinierer-schmid-laeuft-in-trondheim-aufs-podest,nordische-kombination-trondheim-maenner-104.html</link>
+      <description>Kombinierer Julian Schmid ist beim Weltcup in Trondheim zum zweiten Mal in dieser Saison aufs Podest gelaufen.</description>
+      <pubDate>Sun, 06 Dec 2026 14:53:53 +0100</pubDate>
+      <guid>ea80722d-f8a3-4450-8c3f-e4b47c17f916</guid>
+      <dc:date>2026-12-06T13:53:53Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/nordische-kombination/kombinierer-schmid-laeuft-in-trondheim-aufs-podest,nordische-kombination-trondheim-maenner-104.html"><img src="https://images.sportschau.de/image/877eb504-d9d7-4114-af32-2302240f7d93/AAABokuuxIE/AAABnSSvrFg/16x9-big/julian-schmid-176.jpg?width=1920" alt="Kombinierer Julian Schmid in Aktion in Trondheim | IMAGO / NTB" /></a> <br/> <br/>Kombinierer Julian Schmid ist beim Weltcup in Trondheim zum zweiten Mal in dieser Saison aufs Podest gelaufen.[<a href="https://www.sportschau.de/wintersport/nordische-kombination/kombinierer-schmid-laeuft-in-trondheim-aufs-podest,nordische-kombination-trondheim-maenner-104.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Jilek läuft Weltrekord über 10.000 Meter</title>
+      <link>https://www.sportschau.de/wintersport/eisschnelllauf/jilek-laeuft-weltrekord-ueber-10000-meter,video-eisschnelllauf-weltrekord-jilek-100.html</link>
+      <description>Historischer Tag in Heerenveen. Der Tscheche Metodej Jilek hat beim Weltcup in den Niederlanden den Weltrekord über 10.000 Meter aufgestellt.</description>
+      <pubDate>Sat, 05 Dec 2026 17:30:22 +0100</pubDate>
+      <guid>081f33ea-8abe-4ca2-afb9-8b756e23b7bb</guid>
+      <dc:date>2026-12-05T16:30:22Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/eisschnelllauf/jilek-laeuft-weltrekord-ueber-10000-meter,video-eisschnelllauf-weltrekord-jilek-100.html"><img src="https://images.sportschau.de/image/327dc32c-3e44-4a32-a85b-4825712f0356/AAABokcGsPI/AAABnSSvrFg/16x9-big/jilek-100.jpg?width=1920" alt="Metodej Jilek (l.) über die 10.000 Meter | AFP" /></a> <br/> <br/>Historischer Tag in Heerenveen. Der Tscheche Metodej Jilek hat beim Weltcup in den Niederlanden den Weltrekord über 10.000 Meter aufgestellt.[<a href="https://www.sportschau.de/wintersport/eisschnelllauf/jilek-laeuft-weltrekord-ueber-10000-meter,video-eisschnelllauf-weltrekord-jilek-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Stölben sorgt für Überraschung im Langlauf-Sprint</title>
+      <link>https://www.sportschau.de/wintersport/langlauf/jan-stoelben-ueberrascht-beim-langlauf-sprint,langlaufen-sprintsfrauen-trondheim-100.html</link>
+      <description>Jan Stölben ist beim Langlauf-Sprint auf den starken vierten Platz gelaufen. Mit Rang vier sorgt er für das beste Weltcup-Ergebnis seiner Karriere.</description>
+      <pubDate>Sat, 05 Dec 2026 16:02:00 +0100</pubDate>
+      <guid>4a31e6f3-da4d-453b-b046-e9cf943f1b09</guid>
+      <dc:date>2026-12-05T15:02:00Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/langlauf/jan-stoelben-ueberrascht-beim-langlauf-sprint,langlaufen-sprintsfrauen-trondheim-100.html"><img src="https://images.sportschau.de/image/526f7a57-47ef-4ac2-9a98-2ca8e9540aee/AAABokb6vTY/AAABnSSvrFg/16x9-big/jan-stolben-100.jpg?width=1920" alt="Jan Stölben beim Sprint in Trondheim | WITTERS/JohanAxelsson" /></a> <br/> <br/>Jan Stölben ist beim Langlauf-Sprint auf den starken vierten Platz gelaufen. Mit Rang vier sorgt er für das beste Weltcup-Ergebnis seiner Karriere. [<a href="https://www.sportschau.de/wintersport/langlauf/jan-stoelben-ueberrascht-beim-langlauf-sprint,langlaufen-sprintsfrauen-trondheim-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Langlauf: Viktoria Carl wird bei Comeback-Rennen knapp Vierte</title>
+      <link>https://www.sportschau.de/wintersport/langlauf/carl-verpasst-bei-traum-comeback-nur-hauchzart-podest,langlaufen-klassisch-trondheim-100.html</link>
+      <description>Bei ihrem ersten Weltcuprennen nach der Dopingsperre ist Victoria Carl nur knapp am Podest vorbeigeschrammt. Die Langläuferin belegte in Trondheim Rang vier.</description>
+      <pubDate>Fri, 04 Dec 2026 12:34:50 +0100</pubDate>
+      <guid>85cb727b-6f5f-4df4-b6c5-5fc0517aa0dc</guid>
+      <dc:date>2026-12-04T11:34:50Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/langlauf/carl-verpasst-bei-traum-comeback-nur-hauchzart-podest,langlaufen-klassisch-trondheim-100.html"><img src="https://images.sportschau.de/image/621dd2f5-d487-4712-9c19-3db435f3339a/AAABokBxZDI/AAABnSSvrFg/16x9-big/victoria-carl-214.jpg?width=1920" alt="Zurück im Weltcup: Victoria Carl in Trondheim | IMAGO / Bildbyran" /></a> <br/> <br/>Bei ihrem ersten Weltcuprennen nach der Dopingsperre ist Victoria Carl nur knapp am Podest vorbeigeschrammt. Die Langläuferin belegte in Trondheim Rang vier. [<a href="https://www.sportschau.de/wintersport/langlauf/carl-verpasst-bei-traum-comeback-nur-hauchzart-podest,langlaufen-klassisch-trondheim-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Illmann sorgt im Weltcup für Furore: Bob- Dominanz sicher?</title>
+      <link>https://www.sportschau.de/wintersport/bob/weltcup-debuetant-illmann-sorgt-fuer-furore,maximilian-illmann-nachfolger-johannes-lochner-100.html</link>
+      <description>Johannes Lochner ist zurückgetreten, Francesco Friedrich nähert sich dem Karriereende, doch die nächste deutsche Bob-Crew steht schon bereit: Maximilian Illmann fährt zum Saisonauftakt gleich zweimal aufs Podest.</description>
+      <pubDate>Thu, 03 Dec 2026 21:18:09 +0100</pubDate>
+      <guid>219eefca-ce3c-4fbb-8f93-702e554564d1</guid>
+      <dc:date>2026-12-03T20:18:09Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/bob/weltcup-debuetant-illmann-sorgt-fuer-furore,maximilian-illmann-nachfolger-johannes-lochner-100.html"><img src="https://images.sportschau.de/image/223a5e7d-c2a6-4c30-aadf-456696240eae/AAABojErPgI/AAABnSSvrFg/16x9-big/illmann-102.jpg?width=1920" alt="Bobfahrer Maximilian Illmann beim Eiskanal Altenberg | IMAGO / Nordphoto" /></a> <br/> <br/>Johannes Lochner ist zurückgetreten, Francesco Friedrich nähert sich dem Karriereende, doch die nächste deutsche Bob-Crew steht schon bereit: Maximilian Illmann fährt zum Saisonauftakt gleich zweimal aufs Podest.[<a href="https://www.sportschau.de/wintersport/bob/weltcup-debuetant-illmann-sorgt-fuer-furore,maximilian-illmann-nachfolger-johannes-lochner-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Snowboard-Sensation Millinger - "Herausgefunden, wer ich bin"</title>
+      <link>https://www.sportschau.de/wintersport/snowboard/snowboard-sensation-millinger-herausgefunden-wer-ich-bin,snowboard-damian-millinger-big-air-100.html</link>
+      <description>Damian Millinger hat mit seinem Podium beim Weltcup in Innsbruck deutsche Snowboard-Geschichte geschrieben. Im Interview blickt er darauf.</description>
+      <pubDate>Wed, 02 Dec 2026 09:41:07 +0100</pubDate>
+      <guid>a4604bbb-5af9-43f9-8853-b6e136eb68d6</guid>
+      <dc:date>2026-12-02T08:41:07Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/snowboard/snowboard-sensation-millinger-herausgefunden-wer-ich-bin,snowboard-damian-millinger-big-air-100.html"><img src="https://images.sportschau.de/image/b0d6f455-508e-4a7b-91d8-098ab0a150d8/AAABojEKxAk/AAABnSSvrFg/16x9-big/millinger-100.jpg?width=1920" alt="Snowboarder Damian Millinger jubelt in Innsbruck | IMAGO/GEPA pictures" /></a> <br/> <br/>Damian Millinger hat mit seinem Podium beim Weltcup in Innsbruck deutsche Snowboard-Geschichte geschrieben. Im Interview blickt er darauf.[<a href="https://www.sportschau.de/wintersport/snowboard/snowboard-sensation-millinger-herausgefunden-wer-ich-bin,snowboard-damian-millinger-big-air-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Historischer Heim-Misserfolg kein Grund zur Sorge </title>
+      <link>https://www.sportschau.de/wintersport/rodeln/deutsches-rodel-team-mit-historischem-heim-misserfolg,historischer-misserfolg-heimweltcup-100.html</link>
+      <description>Erstmals seit 1997 sind die deutschen Rodlerinnen und Rodler ohne einen eigenen Erfolg bei einem Heim-Weltcup geblieben.</description>
+      <pubDate>Mon, 30 Nov 2026 09:24:19 +0100</pubDate>
+      <guid>f70ae8b2-fb3d-4143-8559-f3b75bedfb61</guid>
+      <dc:date>2026-11-30T08:24:19Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/rodeln/deutsches-rodel-team-mit-historischem-heim-misserfolg,historischer-misserfolg-heimweltcup-100.html"><img src="https://images.sportschau.de/image/6b2424f8-e310-4860-8158-2f4a95fe29d2/AAABoieSsIc/AAABnSSvrFg/16x9-big/wendl-arlt-winterberg-100.jpg?width=1920" alt="Tobias Wendl und Tobias Arlt in Winterberg | picture alliance/dpa | Christoph Reichwein" /></a> <br/> <br/>Erstmals seit 1997 sind die deutschen Rodlerinnen und Rodler ohne einen eigenen Erfolg bei einem Heim-Weltcup geblieben.[<a href="https://www.sportschau.de/wintersport/rodeln/deutsches-rodel-team-mit-historischem-heim-misserfolg,historischer-misserfolg-heimweltcup-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Biathlon-Kalender der Sportschau: Jetzt herunterladen</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/holen-sie-sich-jetzt-biathlon-kalender-der-sportschau,wintersport-kalender-biathlon-100.html</link>
+      <description>Holen Sie sich den Biathlon-Kalender mit allen Terminen vom Weltcupstart in Kontiolahti bis zum Saisonfinale in Oslo auf Ihr Smartphone.</description>
+      <pubDate>Thu, 12 Nov 2026 10:23:42 +0100</pubDate>
+      <guid>725a4e2f-ea35-4c06-b9eb-0f48d78c5d69</guid>
+      <dc:date>2026-11-12T09:23:42Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/holen-sie-sich-jetzt-biathlon-kalender-der-sportschau,wintersport-kalender-biathlon-100.html"><img src="https://images.sportschau.de/image/b5b8b586-cac6-45cf-9f41-78e1ae871371/AAABoP264TQ/AAABnSSvrFg/16x9-big/kalender-26-27-biathlon-100.jpg?width=1920" alt="Der Kalender für die Biathlon-Saison 2026/27 | ARD" /></a> <br/> <br/>Holen Sie sich den Biathlon-Kalender mit allen Terminen vom Weltcupstart in Kontiolahti bis zum Saisonfinale in Oslo auf Ihr Smartphone.[<a href="https://www.sportschau.de/wintersport/biathlon/holen-sie-sich-jetzt-biathlon-kalender-der-sportschau,wintersport-kalender-biathlon-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Ski-Alpin-Kalender der Sportschau: Jetzt herunterladen</title>
+      <link>https://www.sportschau.de/wintersport/ski-alpin/holen-sie-sich-jetzt-kalender-ski-alpin-der-sportschau,wintersport-kalender-ski-alpin-100.html</link>
+      <description>Holen Sie sich den Ski-Alpin-Kalender mit allen Terminen vom Weltcup-Auftakt in Sölden bis zum Saisonfinale in Sun Valley auf Ihr Smartphone.</description>
+      <pubDate>Thu, 12 Nov 2026 10:24:10 +0100</pubDate>
+      <guid>3d6c88e5-997c-45d6-acb2-f60335fb37e7</guid>
+      <dc:date>2026-11-12T09:24:10Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/ski-alpin/holen-sie-sich-jetzt-kalender-ski-alpin-der-sportschau,wintersport-kalender-ski-alpin-100.html"><img src="https://images.sportschau.de/image/7c9ef2dd-0bca-4761-87f8-8f8535ca0ff0/AAABoP25-80/AAABnSSvrFg/16x9-big/kalender-26-27-ski-alpin-100.jpg?width=1920" alt="Der Kalender für die Ski-Alpin Saison 2026/27 | ARD" /></a> <br/> <br/>Holen Sie sich den Ski-Alpin-Kalender mit allen Terminen vom Weltcup-Auftakt in Sölden  bis zum Saisonfinale in Sun Valley auf Ihr Smartphone.[<a href="https://www.sportschau.de/wintersport/ski-alpin/holen-sie-sich-jetzt-kalender-ski-alpin-der-sportschau,wintersport-kalender-ski-alpin-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Skisprung-Kalender der Sportschau: Jetzt herunterladen</title>
+      <link>https://www.sportschau.de/wintersport/skispringen/holen-sie-sich-jetzt-skisprung-kalender-der-sportschau,wintersport-kalender-skispringen-100.html</link>
+      <description>Holen Sie sich den Skisprung-Kalender mit allen Terminen zum Weltcupstart in Lillehammer bis zum Saisonfinale in Planica auf Ihr Smartphone.</description>
+      <pubDate>Thu, 12 Nov 2026 10:24:27 +0100</pubDate>
+      <guid>6d7d12ff-e888-4823-9251-7dfe785cf4c1</guid>
+      <dc:date>2026-11-12T09:24:27Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/skispringen/holen-sie-sich-jetzt-skisprung-kalender-der-sportschau,wintersport-kalender-skispringen-100.html"><img src="https://images.sportschau.de/image/e30c4c12-a769-4adc-bde4-b56078d08ad8/AAABoP27mjc/AAABnSSvrFg/16x9-big/kalender-26-27-skispringen-100.jpg?width=1920" alt="Der Kalender für die Skispringen-Saison 2026/27 | ARD" /></a> <br/> <br/>Holen Sie sich den Skisprung-Kalender mit allen Terminen zum Weltcupstart in Lillehammer bis zum Saisonfinale in Planica auf Ihr Smartphone.[<a href="https://www.sportschau.de/wintersport/skispringen/holen-sie-sich-jetzt-skisprung-kalender-der-sportschau,wintersport-kalender-skispringen-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>"Meine Sportschau" - jetzt Ihre Lieblingsthemen abonnieren</title>
+      <link>https://www.sportschau.de/login/meine-sportschau-jetzt-ihre-lieblingsthemen-abonnieren,how-to-ard-login-personalisierung-100.html</link>
+      <description>Alle News zum Lieblingsverein verfolgen, keine Nachricht aus der Lieblings-Sportart verpassen - das geht jetzt noch besser, mit dem Bereich "Meine Sportschau".</description>
+      <pubDate>Tue, 25 Jun 2024 10:00:00 +0200</pubDate>
+      <guid>ffa7f4ac-7a20-448b-a269-347577c67ba7</guid>
+      <dc:date>2024-06-25T08:00:00Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/login/meine-sportschau-jetzt-ihre-lieblingsthemen-abonnieren,how-to-ard-login-personalisierung-100.html"><img src="https://images.sportschau.de/image/71f22f66-faee-45c4-8771-c3287bd04982/AAABlbqz3dg/AAABnSSvrFg/16x9-big/login-teaserbild-sportschau-100.jpg?width=1920" alt="Die Personalisierung im ARD-Login der Sportschau | ARD" /></a> <br/> <br/>Alle News zum Lieblingsverein verfolgen, keine Nachricht aus der Lieblings-Sportart verpassen - das geht jetzt noch besser, mit dem Bereich "Meine Sportschau".[<a href="https://www.sportschau.de/login/meine-sportschau-jetzt-ihre-lieblingsthemen-abonnieren,how-to-ard-login-personalisierung-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Wintersport-Wettbewerbe in voller Länge</title>
+      <link>https://www.sportschau.de/wintersport/die-wettbewerbe-in-voller-laenge,alle-videos-komplett-uebersicht-100.html</link>
+      <description>Biathlon, Skispringen oder Ski Alpin - den gesamten Wettkampf noch einmal anschauen? Hier gibt es alle Wettbewerbe aus dem Ersten.</description>
+      <pubDate>Fri, 27 Feb 2026 13:55:48 +0100</pubDate>
+      <guid>sportschau_076416c4-35e3-44c7-8784-725a3988fef1</guid>
+      <dc:date>2026-02-27T12:55:48Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/die-wettbewerbe-in-voller-laenge,alle-videos-komplett-uebersicht-100.html"></a> <br/> <br/>Biathlon, Skispringen oder Ski Alpin - den gesamten Wettkampf noch einmal anschauen? Hier gibt es alle Wettbewerbe aus dem Ersten.[<a href="https://www.sportschau.de/wintersport/die-wettbewerbe-in-voller-laenge,alle-videos-komplett-uebersicht-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Der Wintersport-Podcast - alle Folgen</title>
+      <link>https://www.sportschau.de/wintersport/der-wintersport-podcast-alle-folgen,wintersport-podcast-uebersicht-100.html</link>
+      <description>Der Wintersport-Podcast der Sportschau: Alle Wintersportstars, die wichtigsten Themen der Saison - und das alles mit allen Emotionen vor Ort.</description>
+      <pubDate>Thu, 26 Mar 2026 08:35:04 +0100</pubDate>
+      <guid>e7347527-c509-49a8-9be3-52345d3591d0</guid>
+      <dc:date>2026-03-26T07:35:04Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/der-wintersport-podcast-alle-folgen,wintersport-podcast-uebersicht-100.html"><img src="https://images.sportschau.de/image/55ab9b98-6aff-4b3e-a3ad-fe38f9800b73/AAABmwTACY0/AAABnSSvrFg/16x9-big/wintersport-podcast-cover-100.jpg?width=1920" alt="Der Wintersport-Podcast mit Julia Kleine | Sportschau" /></a> <br/> <br/>Der Wintersport-Podcast der Sportschau: Alle Wintersportstars, die wichtigsten Themen der Saison - und das alles mit allen Emotionen vor Ort.[<a href="https://www.sportschau.de/wintersport/der-wintersport-podcast-alle-folgen,wintersport-podcast-uebersicht-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Die Last der Spiele – Druck. Leere. Post-Olympia-Depression?</title>
+      <link>https://www.ardmediathek.de/video/Y3JpZDovL3Nwb3J0c2NoYXUuZGUvYTQxMGVmMDktZTBjNy00YThiLWIyN2UtM2ZmOWI0OTE3ZDJiX2dhbnplU2VuZHVuZw</link>
+      <description>Olympia als Lebenstraum – und dann das mentale Tief: „Die Last der Spiele – Druck. Leere. Post-Olympia-Depression?“ mit Esther Sedlaczek zeigt die unsichtbare Schattenseite der Spiele: die mentale Belastung und die sogenannte Post-Olympia-Depression.</description>
+      <pubDate>Wed, 11 Feb 2026 21:20:43 +0100</pubDate>
+      <guid>33c0f9a3-9e74-40ef-84f5-4b2561d2f8aa</guid>
+      <dc:date>2026-02-11T20:20:43Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.ardmediathek.de/video/Y3JpZDovL3Nwb3J0c2NoYXUuZGUvYTQxMGVmMDktZTBjNy00YThiLWIyN2UtM2ZmOWI0OTE3ZDJiX2dhbnplU2VuZHVuZw"><img src="https://images.sportschau.de/image/9b8423b7-5d17-4b39-a3aa-5743df1a3041/AAABnGbDS3g/AAABnSSvrFg/16x9-big/backdrop-cover-branded-die-last-der-spiele-100.jpg?width=1920" alt=""Die Last der Spiele" in der ARD-Mediathek | BR/Valerio Agolino, Adobe Stock, Picture Alliance; Montage: Hannah Wiesner" /></a> <br/> <br/>Olympia als Lebenstraum – und dann das mentale Tief: „Die Last der Spiele – Druck. Leere. Post-Olympia-Depression?“ mit Esther Sedlaczek zeigt die unsichtbare Schattenseite der Spiele: die mentale Belastung und die sogenannte Post-Olympia-Depression.[<a href="https://www.ardmediathek.de/video/Y3JpZDovL3Nwb3J0c2NoYXUuZGUvYTQxMGVmMDktZTBjNy00YThiLWIyN2UtM2ZmOWI0OTE3ZDJiX2dhbnplU2VuZHVuZw">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Being Katarina Witt: eine deutsche Eiskunstlauf-Ikone</title>
+      <link>https://www.ardmediathek.de/serie/being-katarina-witt-oder-dokuserie/staffel-1/Y3JpZDovL2Rhc2Vyc3RlLmRlL2JlaW5nLWthdGFyaW5hLXdpdHQ/1</link>
+      <description>Das Leben von Katarina Witt ist eine Geschichte von Talent und harter Arbeit, von Olympia-Gold und Blitzlichtgewitter, von Ost und West.</description>
+      <pubDate>Thu, 27 Nov 2025 10:36:22 +0100</pubDate>
+      <guid>8e5db615-13a4-49fd-b49c-a03b6403d374</guid>
+      <dc:date>2025-11-27T09:36:22Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.ardmediathek.de/serie/being-katarina-witt-oder-dokuserie/staffel-1/Y3JpZDovL2Rhc2Vyc3RlLmRlL2JlaW5nLWthdGFyaW5hLXdpdHQ/1"><img src="https://images.sportschau.de/image/ff9ba855-bd0d-4fda-8fe6-76d7766062f0/AAABmsvRfL0/AAABnSSvrFg/16x9-big/being-katarina-witt-trailer-100.jpg?width=1920" alt="Being Katarina Witt | NDR/Adrian Büttner/picture-alliance/Augenklick/Foto Rauchensteiner|Rauchensteiner/Augenklick/IMAGO/PCN Photography/Hintergrund KI-generiert" /></a> <br/> <br/>Das Leben von Katarina Witt ist eine Geschichte von Talent und harter Arbeit, von Olympia-Gold und Blitzlichtgewitter, von Ost und West.[<a href="https://www.ardmediathek.de/serie/being-katarina-witt-oder-dokuserie/staffel-1/Y3JpZDovL2Rhc2Vyc3RlLmRlL2JlaW5nLWthdGFyaW5hLXdpdHQ/1">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Die Eiskinder - der harte Weg zum Eiskunstlauf-Star</title>
+      <link>https://www.ardmediathek.de/video/die-eiskinder-der-harte-weg-zum-eiskunstlauf-star/die-eiskinder-der-harte-weg-zum-eiskunstlauf-star/hr/YmE0YTYwZDQtNzM3NC00N2FjLWJmNmYtODI4Njg4MzFkOTc4</link>
+      <description>Zwei Talente möchten professionelle Eiskunstläuferinnen werden. Doch das Klima ist rau, die internationale Konkurrenz legt die Messlatte hoch - mit körperlichen Folgen und mentalen Belastungen.</description>
+      <pubDate>Wed, 26 Mar 2025 14:03:19 +0100</pubDate>
+      <guid>846b90b1-7c68-42f5-9e17-98bd6064986d</guid>
+      <dc:date>2025-03-26T13:03:19Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.ardmediathek.de/video/die-eiskinder-der-harte-weg-zum-eiskunstlauf-star/die-eiskinder-der-harte-weg-zum-eiskunstlauf-star/hr/YmE0YTYwZDQtNzM3NC00N2FjLWJmNmYtODI4Njg4MzFkOTc4"><img src="https://images.sportschau.de/image/6482bde5-5d1f-4171-9656-4ca5f95c61a2/AAABldKLEoE/AAABnSSvrFg/16x9-big/grafik-die-eiskinder-100.jpg?width=1920" alt="Eine Szene aus "Die Eiskinder" | hr" /></a> <br/> <br/>Zwei Talente möchten professionelle Eiskunstläuferinnen werden. Doch das Klima ist rau, die internationale Konkurrenz legt die Messlatte hoch - mit körperlichen Folgen und mentalen Belastungen.[<a href="https://www.ardmediathek.de/video/die-eiskinder-der-harte-weg-zum-eiskunstlauf-star/die-eiskinder-der-harte-weg-zum-eiskunstlauf-star/hr/YmE0YTYwZDQtNzM3NC00N2FjLWJmNmYtODI4Njg4MzFkOTc4">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Tüfteln im Truck - Wie ein Team für die perfekten Ski sorgt </title>
+      <link>https://www.sportschau.de/wintersport/langlauf/tuefteln-im-truck-wie-ein-team-fuer-die-perfekten-ski-sorgt,ski-langlauf-ski-technikerinnen-100.html</link>
+      <description>Tüfteln, testen und präparieren: Das Technik-Team im Truck sorgt auch bei der Nordischen Ski-WM dafür, dass das Material stimmt. Ein Besuch zwischen Wachs und Wissenschaft.</description>
+      <pubDate>Sat, 08 Mar 2025 14:46:02 +0100</pubDate>
+      <guid>a14c16f6-45ba-4b4c-8ba3-855d91de48a7</guid>
+      <dc:date>2025-03-08T13:46:02Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/langlauf/tuefteln-im-truck-wie-ein-team-fuer-die-perfekten-ski-sorgt,ski-langlauf-ski-technikerinnen-100.html"><img src="https://images.sportschau.de/image/3251e1f5-5782-4e69-b65f-b8b12a4c845f/AAABlXXuByY/AAABnSSvrFg/16x9-big/lamglauf-ski-100.jpg?width=1920" alt="Langlauf-Ski werden getestet | IMAGO / CTK Photo" /></a> <br/> <br/>Tüfteln, testen und präparieren: Das Technik-Team im Truck sorgt auch bei der Nordischen Ski-WM dafür, dass das Material stimmt. Ein Besuch zwischen Wachs und Wissenschaft.   [<a href="https://www.sportschau.de/wintersport/langlauf/tuefteln-im-truck-wie-ein-team-fuer-die-perfekten-ski-sorgt,ski-langlauf-ski-technikerinnen-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Verschwindet der Biathlon-Weltcup aus Mitteleuropa?</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/verschwindet-der-biathlon-weltcup-aus-mitteleuropa,biathlon-klima-studie-zukunft-100.html</link>
+      <description>Oberhof und Ruhpolding sind zwei Höhepunkte im jährlichen Biathlon-Kalender. Die Atmosphäre und Begeisterung an beiden Orten sind herausragend. Doch haben die beiden deutschen Standorte auch eine Zukunft in Zeiten der Klimakrise?</description>
+      <pubDate>Tue, 21 Jan 2025 18:11:30 +0100</pubDate>
+      <guid>cd5beaf6-991a-46c3-9eb8-1fb1b8c537ec</guid>
+      <dc:date>2025-01-21T17:11:30Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/verschwindet-der-biathlon-weltcup-aus-mitteleuropa,biathlon-klima-studie-zukunft-100.html"><img src="https://images.sportschau.de/image/855f5c55-5959-4f90-a227-7d2336bc96f8/AAABlIj7vRk/AAABnSSvrFg/16x9-big/biathlon-oberhof-140.jpg?width=1920" alt="Die Strecke in Oberhof | imago images/Karina Hessland" /></a> <br/> <br/>Oberhof und Ruhpolding sind zwei Höhepunkte im jährlichen Biathlon-Kalender. Die Atmosphäre und Begeisterung an beiden Orten sind herausragend. Doch haben die beiden deutschen Standorte auch eine Zukunft in Zeiten der Klimakrise?[<a href="https://www.sportschau.de/wintersport/biathlon/verschwindet-der-biathlon-weltcup-aus-mitteleuropa,biathlon-klima-studie-zukunft-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Profiteure des Klimawandels: Wintersport als Luxusgut</title>
+      <link>https://www1.wdr.de/mediathek/audio/wdr5/sport-inside/profiteure-des-klimawandels-wintersport-als-luxusgut-100.html</link>
+      <description>Die 1,5-Grad-Grenze wurde 2024 bereits überschritten. Das hat weltweit zu zahlreichen Wetterkatastrophen geführt. Hochgelegene Skigebiete wie Zermatt profitieren dennoch davon, doch Skifahren wird teurer und exklusiver.</description>
+      <pubDate>Mon, 20 Jan 2025 16:39:00 +0100</pubDate>
+      <guid>476d5b29-cb07-4f5a-a13a-ce6a79543176</guid>
+      <dc:date>2025-01-20T15:39:00Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www1.wdr.de/mediathek/audio/wdr5/sport-inside/profiteure-des-klimawandels-wintersport-als-luxusgut-100.html"><img src="https://images.sportschau.de/image/01ae771d-9af7-46a8-a370-ad82382e52f6/AAABlJODJIA/AAABnSSvrFg/16x9-big/sport-inside-podcast-wintersport-profiteure-klimawandel-100.jpg?width=1920" alt="Profiteure des Klimawandels: Wintersport als Luxusgut | KEYSTONE/Jean-Christophe Bott / IMAGO/Steinsiek.ch" /></a> <br/> <br/>Die 1,5-Grad-Grenze wurde 2024 bereits überschritten. Das hat weltweit zu zahlreichen Wetterkatastrophen geführt. Hochgelegene Skigebiete wie Zermatt profitieren dennoch davon, doch Skifahren wird teurer und exklusiver.[<a href="https://www1.wdr.de/mediathek/audio/wdr5/sport-inside/profiteure-des-klimawandels-wintersport-als-luxusgut-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+  </channel>
+</rss>

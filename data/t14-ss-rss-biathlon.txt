@@ -1,0 +1,514 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Biathlon: News, Ergebnisse und Livestreams</title>
+    <link>https://www.sportschau.de/wintersport/biathlon</link>
+    <description>Die aktuellen Beiträge der Seite https://www.sportschau.de/wintersport/biathlon</description>
+    <language>de</language>
+    <copyright>WDR | sportschau.de</copyright>
+    <lastBuildDate>Thu, 10 Dec 2026 17:52:48 +0100</lastBuildDate>
+    <pubDate>Thu, 10 Dec 2026 17:52:48 +0100</pubDate>
+    <docs>http://blogs.law.harvard.edu/tech/rss</docs>
+    <ttl>90</ttl>
+    <dc:publisher>sportschau.de</dc:publisher>
+    <dc:language>de</dc:language>
+    <dc:rights>WDR | sportschau.de</dc:rights>
+    <dc:date>2026-03-20T16:46:52Z</dc:date>
+    <dc:source>sportschau.de</dc:source>
+    <item>
+      <title>DSV-Youngster überrascht: Biathletin Kink feiert bestes Weltcup-Ergebnis</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/biathletin-kink-feiert-bestes-weltcup-ergebnis,biathlon-le-grand-bornand-sprint-frauen-donnerstag-100.html</link>
+      <description>Julia Kink sorgt als einzige für Freude beim Deutschen Ski-Verband. Die 22-Jährige stürmt im Biathlon-Sprint in Le Grand Bornand zum besten Ergebnis ihrer Karriere.</description>
+      <pubDate>Thu, 10 Dec 2026 17:52:48 +0100</pubDate>
+      <guid>4ba22c2b-af0d-4b0b-be4a-1d872d06bbaf</guid>
+      <dc:date>2026-12-10T16:52:48Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/biathletin-kink-feiert-bestes-weltcup-ergebnis,biathlon-le-grand-bornand-sprint-frauen-donnerstag-100.html"><img src="https://images.sportschau.de/image/5fc13c26-472c-464e-ba5f-e37d5e544375/AAABomBMkv0/AAABnSSvrFg/16x9-big/julia-kink-104.jpg?width=1920" alt="Julia Kink in Aktion | IMAGO / Sven Simon" /></a> <br/> <br/>Julia Kink sorgt als einzige für Freude beim Deutschen Ski-Verband. Die 22-Jährige stürmt im Biathlon-Sprint in Le Grand Bornand zum besten Ergebnis ihrer Karriere.[<a href="https://www.sportschau.de/wintersport/biathlon/biathletin-kink-feiert-bestes-weltcup-ergebnis,biathlon-le-grand-bornand-sprint-frauen-donnerstag-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Sprint der Frauen in Le Grand Bornand - die Zusammenfassung</title>
+      <link>https://www.sportschau.de/video/sprint-der-frauen-in-le-grand-bornand-die-zusammenfassung,video-biathlon-zusammenfassung-102.html</link>
+      <description>Die Biathletinnen starten mit dem Sprint in das Weltcup-Wochenende in Le Grand Bornand. Das Rennen in der Zusammenfassung.</description>
+      <pubDate>Thu, 10 Dec 2026 17:51:56 +0100</pubDate>
+      <guid>sportschau-ffmpeg-video-1000306074</guid>
+      <dc:date>2026-12-10T16:51:56Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/video/sprint-der-frauen-in-le-grand-bornand-die-zusammenfassung,video-biathlon-zusammenfassung-102.html"><img src="https://images.sportschau.de/image/c183454a-550b-4cbc-98d2-925c3a33d6a1/AAABomDWD5Y/AAABnSSvrFg/16x9-big/oceanne-michelon-100.jpg?width=1920" alt="Océanne Michelon | IMAGO/MAXPPP" /></a> <br/> <br/>Die Biathletinnen starten mit dem Sprint in das Weltcup-Wochenende in Le Grand Bornand. Das Rennen in der Zusammenfassung.[<a href="https://www.sportschau.de/video/sprint-der-frauen-in-le-grand-bornand-die-zusammenfassung,video-biathlon-zusammenfassung-102.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Fourcade - "Kann nicht voll dahinterstehen"</title>
+      <link>https://www.sportschau.de/video/fourcade-kann-nicht-voll-dahinterstehen,video-interview-fouracde-100.html</link>
+      <description>Der sechsmalige Biathlon-Olympiasieger Martin Fourcade erklärt im Gespräch mit Michael Antwerpes und Arnd Peiffer, warum er das Angebot, im Organisationskomitee von "Le Grand Bornand 2030" mitzuwirken, abgelehnt hat.</description>
+      <pubDate>Thu, 10 Dec 2026 16:44:43 +0100</pubDate>
+      <guid>sportschau-ffmpeg-video-1000306015</guid>
+      <dc:date>2026-12-10T15:44:43Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/video/fourcade-kann-nicht-voll-dahinterstehen,video-interview-fouracde-100.html"><img src="https://images.sportschau.de/image/ef591256-2bf5-4748-b02d-b4402cbb8f06/AAABomCUSQ0/AAABnSSvrFg/16x9-big/fourcade-116.jpg?width=1920" alt="Martin Fourcade im Interview | ARD" /></a> <br/> <br/>Der sechsmalige Biathlon-Olympiasieger Martin Fourcade erklärt im Gespräch mit Michael Antwerpes und Arnd Peiffer, warum er das Angebot, im Organisationskomitee von "Le Grand Bornand 2030" mitzuwirken, abgelehnt hat.[<a href="https://www.sportschau.de/video/fourcade-kann-nicht-voll-dahinterstehen,video-interview-fouracde-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Endlich Olympiasieger - Biathlon-Staffel bekommt nach zwölf Jahren Gold</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/endlich-olympiasieger-biathlon-staffel-bekommt-nach-zwoelf-jahren-gold,film-endlich-olympiasieger-100.html</link>
+      <description>Die ARD-Doku erinnert an die spektakuläre Biathlon-Staffel der Männer bei den Olympischen Spielen und das anschließende lange Warten des deutschen Quartetts auf nachträglich verliehene Goldmedaillen. Im letzten Wettbewerb der Spiele 2014, der Staffel der Männer, kam Simon Schempp als Schlussläufer der deutschen Biathlon-Staffel 3,5 Sekunden nach dem Russen Anton Shipulin ins Ziel. Deutschland gewann die olympische Silbermedaille. Im Februar 2020 wurde ein Dopingvergehen von Evgeny Ustyugov bekannt. Der Läufer der russischen Staffel legte allerdings Einspruch gegen seine Sperre und die Streichung seiner Ergebnisse ein. Der Prozess dauerte bis September 2024. Ein weiterer Einspruch Ustyugovs vor dem Schweizerischen Bundesgericht wurde im Mai 2025 abgelehnt.- Erst dann stand fest, dass die deutsche Staffel nachträglich zum Olympiasieger erklärt wird. Der Film zeigt den langen Weg von den Olympischen Spielen 2014 in Sochi bis zur nachgeholten Siegerehrung im Februar 2026.</description>
+      <pubDate>Thu, 15 Jan 2026 13:44:03 +0100</pubDate>
+      <guid>9584100f-404a-43bb-8647-e43c27dba11f</guid>
+      <dc:date>2026-01-15T12:44:03Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/endlich-olympiasieger-biathlon-staffel-bekommt-nach-zwoelf-jahren-gold,film-endlich-olympiasieger-100.html"><img src="https://images.sportschau.de/image/8d17221d-39de-45d6-9729-a7118eb9f762/AAABm8FKHC0/AAABnSSvrFg/16x9-big/backdrop-cover-branded-endlich-olympiasieger-100.jpg?width=1920" alt="Die vier Biathleten Lesser, Böhm, Peiffer und Schempp freuen sich über ihr Staffelrennen bei Olympia 2014. | Imago/YAY Images/Eibner Europa/Bild13" /></a> <br/> <br/>Die Doku erinnert an die spektakuläre Staffel der Männer bei den Olympischen Spielen. Anschließend wurde ein russischer Läufer des Dopings überführt, doch erst nach zwölf Jahren wurde endgültig entschieden, dass Deutschland Olympiagold gewinnt.[<a href="https://www.sportschau.de/wintersport/biathlon/endlich-olympiasieger-biathlon-staffel-bekommt-nach-zwoelf-jahren-gold,film-endlich-olympiasieger-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Der Herausforderer (S01/E02) | Könige des Biathlons - Fourcade gegen Boe</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/der-herausforderer,koenige-des-biathlons-2-102.html</link>
+      <description>"Der Herausforderer" beginnt mit dem ersten Bödium der Biathlon-Geschichte, einem gemeinsamen Podest von Johannes Boe und seinem Bruder Tarjei bei den Weltmeisterschaften 2015 in Finnland. Ein Jahr später bei der WM in Solo kommt es im Massenstart auf der Schlussrunde zum direkten Duell um Gold zwischen Martin Fourcade und Johannes Boe. Erstmals hat der Franzose in einem wichtigen Wettkampf das Nachsehen.</description>
+      <pubDate>Mon, 05 Jan 2026 14:22:14 +0100</pubDate>
+      <guid>81eabc00-3a05-490b-88fa-d5bf1534c414</guid>
+      <dc:date>2026-01-05T13:22:14Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/der-herausforderer,koenige-des-biathlons-2-102.html"><img src="https://images.sportschau.de/image/5e6ac84e-6980-44d8-b0be-07f430f243b6/AAABm44kJJ0/AAABnSSvrFg/16x9-big/koenige-des-biathlons-2-100.jpg?width=1920" alt="Könige des Biathlons in der ARD-Mediathek | Imago/Eibner Europa/Bildbyran/Michael Madrid/Aflosport" /></a> <br/> <br/>Das erste Bödium der Biathlon-Geschichte, ein gemeinsames Podest von Johannes Boe und Bruder Tarjei bei der WM 2015. Ein Jahr später kommt es im Massenstart auf der Schlussrunde zum direkten Duell um Gold zwischen Fourcade und Boe.[<a href="https://www.sportschau.de/wintersport/biathlon/der-herausforderer,koenige-des-biathlons-2-102.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Dominator Fourcade (S01/E01) | Könige des Biathlons - Fourcade gegen Boe</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/dominator-fourcade,koenige-des-biathlons-1-100.html</link>
+      <description>"Dominator Fourcade" skizziert den Weg von Fourcade an die Weltspitze. Auf dem Weg nach oben kommt es zum Zerwürfnis mit seinem Bruder Simon. An der Spitze angelangt scheint der Franzose über Jahre unschlagbar, bis der junge Norweger Johannes Boe die Bühne betritt und ihm ausgerechnet beim ersten Weltcup in Fourcades Heimat die Show stiehlt.</description>
+      <pubDate>Mon, 05 Jan 2026 14:22:21 +0100</pubDate>
+      <guid>7b324279-5ab2-4214-ba34-b31c6c1f079f</guid>
+      <dc:date>2026-01-05T13:22:21Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/dominator-fourcade,koenige-des-biathlons-1-100.html"><img src="https://images.sportschau.de/image/7580f11d-9dcb-4938-b040-d1c831758b68/AAABm44kCCA/AAABnSSvrFg/16x9-big/koenige-des-biathlons-1-102.jpg?width=1920" alt="Könige des Biathlons in der ARD-Mediathek | Imago/Minkoff/Actionplus/Michael Madrid/Aflosport" /></a> <br/> <br/>Martin Fourcade auf dem Weg an die Weltspitze. Dort angelangt scheint der Franzose über Jahre unschlagbar, bis der junge Norweger Johannes Boe die Bühne betritt und ihm ausgerechnet beim ersten Weltcup in Fourcades Heimat die Show stiehlt.[<a href="https://www.sportschau.de/wintersport/biathlon/dominator-fourcade,koenige-des-biathlons-1-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Boes Rekordjagd (S01/E03) | Könige des Biathlons - Fourcade gegen Boe</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/boes-rekordjagd,koenige-des-biathlons-3-102.html</link>
+      <description>„Boes Rekordjagd“ zeigt die beiden Biathleten auf dem Höhepunkt ihrer sportlichen Auseinandersetzung und den Wechsel von Fourcade auf Boe als Nummer eins der Welt. Kurze Zeit später beendet Fourcade seine Karriere . Boe jagt in der Folgezeit die Rekorde des Franzosen bis auch er in den sportlichen Ruhestand geht.</description>
+      <pubDate>Mon, 05 Jan 2026 14:22:07 +0100</pubDate>
+      <guid>c60f7ba7-3676-4f94-ac04-e16faa16ac94</guid>
+      <dc:date>2026-01-05T13:22:07Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/boes-rekordjagd,koenige-des-biathlons-3-102.html"><img src="https://images.sportschau.de/image/df88a9cb-c20c-4dbf-a324-c2473a5484f0/AAABm44lR1c/AAABnSSvrFg/16x9-big/koenige-des-biathlons-3-100.jpg?width=1920" alt="Könige des Biathlons in der ARD-Mediathek | Imago/Dreamstime/Bildbyran/Michael Madrid/Aflosport" /></a> <br/> <br/>Beide Biathleten auf dem Höhepunkt ihrer sportlichen Auseinandersetzung. Boe löst Fourcade als Nummer eins der Welt ab. Der beendet später seine Karriere. Boe jagt ab dann die Rekorde des Franzosen, bis auch er in den sportlichen Ruhestand geht.[<a href="https://www.sportschau.de/wintersport/biathlon/boes-rekordjagd,koenige-des-biathlons-3-102.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Ohne Gewehr - Tiril Eckhoff, Nadine Horchler &amp; Benedikt Doll (S09/E01)</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/ohne-gewehr-tiril-eckhoff-nadine-horchler-benedikt-doll,ohne-gewehr-staffel-9-folge-1-100.html</link>
+      <description>Sportschau-Moderator Michael Antwerpes trifft Tiril Eckhoff, Nadine Horchler und Benedikt Doll, um mit ihnen über die Karriere nach der Biathlon-Karriere zu sprechen.</description>
+      <pubDate>Thu, 11 Dec 2025 13:16:34 +0100</pubDate>
+      <guid>7054e33a-89da-4039-a46c-093548595cf7</guid>
+      <dc:date>2025-12-11T12:16:34Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/ohne-gewehr-tiril-eckhoff-nadine-horchler-benedikt-doll,ohne-gewehr-staffel-9-folge-1-100.html"><img src="https://images.sportschau.de/image/ce222d89-ab64-42c4-b851-13ab89ce3c4a/AAABmw0LZzc/AAABnSSvrFg/16x9-big/cover-ohne-gewehr-staffel-9-folge-1-100.jpg?width=1920" alt="Nadine Horchler, Benedikt Doll und Tiril Eckhoff (v.l.n.r.) | IMAGO/Zoonar, IMAGO/NTB, rbb" /></a> <br/> <br/>Sportschau-Moderator Michael Antwerpes trifft Tiril Eckhoff, Nadine Horchler und Benedikt Doll, um mit ihnen über die Karriere nach der Biathlon-Karriere zu sprechen.[<a href="https://www.sportschau.de/wintersport/biathlon/ohne-gewehr-tiril-eckhoff-nadine-horchler-benedikt-doll,ohne-gewehr-staffel-9-folge-1-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Ohne Gewehr - Tiril Eckhoff (S09/E02)</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/ohne-gewehr-tiril-eckhoff,ohne-gewehr-staffel-9-folge-2-100.html</link>
+      <description>Weltmeisterin, Olympiasiegerin, Gesamtweltcupsiegerin. Tiril Eckhoff hat alles mitgenommen, bis eine Corona Infektion kurz nach der Saison 2021/22 die Norwegerin komplett aus der Bahn warf. Michael Antwerpes trifft eine Frau, deren ansteckendes Lachen und ihre Fähigkeit, sich selbst nicht zu wichtig zu nehmen, Zugang zu jedem Fanherz verschafften.</description>
+      <pubDate>Thu, 11 Dec 2025 13:16:32 +0100</pubDate>
+      <guid>9185b66f-beb9-4a0f-b1dd-3e14782ea847</guid>
+      <dc:date>2025-12-11T12:16:32Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/ohne-gewehr-tiril-eckhoff,ohne-gewehr-staffel-9-folge-2-100.html"><img src="https://images.sportschau.de/image/f5f0a14d-bb2f-49d4-b1f6-c3d3dee1294f/AAABmw0emm0/AAABnSSvrFg/16x9-big/cover-ohne-gewehr-staffel-9-folge-2-100.jpg?width=1920" alt="Tiril Eckhoff | IMAGO/NTB,Bildbyran" /></a> <br/> <br/>Weltmeisterin, Olympiasiegerin, Gesamtweltcupsiegerin. Tiril Eckhoff hat alles mitgenommen, bis eine Corona Infektion kurz nach der Saison 2021/22 die Norwegerin komplett aus der Bahn warf. [<a href="https://www.sportschau.de/wintersport/biathlon/ohne-gewehr-tiril-eckhoff,ohne-gewehr-staffel-9-folge-2-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Ohne Gewehr - Nadine Horchler (S09/E03)</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/ohne-gewehr-nadine-horchler,ohne-gewehr-staffel-9-folge-3-100.html</link>
+      <description>Für Nadine Horchler beginnt der Existenzkampf früh in ihrer Karriere: Ohne Unterstützung von Verband und Behörden kellnert sie, um Biathletin bleiben zu können. Als alles vorbei scheint, erlebt sie einen unverhofften Karrierehöhepunkt. Michael Antwerpes trifft eine Frau, die auch nach ihrer Sportkarriere einfach weiterkämpft.</description>
+      <pubDate>Thu, 11 Dec 2025 13:16:28 +0100</pubDate>
+      <guid>c71e6194-c23b-4275-aa74-0d1542b02692</guid>
+      <dc:date>2025-12-11T12:16:28Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/ohne-gewehr-nadine-horchler,ohne-gewehr-staffel-9-folge-3-100.html"><img src="https://images.sportschau.de/image/fc1c22f7-7b41-457e-b54f-dc3b1798e490/AAABmw0lCNI/AAABnSSvrFg/16x9-big/cover-ohne-gewehr-staffel-9-folge-3-100.jpg?width=1920" alt="Biathletin Nadine Horchler | imago images/Ernst Wukits, rbb" /></a> <br/> <br/>Für Nadine Horchler beginnt der Existenzkampf früh in ihrer Karriere: Ohne Unterstützung von Verband und Behörden kellnert sie, um Biathletin bleiben zu können. Als alles vorbei scheint, erlebt sie einen unverhofften Karrierehöhepunkt. [<a href="https://www.sportschau.de/wintersport/biathlon/ohne-gewehr-nadine-horchler,ohne-gewehr-staffel-9-folge-3-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Ohne Gewehr - Benedikt Doll (S09/E04)</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/ohne-gewehr-benedikt-doll,ohne-gewehr-staffel-9-folge-4-100.html</link>
+      <description>Benedikt Doll ist nicht nur ein begnadeter Biathlet, er liebt es über den Tellerrand hinauszuschauen. Nur eine Sache ist nicht verhandelbar: seine Familie. Für sie hat er die Karriere noch vor den Spielen in Antholz beendet. Michael Antwerpes trifft einen Mann, der sein Gewehr gegen einen Blaumann gewechselt hat.</description>
+      <pubDate>Thu, 11 Dec 2025 13:16:23 +0100</pubDate>
+      <guid>b3b216a4-cb10-48f1-a1a5-a5d18cf78636</guid>
+      <dc:date>2025-12-11T12:16:23Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/ohne-gewehr-benedikt-doll,ohne-gewehr-staffel-9-folge-4-100.html"><img src="https://images.sportschau.de/image/036eb0b9-1fb1-4f47-ad45-c8c3f1738d1c/AAABmw0me60/AAABnSSvrFg/16x9-big/cover-ohne-gewehr-staffel-9-folge-4-100.jpg?width=1920" alt="Benedikt Doll | IMAGO/Zoonar, Bildbyran" /></a> <br/> <br/>Benedikt Doll ist nicht nur ein begnadeter Biathlet, er liebt es, über den Tellerrand hinauszuschauen. Nur eine Sache ist nicht verhandelbar: seine Familie. Für sie hat er die Karriere noch vor den Spielen in Antholz beendet. [<a href="https://www.sportschau.de/wintersport/biathlon/ohne-gewehr-benedikt-doll,ohne-gewehr-staffel-9-folge-4-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Sprint der Frauen in Le Grand Bornand - Re-Live</title>
+      <link>https://www.sportschau.de/video/sprint-der-frauen-in-le-grand-bornand-re-live,video-biathlon-sprint-re-live-100.html</link>
+      <description>Der Sprint der Frauen in Le Grand Bornand. Das komplette Rennen im Re-Live.</description>
+      <pubDate>Thu, 10 Dec 2026 16:31:09 +0100</pubDate>
+      <guid>sportschau-ffmpeg-video-1000306000</guid>
+      <dc:date>2026-12-10T15:31:09Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/video/sprint-der-frauen-in-le-grand-bornand-re-live,video-biathlon-sprint-re-live-100.html"><img src="https://images.sportschau.de/image/a204ac1e-9a19-41a3-9def-a95e46047b2f/AAABomB9BSU/AAABnSSvrFg/16x9-big/arnekleiv-100.jpg?width=1920" alt="Juni Arnekleiv | AFP / OLIVIER CHASSIGNOLE" /></a> <br/> <br/>Der Sprint der Frauen in Le Grand Bornand. Das komplette Rennen im Re-Live.[<a href="https://www.sportschau.de/video/sprint-der-frauen-in-le-grand-bornand-re-live,video-biathlon-sprint-re-live-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Sprint der Frauen in Le Grand Bornand - die Stimmen</title>
+      <link>https://www.sportschau.de/video/sprint-der-frauen-in-le-grand-bornand-die-stimmen,video-stimmen-biathlon-100.html</link>
+      <description>Die Stimmen nach dem Biathlon-Sprint in Le Grand Bornand von Anna Weidel, Elvira Oeberg, Marlene Fichtner und Julia Kink.</description>
+      <pubDate>Thu, 10 Dec 2026 16:02:48 +0100</pubDate>
+      <guid>sportschau-ffmpeg-video-1000305991</guid>
+      <dc:date>2026-12-10T15:02:48Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/video/sprint-der-frauen-in-le-grand-bornand-die-stimmen,video-stimmen-biathlon-100.html"><img src="https://images.sportschau.de/image/20f434f5-f2fc-414b-9c31-c1a4d05583ad/AAABomBxUqI/AAABnSSvrFg/16x9-big/marlene-fichtner-120.jpg?width=1920" alt="Marlene Fichtner | ddp/Sven Simon" /></a> <br/> <br/>Die Stimmen nach dem Biathlon-Sprint in Le Grand Bornand von Anna Weidel, Elvira Oeberg, Marlene Fichtner und Julia Kink.[<a href="https://www.sportschau.de/video/sprint-der-frauen-in-le-grand-bornand-die-stimmen,video-stimmen-biathlon-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Drei Änderungen im deutschen Team</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/biathlon-drei-aenderungen-im-deutschen-team,biathlon-438.html</link>
+      <description>Im deutschen Biathlon-Team wird rotiert. Zumindest ein wenig: Zwei Männer und eine Frau kommen neu in den Weltcup.</description>
+      <pubDate>Tue, 08 Dec 2026 12:24:53 +0100</pubDate>
+      <guid>954bbce9-35e9-413d-a20e-9c31d067d74a</guid>
+      <dc:date>2026-12-08T11:24:53Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/biathlon-drei-aenderungen-im-deutschen-team,biathlon-438.html"><img src="https://images.sportschau.de/image/709602a1-ebfa-41d5-a472-f86fa7505293/AAABolBKnM0/AAABnSSvrFg/16x9-big/roman-rees-biathlon-108.jpg?width=1920" alt="Der deutsche Biathlet Roman Rees | IMAGO/Harald Deubert" /></a> <br/> <br/>Im deutschen Biathlon-Team wird rotiert. Zumindest ein wenig: Zwei Männer und eine Frau kommen neu in den Weltcup.[<a href="https://www.sportschau.de/wintersport/biathlon/biathlon-drei-aenderungen-im-deutschen-team,biathlon-438.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Die Biathlon-Staffel der Männer in Hochfilzen - die Zusammenfassung</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/die-biathlon-staffel-der-maenner-in-hochfilzen-die-zusammenfassung,video-wintersport-biathlon-staffel-maenner-hochfilzen-100.html</link>
+      <description>Der Biathlon-Weltcup ist zu Gast in Hochfilzen. Sehen Sie hier die Staffel der Männer in der Zusammenfassung.</description>
+      <pubDate>Sun, 06 Dec 2026 16:23:34 +0100</pubDate>
+      <guid>7c7ec187-15d4-456c-b138-77865ab39d25</guid>
+      <dc:date>2026-12-06T15:23:34Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/die-biathlon-staffel-der-maenner-in-hochfilzen-die-zusammenfassung,video-wintersport-biathlon-staffel-maenner-hochfilzen-100.html"><img src="https://images.sportschau.de/image/a65e5485-686e-4be5-b068-7b46e7c47b06/AAABokuXURY/AAABnSSvrFg/16x9-big/biathlon-hochfilzen-maenner-104.jpg?width=1920" alt="Biathleten beim Staffelrennen in Hochfilzen | AFP" /></a> <br/> <br/>Der Biathlon-Weltcup ist zu Gast in Hochfilzen. Sehen Sie hier die Staffel der Männer in der Zusammenfassung.[<a href="https://www.sportschau.de/wintersport/biathlon/die-biathlon-staffel-der-maenner-in-hochfilzen-die-zusammenfassung,video-wintersport-biathlon-staffel-maenner-hochfilzen-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Die Biathlon-Staffel der Frauen in Hochfilzen - die Zusammenfassung</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/die-biathlon-staffel-der-frauen-in-hochfilzen-die-zusammenfassung,video-wintersport-biathlon-staffel-frauen-hochfilzen-100.html</link>
+      <description>Der Biathlon-Weltcup ist zu Gast in Hochfilzen. Sehen Sie hier die Staffel der Frauen in der Zusammenfassung.</description>
+      <pubDate>Sun, 06 Dec 2026 13:56:21 +0100</pubDate>
+      <guid>b05dfca8-2ee4-485f-a24b-f2d8b62f29fa</guid>
+      <dc:date>2026-12-06T12:56:21Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/die-biathlon-staffel-der-frauen-in-hochfilzen-die-zusammenfassung,video-wintersport-biathlon-staffel-frauen-hochfilzen-100.html"><img src="https://images.sportschau.de/image/f8956fbe-847a-46c6-bec8-4c196523239d/AAABokspMkA/AAABnSSvrFg/16x9-big/vanessa-voigt-206.jpg?width=1920" alt="Vanessa Voigt in Aktion | dpa" /></a> <br/> <br/>Der Biathlon-Weltcup ist zu Gast in Hochfilzen. Sehen Sie hier die Staffel der Frauen in der Zusammenfassung.[<a href="https://www.sportschau.de/wintersport/biathlon/die-biathlon-staffel-der-frauen-in-hochfilzen-die-zusammenfassung,video-wintersport-biathlon-staffel-frauen-hochfilzen-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Biathlon-Verfolgung der Frauen - die Zusammenfassung</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/hettich-walz-holt-erstes-podest-fuer-deutsche-biathletinnen,biathlon-verfolgung-frauen-hochfilzen-zusammenfassung-104.html</link>
+      <description>Nach einem starken Sprint hat Biathletin Janina Hettich-Walz in der Verfolgung von Hochfilzen Chancen auf das Podest.</description>
+      <pubDate>Sat, 05 Dec 2026 14:25:08 +0100</pubDate>
+      <guid>fefcba7d-896b-47e0-bfae-7e7e767c6c4e</guid>
+      <dc:date>2026-12-05T13:25:08Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/hettich-walz-holt-erstes-podest-fuer-deutsche-biathletinnen,biathlon-verfolgung-frauen-hochfilzen-zusammenfassung-104.html"><img src="https://images.sportschau.de/image/d83e547a-88cc-417b-8504-0fc6203d6604/AAABokY05Ss/AAABnSSvrFg/16x9-big/hettich-walz-jubel-verfolgung-hochfilzen-102.jpg?width=1920" alt="Janina Hettich-Walz aus Deutschland jubelt im Ziel | AP Photo/Matthias Schrader" /></a> <br/> <br/>Nach einem starken Sprint hat Biathletin Janina Hettich-Walz in der Verfolgung von Hochfilzen Chancen auf das Podest.[<a href="https://www.sportschau.de/wintersport/biathlon/hettich-walz-holt-erstes-podest-fuer-deutsche-biathletinnen,biathlon-verfolgung-frauen-hochfilzen-zusammenfassung-104.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Biathlon-Verfolgung der Männer - die Zusammenfassung</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/biathlon-verfolgung-der-maenner-die-zusammenfassung,biathlon-verfolgung-maenner-hochfilzen-zusammenfassung-100.html</link>
+      <description>Beim Biathlon-Weltcup in Hochfilzen steht die Verfolgung auf dem Programm. Sehen Sie hier die Zusammenfassung des Wettkampfes.</description>
+      <pubDate>Sat, 05 Dec 2026 14:25:08 +0100</pubDate>
+      <guid>7e9274d5-d210-4e92-8557-55bb2663b6f1</guid>
+      <dc:date>2026-12-05T13:25:08Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/biathlon-verfolgung-der-maenner-die-zusammenfassung,biathlon-verfolgung-maenner-hochfilzen-zusammenfassung-100.html"><img src="https://images.sportschau.de/image/47c257e8-f381-46c3-a8f9-b159c9b01e1f/AAABokazh1o/AAABnSSvrFg/16x9-big/biathlon-wright-100.jpg?width=1920" alt="Campbell Wright nach der Verfolgung in Hochfilzen | AFP" /></a> <br/> <br/>Beim Biathlon-Weltcup in Hochfilzen steht die Verfolgung auf dem Programm. Sehen Sie hier die Zusammenfassung des Wettkampfes.[<a href="https://www.sportschau.de/wintersport/biathlon/biathlon-verfolgung-der-maenner-die-zusammenfassung,biathlon-verfolgung-maenner-hochfilzen-zusammenfassung-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Sprint der Männer in Hochfilzen - die Zusammenfassung</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/sprint-der-maenner-in-hochfilzen-die-zusammenfassung,video-sprint-maenner-hochfilzen-highlights-100.html</link>
+      <description>Der Biathlon-Weltcup macht Station im österreichischen Hochfilzen. Der Sprint der Männer in der Zusammenfassung.</description>
+      <pubDate>Fri, 04 Dec 2026 17:22:06 +0100</pubDate>
+      <guid>d94a014d-0289-4e03-a6b4-f1289fe6e732</guid>
+      <dc:date>2026-12-04T16:22:06Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/sprint-der-maenner-in-hochfilzen-die-zusammenfassung,video-sprint-maenner-hochfilzen-highlights-100.html"><img src="https://images.sportschau.de/image/39f0803b-92f5-402c-8d86-db277c7b0bbf/AAABokGWdUQ/AAABnSSvrFg/16x9-big/hedegart-106.jpg?width=1920" alt="Einar Hedegart im Sprint von Hochfilzen | KERSTIN JOENSSON / AFP" /></a> <br/> <br/>Der Biathlon-Weltcup macht Station im österreichischen Hochfilzen. Der Sprint der Männer in der Zusammenfassung.[<a href="https://www.sportschau.de/wintersport/biathlon/sprint-der-maenner-in-hochfilzen-die-zusammenfassung,video-sprint-maenner-hochfilzen-highlights-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Sprint der Frauen in Hochfilzen - die Zusammenfassung</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/sprint-der-frauen-in-hochfilzen-die-zusammenfassung,video-sprint-frauen-hochfilzen-highlights-100.html</link>
+      <description>Der Biathlon-Weltcup macht Station im österreichischen Hochfilzen. Der Sprint der Frauen in der Zusammenfassung.</description>
+      <pubDate>Fri, 04 Dec 2026 14:16:28 +0100</pubDate>
+      <guid>9b4e7520-e9b5-44d3-a39f-61b727f5e003</guid>
+      <dc:date>2026-12-04T13:16:28Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/sprint-der-frauen-in-hochfilzen-die-zusammenfassung,video-sprint-frauen-hochfilzen-highlights-100.html"><img src="https://images.sportschau.de/image/974d6b22-bd10-49a0-a98d-63a1d5f398bc/AAABokEoYa0/AAABnSSvrFg/16x9-big/hettich-walz-132.jpg?width=1920" alt="Janina Hettich-Walz aus Deutschland in Aktion. | Georg Hochmuth/APA/dpa" /></a> <br/> <br/>Der Biathlon-Weltcup macht Station im österreichischen Hochfilzen. Der Sprint der Frauen in der Zusammenfassung.[<a href="https://www.sportschau.de/wintersport/biathlon/sprint-der-frauen-in-hochfilzen-die-zusammenfassung,video-sprint-frauen-hochfilzen-highlights-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Livestream: Wintersport im Ersten</title>
+      <link>https://www.sportschau.de/wintersport/wintersport-im-ersten,livestream-wintersport-im-ersten-112.html</link>
+      <description>Der Wintersport im Ersten unter anderem mit Biathlon, Skeleton und der Nordischen Kombination.</description>
+      <pubDate>Tue, 01 Dec 2026 10:58:58 +0100</pubDate>
+      <guid>5221cfb4-7393-4718-88ea-be1b35727b35</guid>
+      <dc:date>2026-12-01T09:58:58Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/wintersport-im-ersten,livestream-wintersport-im-ersten-112.html"><img src="https://images.sportschau.de/image/9e9bd807-4a5c-41f6-854a-da401e274c6f/AAABoejopvY/AAABnSSvrFg/16x9-big/grafik-wintersport-110.jpg?width=1920" alt="Allgemeines Livestream Bild | ARD/IMAGO" /></a> <br/> <br/>Der Wintersport im Ersten unter anderem mit Biathlon, Skeleton und der Nordischen Kombination.[<a href="https://www.sportschau.de/wintersport/wintersport-im-ersten,livestream-wintersport-im-ersten-112.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Sprint der Männer in Kontiolahti - die Zusammenfassung</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/sprint-der-maenner-in-kontiolahti-die-zusammenfassung,video-sprint-kontiolahti-maenner-highlights-100.html</link>
+      <description>Die Biathleten starten im finnischen Kontiolahti im Sprint. Das Rennen in der Zusammenfassung.</description>
+      <pubDate>Sun, 29 Nov 2026 20:29:08 +0100</pubDate>
+      <guid>7abf0b57-4b20-4275-bd5f-6e0bc6386964</guid>
+      <dc:date>2026-11-29T19:29:08Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/sprint-der-maenner-in-kontiolahti-die-zusammenfassung,video-sprint-kontiolahti-maenner-highlights-100.html"><img src="https://images.sportschau.de/image/3c944636-7553-44b8-9c32-e1cf7b24fc20/AAABoihwvW0/AAABnSSvrFg/16x9-big/samuelsson-sprint-100.jpg?width=1920" alt="Sebastian Samuelsson | IMAGO/Bildbyran/KALLE PARKKINEN" /></a> <br/> <br/>Die Biathleten starten im finnischen Kontiolahti im Sprint. Das Rennen in der Zusammenfassung.[<a href="https://www.sportschau.de/wintersport/biathlon/sprint-der-maenner-in-kontiolahti-die-zusammenfassung,video-sprint-kontiolahti-maenner-highlights-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Biathlon: Sprint der Frauen in Kontiolahti - Re-Live</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/sprint-der-frauen-in-kontiolahti-re-live,re-live-biathlon-frauen-sprint-kontiolahti-100.html</link>
+      <description>Die Biathletinnen starten im finnischen Kontiolahti im Sprint. Das komplette Rennen im Re-Live.</description>
+      <pubDate>Sun, 29 Nov 2026 17:50:32 +0100</pubDate>
+      <guid>276906a8-a725-4855-8d0d-2b93d3318c4b</guid>
+      <dc:date>2026-11-29T16:50:32Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/sprint-der-frauen-in-kontiolahti-re-live,re-live-biathlon-frauen-sprint-kontiolahti-100.html"><img src="https://images.sportschau.de/image/ebc5982d-6bb4-431b-9f72-5160388e3dfe/AAABoigOZ7s/AAABnSSvrFg/16x9-big/julia-simon-kontiolahti-100.jpg?width=1920" alt="Julia Simon in Kontiolahti | picture alliance / BILDBYRÅN | KALLE PARKKINEN" /></a> <br/> <br/>Die Biathletinnen starten im finnischen Kontiolahti im Sprint. Das komplette Rennen im Re-Live.[<a href="https://www.sportschau.de/wintersport/biathlon/sprint-der-frauen-in-kontiolahti-re-live,re-live-biathlon-frauen-sprint-kontiolahti-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Sprint der Frauen in Kontiolahti - die Stimmen</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/sprint-der-frauen-in-kontiolahti-die-stimmen,stimmen-biathlon-sprint-frauen-kontiolahti-100.html</link>
+      <description>Die Stimmen nach dem Sprint in Kontiolahti von Julia Kink, Janina Hettich-Walz, Elvira Öberg und Julia Tannheimer.</description>
+      <pubDate>Sun, 29 Nov 2026 17:29:31 +0100</pubDate>
+      <guid>01b14660-1b6a-4dab-8889-4c6666b08413</guid>
+      <dc:date>2026-11-29T16:29:31Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/sprint-der-frauen-in-kontiolahti-die-stimmen,stimmen-biathlon-sprint-frauen-kontiolahti-100.html"><img src="https://images.sportschau.de/image/5789c265-b13c-4a1e-8978-e985322211e4/AAABoighuag/AAABnSSvrFg/16x9-big/julia-kink-102.jpg?width=1920" alt="Julia Kink | Sportschau" /></a> <br/> <br/>Die Stimmen nach dem Sprint in Kontiolahti von Julia Kink, Janina Hettich-Walz, Elvira Öberg und Julia Tannheimer.[<a href="https://www.sportschau.de/wintersport/biathlon/sprint-der-frauen-in-kontiolahti-die-stimmen,stimmen-biathlon-sprint-frauen-kontiolahti-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Sprint der Männer in Kontiolahti - die Analyse</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/sprint-der-maenner-in-kontiolahti-die-analyse,analyse-biathlon-sprint-maenner-kontiolahti-100.html</link>
+      <description>Die Biathleten starten im finnischen Kontiolahti im Sprint. Die Analyse mit Michael Antwerpes und Dorothea Wierer.</description>
+      <pubDate>Sun, 29 Nov 2026 15:11:14 +0100</pubDate>
+      <guid>8cd26c2f-7c6d-4fda-addf-dd0a6c1f5c4a</guid>
+      <dc:date>2026-11-29T14:11:14Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/sprint-der-maenner-in-kontiolahti-die-analyse,analyse-biathlon-sprint-maenner-kontiolahti-100.html"><img src="https://images.sportschau.de/image/4f01f43a-def4-4f30-a3ab-a7a5387891e0/AAABoiekdwk/AAABnSSvrFg/16x9-big/analyse-sprint-kontiolahti-100.jpg?width=1920" alt="Die Analyse mit Michael Antwerpes und Dorothea wierer | ARD" /></a> <br/> <br/>Die Biathleten starten im finnischen Kontiolahti im Sprint. Die Analyse mit Michael Antwerpes und Dorothea Wierer.[<a href="https://www.sportschau.de/wintersport/biathlon/sprint-der-maenner-in-kontiolahti-die-analyse,analyse-biathlon-sprint-maenner-kontiolahti-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Deutsche Männer-Staffel auch nur auf Rang vier</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/deutsche-maenner-staffel-auch-nur-auf-rang-vier,staffel-maenner-hochfilzen-102.html</link>
+      <description>Lange Zeit haben die deutschen Biathleten in der Staffel auf Podestkurs gelegen, mussten aber mit dem Schlussläufer abreißen lassen.</description>
+      <pubDate>Sun, 06 Dec 2026 15:46:37 +0100</pubDate>
+      <guid>a8e8bfa0-8a97-4481-add4-5c4cfb3a754f</guid>
+      <dc:date>2026-12-06T14:46:37Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/deutsche-maenner-staffel-auch-nur-auf-rang-vier,staffel-maenner-hochfilzen-102.html"><img src="https://images.sportschau.de/image/a9617932-8b1c-4906-abee-d434d3037bd2/AAABokvC_4Q/AAABnSSvrFg/16x9-big/horn-176.jpg?width=1920" alt="Philipp Horn in Aktion | IMAGO/Pierre Teyssot" /></a> <br/> <br/>Lange Zeit haben die deutschen Biathleten in der Staffel auf Podestkurs gelegen, mussten aber mit dem Schlussläufer abreißen lassen.[<a href="https://www.sportschau.de/wintersport/biathlon/deutsche-maenner-staffel-auch-nur-auf-rang-vier,staffel-maenner-hochfilzen-102.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Zu viele Nachlader - DSV-Frauen hoffen nur kurz</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/zu-viele-nachlader-dsv-frauen-hoffen-nur-kurz,staffel-frauen-hochfilzen-104.html</link>
+      <description>Die deutschen Biathletinnen sind in der ersten Staffel des Winters lange hinterhergelaufen und auch die kleine Podiums-Hoffnung am Ende erfüllte sich nicht.</description>
+      <pubDate>Sun, 06 Dec 2026 13:02:35 +0100</pubDate>
+      <guid>934cfefc-8b71-4389-98e2-3d16d576ed16</guid>
+      <dc:date>2026-12-06T12:02:35Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/zu-viele-nachlader-dsv-frauen-hoffen-nur-kurz,staffel-frauen-hochfilzen-104.html"><img src="https://images.sportschau.de/image/a8ddcd45-1e03-4188-b45c-7d67e32d85b2/AAABoksogvk/AAABnSSvrFg/16x9-big/vanessa-voigt-204.jpg?width=1920" alt="Vanessa Voigt in Aktion beim Aufwärmen in Hochfilzen | AP Photo/Matthias Schrader" /></a> <br/> <br/>Die deutschen Biathletinnen sind in der ersten Staffel des Winters lange hinterhergelaufen und auch die kleine Podiums-Hoffnung am Ende erfüllte sich nicht.[<a href="https://www.sportschau.de/wintersport/biathlon/zu-viele-nachlader-dsv-frauen-hoffen-nur-kurz,staffel-frauen-hochfilzen-104.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Deutschen Biathleten fehlt diesmal die Frische</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/deutschen-biathleten-fehlt-diesmal-die-frische,biathlon-verfolgung-maenner-126.html</link>
+      <description>Nach dem starken Saisonstart fehlte den deutschen Biathleten im Verfolger von Hochfilzen die nötige Frische für ganz vorne.</description>
+      <pubDate>Sat, 05 Dec 2026 17:02:19 +0100</pubDate>
+      <guid>2fa0f2cb-8333-45b8-b261-e38aa9462aed</guid>
+      <dc:date>2026-12-05T16:02:19Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/deutschen-biathleten-fehlt-diesmal-die-frische,biathlon-verfolgung-maenner-126.html"><img src="https://images.sportschau.de/image/8d79924f-7183-4453-b15d-9bc4df342bab/AAABokaA8Tk/AAABnSSvrFg/16x9-big/nawrath-verfolgung-hochfilzen-100.jpg?width=1920" alt="Philipp Nawrath auf der Strecke in Hochfilzen | AP Photo/Matthias Schrader" /></a> <br/> <br/>Nach dem starken Saisonstart fehlte den deutschen Biathleten im Verfolger von Hochfilzen die nötige Frische für ganz vorne. [<a href="https://www.sportschau.de/wintersport/biathlon/deutschen-biathleten-fehlt-diesmal-die-frische,biathlon-verfolgung-maenner-126.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Template Verfolgung Frauen</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/hettich-walz-stuermt-in-hochfilzen-auf-podest,biathlon-hochfilzen-frauen-verfolgung--100.html</link>
+      <description>Janina Hettich-Walz hat die nächste brillante Leistung in den Schnee von Hochfilzen gezaubert. Einen Tag nach ihrem fünften Platz lief die 30-Jährige in der Verfolgung als Dritte auf das Podest.</description>
+      <pubDate>Sat, 05 Dec 2026 14:27:13 +0100</pubDate>
+      <guid>c016b705-b473-4d46-abe2-a0ed8915cab9</guid>
+      <dc:date>2026-12-05T13:27:13Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/hettich-walz-stuermt-in-hochfilzen-auf-podest,biathlon-hochfilzen-frauen-verfolgung--100.html"><img src="https://images.sportschau.de/image/aa97660f-4382-45f6-8614-867ceed2866f/AAABokYYRZ8/AAABnSSvrFg/16x9-big/hettich-walz-jubel-verfolgung-hochfilzen-100.jpg?width=1920" alt="Janina Hettich-Walz aus Deutschland jubelt im Ziel | AP Photo/Matthias Schrader" /></a> <br/> <br/>Janina Hettich-Walz hat die nächste brillante Leistung in den Schnee von Hochfilzen gezaubert. Einen Tag nach ihrem fünften Platz lief die 30-Jährige in der Verfolgung als Dritte auf das Podest.[<a href="https://www.sportschau.de/wintersport/biathlon/hettich-walz-stuermt-in-hochfilzen-auf-podest,biathlon-hochfilzen-frauen-verfolgung--100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Nawrath holt erstes Saisonpodest, Ex-Langläufer überrascht</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/nawrath-holt-erstes-saisonpodest,biathlon-sprint-maenner-112.html</link>
+      <description>Philipp Nawrath ist im Biathlon-Sprint in Hochfilzen aufs Podest gelaufen. Der Allgäuer musste sich nur dem ehemaligen Langläufer Einar Hedegart geschlagen geben.</description>
+      <pubDate>Fri, 04 Dec 2026 15:54:21 +0100</pubDate>
+      <guid>5a377d84-f3f1-415a-a6e9-08c8ee9c655e</guid>
+      <dc:date>2026-12-04T14:54:21Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/nawrath-holt-erstes-saisonpodest,biathlon-sprint-maenner-112.html"><img src="https://images.sportschau.de/image/3d1f1645-4e09-47bd-b531-2d400ed3818a/AAABokGC9hA/AAABnSSvrFg/16x9-big/nawarth-100.jpg?width=1920" alt="Philipp Nawrath | dpa" /></a> <br/> <br/>Philipp Nawrath ist im Biathlon-Sprint in Hochfilzen aufs Podest gelaufen. Der Allgäuer musste sich nur dem ehemaligen Langläufer Einar Hedegart geschlagen geben. [<a href="https://www.sportschau.de/wintersport/biathlon/nawrath-holt-erstes-saisonpodest,biathlon-sprint-maenner-112.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Hettich-Walz gelingt Ausrufezeichen in Hochfilzen</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/biathletin-janina-hettich-walz-sprintet-zu-platz-fuenf,biathlon-hochfilzen-frauen-sprint-100.html</link>
+      <description>Die Biathletin Janina Hettich-Walz ist beim Sprint in Hochfilzen auf den starken fünften Rang gelaufen. Der Sieg ging an die Italienerin Lisa Vittozzi.</description>
+      <pubDate>Fri, 04 Dec 2026 14:17:00 +0100</pubDate>
+      <guid>b737f074-25cf-4d15-9ad2-e692b9d19df0</guid>
+      <dc:date>2026-12-04T13:17:00Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/biathletin-janina-hettich-walz-sprintet-zu-platz-fuenf,biathlon-hochfilzen-frauen-sprint-100.html"><img src="https://images.sportschau.de/image/c5aafe65-5562-4787-b93a-bf9636961870/AAABokDZZXw/AAABnSSvrFg/16x9-big/hettich-106.jpg?width=1920" alt="Janina Hettich-Walz | Imago" /></a> <br/> <br/>Die Biathletin Janina Hettich-Walz ist beim Sprint in Hochfilzen auf den starken fünften Rang gelaufen. Der Sieg ging an die Italienerin Lisa Vittozzi. [<a href="https://www.sportschau.de/wintersport/biathlon/biathletin-janina-hettich-walz-sprintet-zu-platz-fuenf,biathlon-hochfilzen-frauen-sprint-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Biathlon-Blitz Hedegart zurück zur alten Liebe</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/biathlon-blitz-hedegart-zurueck-zur-alten-liebe,biathlon-einar-hedegart-norwegen-langlauf-100.html</link>
+      <description>Der Norweger Einar Hedegart feiert nach seinem Wechsel zurück in den Biathlon sein Comeback im Weltcup - und sorgte bereits für Spektakel.</description>
+      <pubDate>Tue, 01 Dec 2026 13:54:17 +0100</pubDate>
+      <guid>d0e08e4a-69a8-499e-b86a-753357d5bda6</guid>
+      <dc:date>2026-12-01T12:54:17Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/biathlon-blitz-hedegart-zurueck-zur-alten-liebe,biathlon-einar-hedegart-norwegen-langlauf-100.html"><img src="https://images.sportschau.de/image/ecad4b64-6998-48e8-821e-8f32584d3420/AAABojFnFJ4/AAABnSSvrFg/16x9-big/hedegart-102.jpg?width=1920" alt="Norwegens Einar Hedegart bei der Saisoneröffnung in Geilo | IMAGO / NTB" /></a> <br/> <br/>Der Norweger Einar Hedegart feiert nach seinem Wechsel zurück in den Biathlon sein Comeback im Weltcup - und sorgte bereits für Spektakel.[<a href="https://www.sportschau.de/wintersport/biathlon/biathlon-blitz-hedegart-zurueck-zur-alten-liebe,biathlon-einar-hedegart-norwegen-langlauf-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Schießen konnte er schon immer – jetzt verblüfft Strelow auch in der Loipe</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/strelows-traumstart-ploetzlich-auch-in-der-loipe-vorn-dabei,biathlon-strelow-traumstart-100.html</link>
+      <description>Es war ein Traumstart für Justus Strelow: Mit zwei zweiten Plätzen und einem fünften Rang hat der 29-Jährige den besten Saisonstart seiner Karriere hingelegt.</description>
+      <pubDate>Mon, 30 Nov 2026 13:20:31 +0100</pubDate>
+      <guid>168f872b-f5cd-4285-bb97-5aa060a02f9b</guid>
+      <dc:date>2026-11-30T12:20:31Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/strelows-traumstart-ploetzlich-auch-in-der-loipe-vorn-dabei,biathlon-strelow-traumstart-100.html"><img src="https://images.sportschau.de/image/6b531bd7-4da8-49a5-92b7-b0d7c4b9c469/AAABoiwWDLE/AAABnSSvrFg/16x9-big/justus-strelow-148.jpg?width=1920" alt="Justus Strelow | IMAGO / Newspix24" /></a> <br/> <br/>Es war ein Traumstart für Justus Strelow: Mit zwei zweiten Plätzen und einem fünften Rang hat der 29-Jährige den besten Saisonstart seiner Karriere hingelegt.[<a href="https://www.sportschau.de/wintersport/biathlon/strelows-traumstart-ploetzlich-auch-in-der-loipe-vorn-dabei,biathlon-strelow-traumstart-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>"Mein Körper ist am Ende" - Selina Grotian pausiert für unbestimmte Zeit</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/mein-koerper-ist-am-ende-selina-grotian-unterbricht-saison,grotian-pausiert-100.html</link>
+      <description>In dieser Saison kam Selina Grotian noch nicht im Weltcup zum Einsatz. Nun unterbricht sie ihre Saison komplett und deutet mentale Probleme an.</description>
+      <pubDate>Mon, 30 Nov 2026 11:53:20 +0100</pubDate>
+      <guid>a907c09e-afb1-40c7-b5d4-8875b588dc46</guid>
+      <dc:date>2026-11-30T10:53:20Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/mein-koerper-ist-am-ende-selina-grotian-unterbricht-saison,grotian-pausiert-100.html"><img src="https://images.sportschau.de/image/ac021811-daa3-4cc3-8a37-da09a85d738a/AAABoiv0dKA/AAABnSSvrFg/16x9-big/selina-grotian-136.jpg?width=1920" alt="Selina Grotian | IMAGO / Eibner" /></a> <br/> <br/>In dieser Saison kam Selina Grotian noch nicht im Weltcup zum Einsatz. Nun unterbricht sie ihre Saison komplett und deutet mentale Probleme an. [<a href="https://www.sportschau.de/wintersport/biathlon/mein-koerper-ist-am-ende-selina-grotian-unterbricht-saison,grotian-pausiert-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Biathlon: Nawrath und Strelow glänzen zum Abschluss</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/nawrath-und-strelow-glaenzen-zum-abschluss,biathlon-sprint-maenner-108.html</link>
+      <description>Deutschlands Biathleten haben im frostigen Kontiolahti auch im abschließenden Sprint über zehn Kilometer für sportliche Glanzlichter gesorgt. Philipp Nawrath und Justus Strelow liefen nur knapp am Siegerpodest vorbei.</description>
+      <pubDate>Sun, 29 Nov 2026 20:29:57 +0100</pubDate>
+      <guid>53f3bc81-2dcf-480f-a263-5208c8bb3ca6</guid>
+      <dc:date>2026-11-29T19:29:57Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/nawrath-und-strelow-glaenzen-zum-abschluss,biathlon-sprint-maenner-108.html"><img src="https://images.sportschau.de/image/016de896-2a97-46ac-8d49-fb8c36d62e15/AAABoidLRI4/AAABnSSvrFg/16x9-big/biathlon-strelow-114.jpg?width=1920" alt="Justus Strelow in Aktion | IMAGO / Newspix24" /></a> <br/> <br/>Deutschlands Biathleten haben im frostigen Kontiolahti auch im abschließenden Sprint über zehn Kilometer für sportliche Glanzlichter gesorgt. Philipp Nawrath und Justus Strelow liefen nur knapp am Siegerpodest vorbei.[<a href="https://www.sportschau.de/wintersport/biathlon/nawrath-und-strelow-glaenzen-zum-abschluss,biathlon-sprint-maenner-108.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Öberg siegt auch im Sprint - DSV-Frauen verpassen Top 10</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/oeberg-siegt-auch-im-sprint-dsv-frauen-verpassen-top-10,sprint-frauen-kontiolahti-100.html</link>
+      <description>Die deutschen Biathletinnen haben zum Abschluss des ersten Weltcup-Wochenendes eine Top-Platzierung klar verpasst.</description>
+      <pubDate>Sun, 29 Nov 2026 17:28:29 +0100</pubDate>
+      <guid>a742bd57-81c4-4ad2-b6a7-4f78cedd99bc</guid>
+      <dc:date>2026-11-29T16:28:29Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/oeberg-siegt-auch-im-sprint-dsv-frauen-verpassen-top-10,sprint-frauen-kontiolahti-100.html"><img src="https://images.sportschau.de/image/4e5e2693-6cc7-4c99-b1ea-6bb836cb4d81/AAABoigJNpQ/AAABnSSvrFg/16x9-big/elvira-oeberg-kontiolahti-100.jpg?width=1920" alt="Elvira Öberg am Schießstand in Kontiolakti | picture alliance / BILDBYRÅN | KALLE PARKKINEN" /></a> <br/> <br/>Die deutschen Biathletinnen haben zum Abschluss des ersten Weltcup-Wochenendes eine Top-Platzierung klar verpasst.[<a href="https://www.sportschau.de/wintersport/biathlon/oeberg-siegt-auch-im-sprint-dsv-frauen-verpassen-top-10,sprint-frauen-kontiolahti-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Sprint der Männer in Kontiolahti - die Stimmen</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/sprint-der-maenner-in-kontiolahti-die-stimmen,stimmen-biathlon-sprint-maenner-kontiolahti-100.html</link>
+      <description>Die Biathleten starten im finnischen Kontiolahti im Sprint. Die Stimmen zum Rennen.</description>
+      <pubDate>Sun, 29 Nov 2026 15:06:18 +0100</pubDate>
+      <guid>82bfab10-a36f-46a6-ab0d-d9b186b96d20</guid>
+      <dc:date>2026-11-29T14:06:18Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/sprint-der-maenner-in-kontiolahti-die-stimmen,stimmen-biathlon-sprint-maenner-kontiolahti-100.html"><img src="https://images.sportschau.de/image/e610bb5a-3eda-4b51-92b2-74e7e886e8aa/AAABoieTdEE/AAABnSSvrFg/16x9-big/justus-strelow-interview-106.jpg?width=1920" alt="Justus Strelow im Interview nach dem Sprint  | ARD" /></a> <br/> <br/>Die Biathleten starten im finnischen Kontiolahti im Sprint. Die Stimmen zum Rennen.[<a href="https://www.sportschau.de/wintersport/biathlon/sprint-der-maenner-in-kontiolahti-die-stimmen,stimmen-biathlon-sprint-maenner-kontiolahti-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Sprint der Männer in Kontiolahti - Re-Live</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/sprint-der-maenner-in-kontiolahti-re-live,re-live-biathlon-sprint-maenner-kontiolahti-100.html</link>
+      <description>Die Biathleten starten im finnischen Kontiolahti im Sprint. Das komplette Rennen im Re-Live.</description>
+      <pubDate>Sun, 29 Nov 2026 14:24:07 +0100</pubDate>
+      <guid>a4fbfd68-cc1e-49fa-85c0-e0ff4204fec4</guid>
+      <dc:date>2026-11-29T13:24:07Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/sprint-der-maenner-in-kontiolahti-re-live,re-live-biathlon-sprint-maenner-kontiolahti-100.html"><img src="https://images.sportschau.de/image/eb2a6328-a030-4d19-b5d5-825bf2f566a4/AAABoidyox0/AAABnSSvrFg/16x9-big/eric-perrotkontiolahti-100.jpg?width=1920" alt="Eric Perrot in Kontiolahti | Imago" /></a> <br/> <br/>Die Biathleten starten im finnischen Kontiolahti im Sprint. Das komplette Rennen im Re-Live.[<a href="https://www.sportschau.de/wintersport/biathlon/sprint-der-maenner-in-kontiolahti-re-live,re-live-biathlon-sprint-maenner-kontiolahti-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Mixed-Staffel in Kontiolahti - die Siegerehrung </title>
+      <link>https://www.sportschau.de/wintersport/biathlon/single-mixed-staffel-siegerehrung,video-wintersport-biathlon-mixed-kontiolahti-siegerehrung-100.html</link>
+      <description>Die Siegerehrung nach der Mixed-Staffel in Kontiolahti im Re-Live.</description>
+      <pubDate>Sat, 28 Nov 2026 17:04:10 +0100</pubDate>
+      <guid>87aecb4d-c55c-4996-822b-0ff23edb6b88</guid>
+      <dc:date>2026-11-28T16:04:10Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/single-mixed-staffel-siegerehrung,video-wintersport-biathlon-mixed-kontiolahti-siegerehrung-100.html"><img src="https://images.sportschau.de/image/afe7108e-1ad3-4881-b461-b5967dc6d581/AAABoiLlcRs/AAABnSSvrFg/16x9-big/mixed-staffel-podest-100.jpg?width=1920" alt="Die Mixed-Staffeln auf dem Podest in Kontiolahti | IMAGO / Bildbyran" /></a> <br/> <br/>Die Siegerehrung nach der Mixed-Staffel in Kontiolahti im Re-Live. [<a href="https://www.sportschau.de/wintersport/biathlon/single-mixed-staffel-siegerehrung,video-wintersport-biathlon-mixed-kontiolahti-siegerehrung-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Stimmen und Analyse der Mixed-Staffel</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/stimmen-und-analyse-der-mixed-staffel,video-wintersport-biathlon-analyse-mixed-staffel-kontiolahti-100.html</link>
+      <description>Dorothea Wierer und Michael Antwerpes analysieren gemeinsam mit Philipp Horn die Mixed-Staffel in Kontiolahti.</description>
+      <pubDate>Sat, 28 Nov 2026 16:44:28 +0100</pubDate>
+      <guid>cfef0208-a46d-4f04-a60e-2ea6962ee14f</guid>
+      <dc:date>2026-11-28T15:44:28Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/stimmen-und-analyse-der-mixed-staffel,video-wintersport-biathlon-analyse-mixed-staffel-kontiolahti-100.html"><img src="https://images.sportschau.de/image/dbd97e63-48f8-4bd1-bdfe-3d20edc2a7a6/AAABoiLPN20/AAABnSSvrFg/16x9-big/biathlon-analyse-wierer-antwerpes-horn-100.jpg?width=1920" alt="Michael Antwerpes, Philipp Horn und Dorothea Wierer analysieren die Mixed-Staffel | ARD" /></a> <br/> <br/>Dorothea Wierer und Michael Antwerpes analysieren gemeinsam mit Philipp Horn die Mixed-Staffel in Kontiolahti. [<a href="https://www.sportschau.de/wintersport/biathlon/stimmen-und-analyse-der-mixed-staffel,video-wintersport-biathlon-analyse-mixed-staffel-kontiolahti-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Die Mixed-Staffel in Kontiolahti im Re-Live</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/die-mixed-staffel-in-kontiolahti-im-re-live,video-wintersport-relive-biathlon-mixed-staffel-kontiolahti-100.html</link>
+      <description>Nachdem die deutsche Single-Mixed-Staffel schon gut vorlegen konnte, gingen auch die Mixed-Staffeln in die Loipe. Das Rennen hier im Re-Live.</description>
+      <pubDate>Sat, 28 Nov 2026 16:36:38 +0100</pubDate>
+      <guid>3f10419d-153e-40e1-a31a-d4b4e4b25f69</guid>
+      <dc:date>2026-11-28T15:36:38Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/die-mixed-staffel-in-kontiolahti-im-re-live,video-wintersport-relive-biathlon-mixed-staffel-kontiolahti-100.html"><img src="https://images.sportschau.de/image/a34ef209-be84-4732-b2fe-f7bd72f3e4e0/AAABoiLBT4s/AAABnSSvrFg/16x9-big/mixed-staffel-kontiolahti-100.jpg?width=1920" alt="Janina Hettich-Walz in der Mixed-Staffel | IMAGO/Bildbyran" /></a> <br/> <br/>Nachdem die deutsche Single-Mixed-Staffel schon gut vorlegen konnte, gingen auch die Mixed-Staffeln in die Loipe. Das Rennen hier im Re-Live.[<a href="https://www.sportschau.de/wintersport/biathlon/die-mixed-staffel-in-kontiolahti-im-re-live,video-wintersport-relive-biathlon-mixed-staffel-kontiolahti-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Single-Mixed-Staffel in Kontiolahti - die Zusammenfassung </title>
+      <link>https://www.sportschau.de/video/single-mixed-staffel-in-kontiolahti-die-zusammenfassung,video-biathlon-single-mixed-staffel-zusammenfassung-100.html</link>
+      <description>Die Zusammenfassung der Single-Mixed-Staffel in Kontiolahti.</description>
+      <pubDate>Sat, 28 Nov 2026 16:34:34 +0100</pubDate>
+      <guid>sportschau-ffmpeg-video-1000298278</guid>
+      <dc:date>2026-11-28T15:34:34Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/video/single-mixed-staffel-in-kontiolahti-die-zusammenfassung,video-biathlon-single-mixed-staffel-zusammenfassung-100.html"><img src="https://images.sportschau.de/image/64f15148-2c10-407a-bc94-08574981b4e7/AAABoiLIZcc/AAABnSSvrFg/16x9-big/marlene-fichtner-116.jpg?width=1920" alt="Marlene Fichtner bei der Single-Mixed-Staffel in Kontiolahti in Aktion | IMAGO/Kalle Parkkinen/Newspix24" /></a> <br/> <br/>Die Zusammenfassung der Single-Mixed-Staffel in Kontiolahti.[<a href="https://www.sportschau.de/video/single-mixed-staffel-in-kontiolahti-die-zusammenfassung,video-biathlon-single-mixed-staffel-zusammenfassung-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Hettich-Walz -  "Kann es mir selber nicht erklären" </title>
+      <link>https://www.sportschau.de/wintersport/biathlon/hettich-walz-kann-es-mir-selber-nicht-erklaeren,video-wintersport-biathlon-single-mixed-kontiolahti-stimmen-100.html</link>
+      <description>Die Stimmen von Vanessa Voigt und Janina Hettich-Walz nach der Biathlon-Mixed-Staffel in Kontiolahti.</description>
+      <pubDate>Sat, 28 Nov 2026 16:14:22 +0100</pubDate>
+      <guid>a5997ff8-097c-4e99-a7d2-098e37847507</guid>
+      <dc:date>2026-11-28T15:14:22Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/hettich-walz-kann-es-mir-selber-nicht-erklaeren,video-wintersport-biathlon-single-mixed-kontiolahti-stimmen-100.html"><img src="https://images.sportschau.de/image/99b3c3ac-b80e-45b0-b3a0-7a966300823b/AAABoiK31ek/AAABnSSvrFg/16x9-big/hettich-walz-128.jpg?width=1920" alt="Janina Hettich-Walz im Interview | Sportschau" /></a> <br/> <br/>Die Stimmen von Vanessa Voigt und Janina Hettich-Walz nach der Biathlon-Mixed-Staffel in Kontiolahti.[<a href="https://www.sportschau.de/wintersport/biathlon/hettich-walz-kann-es-mir-selber-nicht-erklaeren,video-wintersport-biathlon-single-mixed-kontiolahti-stimmen-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Single-Mixed-Staffel - die Siegerehrung </title>
+      <link>https://www.sportschau.de/wintersport/biathlon/single-mixed-staffel-siegerehrung,video-wintersport-biathlon-single-mixed-kontiolahti-siegerehrung-100.html</link>
+      <description>Die Siegerehrung nach der Single-Mixed-Staffeln in Kontiolahti im Re-Live.</description>
+      <pubDate>Sat, 28 Nov 2026 14:59:27 +0100</pubDate>
+      <guid>57af3674-97dc-4cfe-b2b4-37e5f65f2c14</guid>
+      <dc:date>2026-11-28T13:59:27Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/single-mixed-staffel-siegerehrung,video-wintersport-biathlon-single-mixed-kontiolahti-siegerehrung-100.html"><img src="https://images.sportschau.de/image/2db126e3-1f6c-4022-bb9a-4b7fda169162/AAABoiJzU_o/AAABnSSvrFg/16x9-big/siegerehrung-184.jpg?width=1920" alt="Die Siegerehrung der Biathlon-Single-Mixed-Staffel | Sportschau" /></a> <br/> <br/>Die Siegerehrung nach der Single-Mixed-Staffeln in Kontiolahti im Re-Live. [<a href="https://www.sportschau.de/wintersport/biathlon/single-mixed-staffel-siegerehrung,video-wintersport-biathlon-single-mixed-kontiolahti-siegerehrung-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Strelow - "Die Ziellinie kam früh genug"</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/strelow-die-ziellinie-kam-frueh-genug,interview-justus-strelow-100.html</link>
+      <description>Justus Strelow und Marlene Fichtner laufen bei der Single-Mixed-Staffel auf den zweiten Platz. Direkt danach sind die beiden im Interview.</description>
+      <pubDate>Sat, 28 Nov 2026 14:17:39 +0100</pubDate>
+      <guid>bba8e688-91e9-4d30-b5be-d43e038eec4c</guid>
+      <dc:date>2026-11-28T13:17:39Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/strelow-die-ziellinie-kam-frueh-genug,interview-justus-strelow-100.html"><img src="https://images.sportschau.de/image/cf357125-f862-4e9c-b65a-598c1be45048/AAABoiJNNgc/AAABnSSvrFg/16x9-big/justus-strelow-interview-104.jpg?width=1920" alt="Justus Strelow im interview nach Rang zwei in der Single-Mixed-Staffel | WDR" /></a> <br/> <br/>Justus Strelow und Marlene Fichtner laufen bei der Single-Mixed-Staffel auf den zweiten Platz. Direkt danach sind die beiden im Interview.[<a href="https://www.sportschau.de/wintersport/biathlon/strelow-die-ziellinie-kam-frueh-genug,interview-justus-strelow-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Single-Mixed-Staffel - das Re-Live </title>
+      <link>https://www.sportschau.de/wintersport/biathlon/single-mixed-staffel-re-live,video-wintersport-biathlon-single-mixed-kontiolahti-re-live-100.html</link>
+      <description>Die Single-Mixed-Staffeln in Kontiolahti im Re-Live.</description>
+      <pubDate>Sat, 28 Nov 2026 14:11:28 +0100</pubDate>
+      <guid>bc6cd6a8-0171-46a5-bd79-464ee7ac16f3</guid>
+      <dc:date>2026-11-28T13:11:28Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/single-mixed-staffel-re-live,video-wintersport-biathlon-single-mixed-kontiolahti-re-live-100.html"><img src="https://images.sportschau.de/image/109b81c4-3f9c-4b91-ad36-c292525b6e92/AAABoiJFBI8/AAABnSSvrFg/16x9-big/biathlon-428.jpg?width=1920" alt="Single Mixed Staffel in Kontiolahti | ddp/ZUMA/Kalle Parkkinen" /></a> <br/> <br/>Die Single-Mixed-Staffeln in Kontiolahti im Re-Live. [<a href="https://www.sportschau.de/wintersport/biathlon/single-mixed-staffel-re-live,video-wintersport-biathlon-single-mixed-kontiolahti-re-live-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Biathlon-Einzel der Frauen - die Analyse</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/biathlon-einzel-der-frauen-die-analyse,video-biathlon-einzel-frauen-analyse-100.html</link>
+      <description>Nach dem Einzelrennen in Kontiolahti analysieren Michael Antwerpes, Dorothea Wierer und Bundestrainerin Sandra Flunger das Rennen der DSV-Frauen.</description>
+      <pubDate>Fri, 27 Nov 2026 18:14:08 +0100</pubDate>
+      <guid>eb8e895d-3529-4d57-acf2-efd03741a3eb</guid>
+      <dc:date>2026-11-27T17:14:08Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/biathlon-einzel-der-frauen-die-analyse,video-biathlon-einzel-frauen-analyse-100.html"><img src="https://images.sportschau.de/image/9f83a6af-7517-4c93-8a40-842792a9fc78/AAABoh36z_4/AAABnSSvrFg/16x9-big/wierer-flunger-100.jpg?width=1920" alt="Dorthea Wierer (r.) in der Analyse mit Bundestrainerin Sandra Flunger | ARD/Sportschau" /></a> <br/> <br/>Nach dem Einzelrennen in Kontiolahti analysieren Michael Antwerpes, Dorothea Wierer und Bundestrainerin Sandra Flunger das Rennen der DSV-Frauen.[<a href="https://www.sportschau.de/wintersport/biathlon/biathlon-einzel-der-frauen-die-analyse,video-biathlon-einzel-frauen-analyse-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Showdown zwischen Preuß und Jeanmonnot - die Schlussphase </title>
+      <link>https://www.sportschau.de/wintersport/biathlon/showdown-zwischen-preuss-und-jeanmonnot-die-schlussphase,biathlon-massenstart-oslo-schlussphase-100.html</link>
+      <description>Die Entscheidung im Biathlon-Gesamtweltcup der Frauen hat sich bis zum letzten Rennen der Saison hingezogen. Die Schlussphase des dramatischen Massenstarts in Oslo im Re-Live.</description>
+      <pubDate>Sun, 23 Mar 2025 15:18:40 +0100</pubDate>
+      <guid>618063dd-112d-42f9-a8e6-aa285629c3b0</guid>
+      <dc:date>2025-03-23T14:18:40Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/showdown-zwischen-preuss-und-jeanmonnot-die-schlussphase,biathlon-massenstart-oslo-schlussphase-100.html"><img src="https://images.sportschau.de/image/7a0be20f-7495-40ad-8662-bfe600750151/AAABlcNd3V4/AAABnSSvrFg/16x9-big/biathlon-preuss-134.jpg?width=1920" alt="Franziska Preuß überquert die Ziellinie in Oslo | IMAGO / NTB" /></a> <br/> <br/>Die Entscheidung im Biathlon-Gesamtweltcup der Frauen hat sich bis zum letzten Rennen der Saison hingezogen. Die Schlussphase des dramatischen Massenstarts in Oslo im Re-Live.[<a href="https://www.sportschau.de/wintersport/biathlon/showdown-zwischen-preuss-und-jeanmonnot-die-schlussphase,biathlon-massenstart-oslo-schlussphase-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Preuß gewinnt die Große Kristallkugel - die Siegerehrung</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/preuss-gewinnt-die-grosse-kristallkugel-die-siegerehrung,biathlon-massenstart-oslo-frauen-siegerehrung-100.html</link>
+      <description>Franziska Preuß hat nach einem dramatischen letzten Massenstart in Oslo den Gesamtweltcup gewonnen. Die Siegerehrung im Re-Live.</description>
+      <pubDate>Sun, 23 Mar 2025 14:49:38 +0100</pubDate>
+      <guid>20a42cb2-eb3e-434f-87b5-5edd04bd590c</guid>
+      <dc:date>2025-03-23T13:49:38Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/preuss-gewinnt-die-grosse-kristallkugel-die-siegerehrung,biathlon-massenstart-oslo-frauen-siegerehrung-100.html"><img src="https://images.sportschau.de/image/ad03581d-0830-48fb-8bf2-20e6f9fa44a6/AAABlcM-KXc/AAABnSSvrFg/16x9-big/franzi-preuss-kristallkugel-100.jpg?width=1920" alt="Franziska Preuß mit der Großen Kristallkugel | IMAGO / NTB" /></a> <br/> <br/>Franziska Preuß hat nach einem dramatischen letzten Massenstart in Oslo den Gesamtweltcup gewonnen. Die Siegerehrung im Re-Live.[<a href="https://www.sportschau.de/wintersport/biathlon/preuss-gewinnt-die-grosse-kristallkugel-die-siegerehrung,biathlon-massenstart-oslo-frauen-siegerehrung-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Biathletin Jeanmonnot - "Es war mein eigener Fehler"</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/biathletin-jeanmonnot-es-war-mein-eigener-fehler,biathlon-massenstart-oslo-frauen-interview-jeanmonnot-100.html</link>
+      <description>Lou Jeanmonnot spricht im Interview über ihren Sturz im letzten Rennen der Saison und den verpassten Sieg im Gesamtweltcup.</description>
+      <pubDate>Sun, 23 Mar 2025 15:32:57 +0100</pubDate>
+      <guid>0b2bc53c-a36f-40af-9b84-4a8593426a42</guid>
+      <dc:date>2025-03-23T14:32:57Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/biathletin-jeanmonnot-es-war-mein-eigener-fehler,biathlon-massenstart-oslo-frauen-interview-jeanmonnot-100.html"><img src="https://images.sportschau.de/image/66e9b57c-1032-48ac-9c58-9d3300013869/AAABlcNqiPA/AAABnSSvrFg/16x9-big/interview-jeanmonnot-100.jpg?width=1920" alt="Lou Jeanmonnot im Interview | Sportschau" /></a> <br/> <br/>Lou Jeanmonnot spricht im Interview über ihren Sturz im letzten Rennen der Saison und den verpassten Sieg im Gesamtweltcup.[<a href="https://www.sportschau.de/wintersport/biathlon/biathletin-jeanmonnot-es-war-mein-eigener-fehler,biathlon-massenstart-oslo-frauen-interview-jeanmonnot-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Biathletin Preuß - "Man müsste wirklich die Kugel teilen" </title>
+      <link>https://www.sportschau.de/wintersport/biathlon/biathletin-preuss-man-muesste-wirklich-die-kugel-teilen,biathlon-massenstart-oslo-frauen-interview-preuss-110.html</link>
+      <description>Franziska Preuß spricht mit Michael Antwerpes und Arnd Peiffer nach ihrem gewonnenen Gesamtweltcup.</description>
+      <pubDate>Sun, 23 Mar 2025 15:32:57 +0100</pubDate>
+      <guid>3985ebc2-37ed-4f63-b5bd-777611153161</guid>
+      <dc:date>2025-03-23T14:32:57Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/biathletin-preuss-man-muesste-wirklich-die-kugel-teilen,biathlon-massenstart-oslo-frauen-interview-preuss-110.html"><img src="https://images.sportschau.de/image/b2678c89-2e3b-43f6-8c24-b575a9cb898e/AAABlcNyidQ/AAABnSSvrFg/16x9-big/preuss-antwerpes-peiffer-100.jpg?width=1920" alt="Franziska Preuß zwischen Michael Antwerpes und Arnd Peiffer. | Sportschau" /></a> <br/> <br/>Franziska Preuß spricht mit Michael Antwerpes und Arnd Peiffer nach ihrem gewonnenen Gesamtweltcup. [<a href="https://www.sportschau.de/wintersport/biathlon/biathletin-preuss-man-muesste-wirklich-die-kugel-teilen,biathlon-massenstart-oslo-frauen-interview-preuss-110.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Biathletin Preuß - "War ein kranker Kampf"</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/biathletin-preuss-war-in-der-position-in-der-ich-nur-gewinnen-konnte,biathlon-massenstart-oslo-frauen-interview-preuss-100.html</link>
+      <description>Im letzten Rennen der Saison erkämpft sich Franziska Preuß den Sieg im Gesamtweltcup. Nach einem dramatischen Rennen, einem Sturz von Konkurrentin Jeanmonnot und einem zurückgenommenen Protest, spricht sie im Interview.</description>
+      <pubDate>Sun, 23 Mar 2025 14:35:15 +0100</pubDate>
+      <guid>693b24fe-83c6-4950-b63c-c13d54362d69</guid>
+      <dc:date>2025-03-23T13:35:15Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/biathletin-preuss-war-in-der-position-in-der-ich-nur-gewinnen-konnte,biathlon-massenstart-oslo-frauen-interview-preuss-100.html"><img src="https://images.sportschau.de/image/51dd1138-3c59-4db7-b04e-5dcdf1209a9a/AAABlcMtOeI/AAABnSSvrFg/16x9-big/preuss-198.jpg?width=1920" alt="Franziska Preuß im Interview. | Sportschau" /></a> <br/> <br/>Im letzten Rennen der Saison erkämpft sich Franziska Preuß den Sieg im Gesamtweltcup. Nach einem dramatischen Rennen, einem Sturz von Konkurrentin Jeanmonnot und einem zurückgenommenen Protest, spricht sie im Interview.[<a href="https://www.sportschau.de/wintersport/biathlon/biathletin-preuss-war-in-der-position-in-der-ich-nur-gewinnen-konnte,biathlon-massenstart-oslo-frauen-interview-preuss-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Der Massenstart der Biathletinnen in Oslo - die Analyse</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/der-massenstart-der-biathletinnen-in-oslo-die-analyse,biathlon-massenstart-oslo-frauen-analyse-100.html</link>
+      <description>Im letzten Rennen der Saison kämpft Franziska Preuß um den Sieg im Gesamtweltcup. Die Analyse mit Sportschau-Experte Arnd Peiffer nach dem Massenstart in Oslo.</description>
+      <pubDate>Sun, 23 Mar 2025 14:40:51 +0100</pubDate>
+      <guid>c01b7706-6100-4dd0-b0f3-05530bdb47b3</guid>
+      <dc:date>2025-03-23T13:40:51Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/der-massenstart-der-biathletinnen-in-oslo-die-analyse,biathlon-massenstart-oslo-frauen-analyse-100.html"><img src="https://images.sportschau.de/image/a357f658-a90f-4c74-9130-be073c24e5f7/AAABlcM2hJ0/AAABnSSvrFg/16x9-big/analyse-massenstart-oslo-100.jpg?width=1920" alt="Analyse Massenstart  | sportschau" /></a> <br/> <br/>Im letzten Rennen der Saison kämpft Franziska Preuß um den Sieg im Gesamtweltcup. Die Analyse mit Sportschau-Experte Arnd Peiffer nach dem Massenstart in Oslo.[<a href="https://www.sportschau.de/wintersport/biathlon/der-massenstart-der-biathletinnen-in-oslo-die-analyse,biathlon-massenstart-oslo-frauen-analyse-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Biathlon-Sportdirektor Bitterling - "Krasser kann man Drama nicht schreiben"</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/biathlon-sportdirektor-bitterling-krasser-kann-man-drama-nicht-schreiben,biathlon-massenstart-oslo-frauen-interview-bitterling-100.html</link>
+      <description>Im letzten Rennen der Saison erkämpft sich Franziska Preuß den Sieg im Gesamtweltcup. Nach dem Rennen spricht Biathlon-Sportdirektor Felix Bitterling im Interview.</description>
+      <pubDate>Sun, 23 Mar 2025 14:42:05 +0100</pubDate>
+      <guid>ebb7a87f-56d4-4a24-891b-e8b508e13e01</guid>
+      <dc:date>2025-03-23T13:42:05Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/biathlon-sportdirektor-bitterling-krasser-kann-man-drama-nicht-schreiben,biathlon-massenstart-oslo-frauen-interview-bitterling-100.html"><img src="https://images.sportschau.de/image/2be52308-42b0-4ae7-b85d-e8e69cf4ede6/AAABlcM-Otk/AAABnSSvrFg/16x9-big/bitterling-102.jpg?width=1920" alt="Felix Bitterling im Interview. | Sportschau" /></a> <br/> <br/>Im letzten Rennen der Saison erkämpft sich  Franziska Preuß den Sieg im Gesamtweltcup. Nach dem Rennen spricht Biathlon-Sportdirektor Felix Bitterling im Interview.[<a href="https://www.sportschau.de/wintersport/biathlon/biathlon-sportdirektor-bitterling-krasser-kann-man-drama-nicht-schreiben,biathlon-massenstart-oslo-frauen-interview-bitterling-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Jeanmonnot stürzt im Kampf um die Große Kristallkugel</title>
+      <link>https://www.sportschau.de/wintersport/biathlon/jeanmonnot-stuerzt-im-kampf-um-die-grosse-kristallkugel,biathlon-massenstart-oslo-sturz-jeanmonnot-100.html</link>
+      <description>Im letzten Rennen der Saison kämpft Franziska Preuß um den Sieg im Gesamtweltcup. Bitter: Ihre Rivalin Lou Jeanmonnot stürzte kurz vor dem Ziel.</description>
+      <pubDate>Sun, 23 Mar 2025 14:06:07 +0100</pubDate>
+      <guid>8858c091-8eb2-4163-8a65-8b04d330ed54</guid>
+      <dc:date>2025-03-23T13:06:07Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/biathlon/jeanmonnot-stuerzt-im-kampf-um-die-grosse-kristallkugel,biathlon-massenstart-oslo-sturz-jeanmonnot-100.html"><img src="https://images.sportschau.de/image/3f550323-ff9a-464f-beb7-0d6a6c0cffd7/AAABlcMfXP8/AAABnSSvrFg/16x9-big/sturz-114.jpg?width=1920" alt="Lou Jeanmonnot (l.) stürzt kurz vor Schluss neben Franziska Preuß. | Sportschau" /></a> <br/> <br/>Im letzten Rennen der Saison kämpft Franziska Preuß um den Sieg im Gesamtweltcup. Bitter: Ihre Rivalin Lou Jeanmonnot stürzte kurz vor dem Ziel.[<a href="https://www.sportschau.de/wintersport/biathlon/jeanmonnot-stuerzt-im-kampf-um-die-grosse-kristallkugel,biathlon-massenstart-oslo-sturz-jeanmonnot-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+  </channel>
+</rss>

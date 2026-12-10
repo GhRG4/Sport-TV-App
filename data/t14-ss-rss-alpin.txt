@@ -1,0 +1,280 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Alle Infos zum Ski Alpin-Weltcup</title>
+    <link>https://www.sportschau.de/wintersport/ski-alpin</link>
+    <description>Die aktuellen Beiträge der Seite https://www.sportschau.de/wintersport/ski-alpin</description>
+    <language>de</language>
+    <copyright>WDR | sportschau.de</copyright>
+    <lastBuildDate>Thu, 10 Dec 2026 17:33:49 +0100</lastBuildDate>
+    <pubDate>Thu, 10 Dec 2026 17:33:49 +0100</pubDate>
+    <docs>http://blogs.law.harvard.edu/tech/rss</docs>
+    <ttl>90</ttl>
+    <dc:publisher>sportschau.de</dc:publisher>
+    <dc:language>de</dc:language>
+    <dc:rights>WDR | sportschau.de</dc:rights>
+    <dc:date>2026-03-25T13:20:56Z</dc:date>
+    <dc:source>sportschau.de</dc:source>
+    <item>
+      <title>"Lex Hirscher": Wie fair ist die Wildcard für den Ski-Star?</title>
+      <link>https://www.sportschau.de/wintersport/ski-alpin/wie-fair-ist-der-rote-teppich-fuer-ski-star-hirscher,ski-alpin-264.html</link>
+      <description>Jahrelang dominiert Marcel Hirscher den Ski-Weltcup. Nun steht er vor dem zweiten Comeback. Mit den Umständen sind nicht alle happy.</description>
+      <pubDate>Thu, 10 Dec 2026 17:33:49 +0100</pubDate>
+      <guid>4319343a-cf68-4969-8a6e-f98a15236965</guid>
+      <dc:date>2026-12-10T16:33:49Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/ski-alpin/wie-fair-ist-der-rote-teppich-fuer-ski-star-hirscher,ski-alpin-264.html"><img src="https://images.sportschau.de/image/84608d50-1ddd-4154-a02a-0f698177c321/AAABol9xNM0/AAABnSSvrFg/16x9-big/marcel-hirscher-276.jpg?width=1920" alt="Marcel Hirscher | IMAGO / GEPA pictures" /></a> <br/> <br/>Jahrelang dominiert Marcel Hirscher den Ski-Weltcup. Nun steht er vor dem zweiten Comeback. Mit den Umständen sind nicht alle happy.[<a href="https://www.sportschau.de/wintersport/ski-alpin/wie-fair-ist-der-rote-teppich-fuer-ski-star-hirscher,ski-alpin-264.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>So läuft der Wintersport ab Freitag in der Sportschau</title>
+      <link>https://www.sportschau.de/wintersport/so-laeuft-der-wintersport-am-wochenende-in-der-sportschau,so-laeuft-der-wintersport-in-der-sportschau-104.html</link>
+      <description>Hier gibt es den Überblick über alle Events.</description>
+      <pubDate>Tue, 08 Dec 2026 22:20:34 +0100</pubDate>
+      <guid>11554c8a-9721-4ba1-9d7a-29f13596addf</guid>
+      <dc:date>2026-12-08T21:20:34Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/so-laeuft-der-wintersport-am-wochenende-in-der-sportschau,so-laeuft-der-wintersport-in-der-sportschau-104.html"><img src="https://images.sportschau.de/image/1e73e104-5f70-4cd7-8d08-78839ab1e1d1/AAABoi0KSUU/AAABnSSvrFg/16x9-big/wintersport-4098.jpg?width=1920" alt="Wintersport | sportschau" /></a> <br/> <br/>Hier gibt es den Überblick über alle Events.[<a href="https://www.sportschau.de/wintersport/so-laeuft-der-wintersport-am-wochenende-in-der-sportschau,so-laeuft-der-wintersport-in-der-sportschau-104.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Historisch gut: DSV-Starter überzeugen im Riesenslalom</title>
+      <link>https://www.sportschau.de/wintersport/ski-alpin/historisch-gut-dsv-starter-im-aufschwung,ski-alpin-dsv-story-100.html</link>
+      <description>Jahrelang waren Erfolge im Riesenslalom Mangelware. In Beaver Creek schafften die DSV-Starter aber Historisches. Der Erfolg kommt nicht von ungefähr.</description>
+      <pubDate>Mon, 07 Dec 2026 15:19:22 +0100</pubDate>
+      <guid>98303c79-4d8d-4192-bf52-c4f8d4d4e772</guid>
+      <dc:date>2026-12-07T14:19:22Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/ski-alpin/historisch-gut-dsv-starter-im-aufschwung,ski-alpin-dsv-story-100.html"><img src="https://images.sportschau.de/image/1ddfee00-e404-4583-b916-0de558354b39/AAABolCgllI/AAABnSSvrFg/16x9-big/anton-grammel-jubel-100.jpg?width=1920" alt="Anton Grammel freut sich über seinen dritten Platz beim Riesenslalom in Copper Mountain | AP Photo/John Locher" /></a> <br/> <br/>Jahrelang waren Erfolge im Riesenslalom Mangelware. In Beaver Creek schafften die DSV-Starter aber Historisches. Der Erfolg kommt nicht von ungefähr.[<a href="https://www.sportschau.de/wintersport/ski-alpin/historisch-gut-dsv-starter-im-aufschwung,ski-alpin-dsv-story-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Grammel überzeugt erneut, Palamaras sammelt erste Weltcup-Punkte</title>
+      <link>https://www.sportschau.de/video/grammel-ueberzeugt-erneut-palamaras-sammelt-erste-weltcup-punkte,video-mima-riesenslalom-100.html</link>
+      <description>Mit dem sechsten Rang beim Riesenslalom in Beaver Creek bestätigte Anton Grammel seine starke Form. Nachwuchs-Fahrer Nickco Palamaras konnte sich über seine ersten Weltcup-Punkte freuen.</description>
+      <pubDate>Mon, 07 Dec 2026 15:12:56 +0100</pubDate>
+      <guid>sportschau-ffmpeg-video-1000303820</guid>
+      <dc:date>2026-12-07T14:12:56Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/video/grammel-ueberzeugt-erneut-palamaras-sammelt-erste-weltcup-punkte,video-mima-riesenslalom-100.html"><img src="https://images.sportschau.de/image/7b53e458-72f2-4c25-86a6-2a115aae8601/AAABolCIDYQ/AAABnSSvrFg/16x9-big/anton-grammel-beaver-creek-100.jpg?width=1920" alt="Anton Grammel während des Riesenslaloms in Beaver Creek | IMAGO/GEPA pictures" /></a> <br/> <br/>Mit dem sechsten Rang beim Riesenslalom in Beaver Creek bestätigte Anton Grammel seine starke Form. Nachwuchs-Fahrer Nickco Palamaras konnte sich über seine ersten Weltcup-Punkte freuen.[<a href="https://www.sportschau.de/video/grammel-ueberzeugt-erneut-palamaras-sammelt-erste-weltcup-punkte,video-mima-riesenslalom-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Odermatt gewinnt schon wieder - DSV-Asse schaffen Historisches</title>
+      <link>https://www.sportschau.de/wintersport/ski-alpin/odermatt-feiert-double-dsv-asse-schaffen-historisches,ski-alpin-beaver-creek-riesenslalom-maenner-100.html</link>
+      <description>Marco Odermatt ist der König von Beaver Creek: Nach seinem Triumph in der Abfahrt gewinnt der Schweizer auch den Riesenslalom. Auch die Deutschen um Anton Grammel sorgen für Furore.</description>
+      <pubDate>Sun, 06 Dec 2026 23:20:23 +0100</pubDate>
+      <guid>faecd250-0a34-4ad5-8c35-e8fb6c51299e</guid>
+      <dc:date>2026-12-06T22:20:23Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/ski-alpin/odermatt-feiert-double-dsv-asse-schaffen-historisches,ski-alpin-beaver-creek-riesenslalom-maenner-100.html"><img src="https://images.sportschau.de/image/5cff6b83-ea9b-4343-b3e3-cb14f611eba6/AAABok0ysD4/AAABnSSvrFg/16x9-big/odermatt-178.jpg?width=1920" alt="Marco Odermatt | Robert F. Bukaty/FR172387 AP/AP/dpa" /></a> <br/> <br/>Marco Odermatt ist der König von Beaver Creek: Nach seinem Triumph in der Abfahrt gewinnt der Schweizer auch den Riesenslalom. Auch die Deutschen um Anton Grammel sorgen für Furore.[<a href="https://www.sportschau.de/wintersport/ski-alpin/odermatt-feiert-double-dsv-asse-schaffen-historisches,ski-alpin-beaver-creek-riesenslalom-maenner-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Der Riesenslalom der Männer in Beaver Creek - die Zusammenfassung</title>
+      <link>https://www.sportschau.de/wintersport/ski-alpin/der-riesenslalom-der-maenner-in-beaver-creek-die-zusammenfassung,video-wintersport-riesenslalom-maenner-beaver-creek-100.html</link>
+      <description>Der Alpine Skiweltcup ist zu Gast in Beaver Creek. Sehen Sie hier das Rennen in der Zusammenfassung.</description>
+      <pubDate>Sun, 06 Dec 2026 23:19:59 +0100</pubDate>
+      <guid>28fe395f-d595-4d78-bc39-e79bcc2fbc3d</guid>
+      <dc:date>2026-12-06T22:19:59Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/ski-alpin/der-riesenslalom-der-maenner-in-beaver-creek-die-zusammenfassung,video-wintersport-riesenslalom-maenner-beaver-creek-100.html"><img src="https://images.sportschau.de/image/eb72e4c1-003a-4512-92b9-2eb3139d492c/AAABokyBLuM/AAABnSSvrFg/16x9-big/odermatt-170.jpg?width=1920" alt="Marco Odermatt in Aktion  | IMAGO / GEPA pictures" /></a> <br/> <br/>Der Alpine Skiweltcup ist zu Gast in Beaver Creek. Sehen Sie hier das Rennen in der Zusammenfassung.[<a href="https://www.sportschau.de/wintersport/ski-alpin/der-riesenslalom-der-maenner-in-beaver-creek-die-zusammenfassung,video-wintersport-riesenslalom-maenner-beaver-creek-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Super-G in Beaver Creek - die Zusammenfassung</title>
+      <link>https://www.sportschau.de/wintersport/ski-alpin/super-g-in-beaver-creek-die-zusammenfassung,video-super-g-beaver-creek-highlights-100.html</link>
+      <description>Gewinnt Dominator Marco Odermatt nach der Abfahrt auch den Super-G auf der "Birds of Prey"? Das Rennen in der Zusammenfassung.</description>
+      <pubDate>Sat, 05 Dec 2026 21:23:06 +0100</pubDate>
+      <guid>8965762c-bc58-4bc0-ad5b-dcb455af0d2f</guid>
+      <dc:date>2026-12-05T20:23:06Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/ski-alpin/super-g-in-beaver-creek-die-zusammenfassung,video-super-g-beaver-creek-highlights-100.html"><img src="https://images.sportschau.de/image/444886a0-594b-4595-a6d5-30555bc2325c/AAABokeqEzw/AAABnSSvrFg/16x9-big/beaver-creek-124.jpg?width=1920" alt="Matthieu Bailet auf der Birds of Prey | AP Photo/John Locher" /></a> <br/> <br/>Gewinnt Dominator Marco Odermatt nach der Abfahrt auch den Super-G auf der "Birds of Prey"? Das Rennen in der Zusammenfassung.[<a href="https://www.sportschau.de/wintersport/ski-alpin/super-g-in-beaver-creek-die-zusammenfassung,video-super-g-beaver-creek-highlights-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Ski-Alpin-Kalender der Sportschau: Jetzt herunterladen</title>
+      <link>https://www.sportschau.de/wintersport/ski-alpin/holen-sie-sich-jetzt-kalender-ski-alpin-der-sportschau,wintersport-kalender-ski-alpin-100.html</link>
+      <description>Holen Sie sich den Ski-Alpin-Kalender mit allen Terminen vom Weltcup-Auftakt in Sölden bis zum Saisonfinale in Sun Valley auf Ihr Smartphone.</description>
+      <pubDate>Thu, 12 Nov 2026 10:24:10 +0100</pubDate>
+      <guid>3d6c88e5-997c-45d6-acb2-f60335fb37e7</guid>
+      <dc:date>2026-11-12T09:24:10Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/ski-alpin/holen-sie-sich-jetzt-kalender-ski-alpin-der-sportschau,wintersport-kalender-ski-alpin-100.html"><img src="https://images.sportschau.de/image/7c9ef2dd-0bca-4761-87f8-8f8535ca0ff0/AAABoP25-80/AAABnSSvrFg/16x9-big/kalender-26-27-ski-alpin-100.jpg?width=1920" alt="Der Kalender für die Ski-Alpin Saison 2026/27 | ARD" /></a> <br/> <br/>Holen Sie sich den Ski-Alpin-Kalender mit allen Terminen vom Weltcup-Auftakt in Sölden  bis zum Saisonfinale in Sun Valley auf Ihr Smartphone.[<a href="https://www.sportschau.de/wintersport/ski-alpin/holen-sie-sich-jetzt-kalender-ski-alpin-der-sportschau,wintersport-kalender-ski-alpin-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Super-G der Frauen</title>
+      <link>https://www.sportschau.de/wintersport/ski-alpin/abfahrt-der-frauen,livestream-ski-alpin-sonntag-100.html</link>
+      <description>Alpin-Weltcup in Beaver Creek. Tobias Barnerssoi kommentiert den Super-G der Frauen.</description>
+      <pubDate>Tue, 08 Dec 2026 14:21:26 +0100</pubDate>
+      <guid>2b1e5ee2-c46a-4e28-a016-e70511887556</guid>
+      <dc:date>2026-12-08T13:21:26Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/ski-alpin/abfahrt-der-frauen,livestream-ski-alpin-sonntag-100.html"><img src="https://images.sportschau.de/image/3f8a2530-2572-463d-8af1-7b10b4c600a6/AAABohi6ubQ/AAABnSSvrFg/16x9-big/ski-alpin-abfahrt-super-g-frauen-100.jpg?width=1920" alt="Ski Alpin (Abfahrt und Super G) der Frauen | ARD" /></a> <br/> <br/>Alpin-Weltcup in Beaver Creek. Tobias Barnerssoi kommentiert den Super-G der Frauen.[<a href="https://www.sportschau.de/wintersport/ski-alpin/abfahrt-der-frauen,livestream-ski-alpin-sonntag-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Abfahrt der Frauen</title>
+      <link>https://www.sportschau.de/wintersport/ski-alpin/abfahrt-der-frauen,livestream-ski-alpin-samstag-100.html</link>
+      <description>Alpin-Weltcup in Beaver Creek. Tobias Barnerssoi kommentiert die Abfahrt der Frauen.</description>
+      <pubDate>Tue, 08 Dec 2026 10:33:34 +0100</pubDate>
+      <guid>ea52f0ba-b2ba-444a-b2c3-14e4c7d429fc</guid>
+      <dc:date>2026-12-08T09:33:34Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/ski-alpin/abfahrt-der-frauen,livestream-ski-alpin-samstag-100.html"><img src="https://images.sportschau.de/image/3f8a2530-2572-463d-8af1-7b10b4c600a6/AAABohi6ubQ/AAABnSSvrFg/16x9-big/ski-alpin-abfahrt-super-g-frauen-100.jpg?width=1920" alt="Ski Alpin (Abfahrt und Super G) der Frauen | ARD" /></a> <br/> <br/>Alpin-Weltcup in Beaver Creek. Tobias Barnerssoi kommentiert die Abfahrt der Frauen.[<a href="https://www.sportschau.de/wintersport/ski-alpin/abfahrt-der-frauen,livestream-ski-alpin-samstag-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Abfahrt der Frauen</title>
+      <link>https://www.sportschau.de/wintersport/ski-alpin/abfahrt-der-frauen,livestream-ski-alpin-freitag-100.html</link>
+      <description>Alpin-Weltcup in Beaver Creek. Tobias Barnerssoi kommentiert die Abfahrt der Frauen.</description>
+      <pubDate>Tue, 08 Dec 2026 10:32:50 +0100</pubDate>
+      <guid>796c25e1-260f-44cb-9c45-2f2ab0143130</guid>
+      <dc:date>2026-12-08T09:32:50Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/ski-alpin/abfahrt-der-frauen,livestream-ski-alpin-freitag-100.html"><img src="https://images.sportschau.de/image/3f8a2530-2572-463d-8af1-7b10b4c600a6/AAABohi6ubQ/AAABnSSvrFg/16x9-big/ski-alpin-abfahrt-super-g-frauen-100.jpg?width=1920" alt="Ski Alpin (Abfahrt und Super G) der Frauen | ARD" /></a> <br/> <br/>Alpin-Weltcup in Beaver Creek. Tobias Barnerssoi kommentiert die Abfahrt der Frauen.[<a href="https://www.sportschau.de/wintersport/ski-alpin/abfahrt-der-frauen,livestream-ski-alpin-freitag-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Livestream: Wintersport im Ersten</title>
+      <link>https://www.sportschau.de/wintersport/wintersport-im-ersten,livestream-wintersport-im-ersten-128.html</link>
+      <description>Der Wintersport im Ersten unter anderem mit Ski Alpin und Skispringen.</description>
+      <pubDate>Tue, 01 Dec 2026 12:23:54 +0100</pubDate>
+      <guid>839ab466-012f-46b7-8f65-e126e7844d61</guid>
+      <dc:date>2026-12-01T11:23:54Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/wintersport-im-ersten,livestream-wintersport-im-ersten-128.html"><img src="https://images.sportschau.de/image/9e9bd807-4a5c-41f6-854a-da401e274c6f/AAABoejopvY/AAABnSSvrFg/16x9-big/grafik-wintersport-110.jpg?width=1920" alt="Allgemeines Livestream Bild | ARD/IMAGO" /></a> <br/> <br/>Der Wintersport im Ersten unter anderem mit Ski Alpin und Skispringen.[<a href="https://www.sportschau.de/wintersport/wintersport-im-ersten,livestream-wintersport-im-ersten-128.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Livestream: Wintersport im Ersten</title>
+      <link>https://www.sportschau.de/wintersport/wintersport-im-ersten,livestream-wintersport-im-ersten-122.html</link>
+      <description>Der Wintersport im Ersten unter anderem mit Ski Alpin und Skispringen.</description>
+      <pubDate>Tue, 01 Dec 2026 12:23:51 +0100</pubDate>
+      <guid>e19373f3-fa51-4163-8e08-91681903816b</guid>
+      <dc:date>2026-12-01T11:23:51Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/wintersport-im-ersten,livestream-wintersport-im-ersten-122.html"><img src="https://images.sportschau.de/image/9e9bd807-4a5c-41f6-854a-da401e274c6f/AAABoejopvY/AAABnSSvrFg/16x9-big/grafik-wintersport-110.jpg?width=1920" alt="Allgemeines Livestream Bild | ARD/IMAGO" /></a> <br/> <br/>Der Wintersport im Ersten unter anderem mit Ski Alpin und Skispringen.[<a href="https://www.sportschau.de/wintersport/wintersport-im-ersten,livestream-wintersport-im-ersten-122.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Livestream: Wintersport im Ersten</title>
+      <link>https://www.sportschau.de/wintersport/wintersport-im-ersten,livestream-wintersport-im-ersten-118.html</link>
+      <description>Der Wintersport im Ersten unter anderem mit Ski Alpin, Skispringen und der Nordischen Kombination.</description>
+      <pubDate>Tue, 01 Dec 2026 12:23:33 +0100</pubDate>
+      <guid>eebcb676-e23b-4780-a0ff-a56c0425a119</guid>
+      <dc:date>2026-12-01T11:23:33Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/wintersport-im-ersten,livestream-wintersport-im-ersten-118.html"><img src="https://images.sportschau.de/image/9e9bd807-4a5c-41f6-854a-da401e274c6f/AAABoejopvY/AAABnSSvrFg/16x9-big/grafik-wintersport-110.jpg?width=1920" alt="Allgemeines Livestream Bild | ARD/IMAGO" /></a> <br/> <br/>Der Wintersport im Ersten unter anderem mit Ski Alpin, Skispringen und der Nordischen Kombination.[<a href="https://www.sportschau.de/wintersport/wintersport-im-ersten,livestream-wintersport-im-ersten-118.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Der Slalom der Männer in Gurgl - die Zusammenfassung</title>
+      <link>https://www.sportschau.de/wintersport/ski-alpin/slalom-in-gurgl-die-zusammenfassung,video-zusammenfassung-slalom-gurgl-100.html</link>
+      <description>Der Slalom-Weltcup ist zu Gast in Gurgl. Sehen Sie hier den Wettbewerb der Männer in der Zusammenfassung.</description>
+      <pubDate>Sun, 22 Nov 2026 15:27:46 +0100</pubDate>
+      <guid>459a3320-0de4-4c36-b2c3-8c935467c659</guid>
+      <dc:date>2026-11-22T14:27:46Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/ski-alpin/slalom-in-gurgl-die-zusammenfassung,video-zusammenfassung-slalom-gurgl-100.html"><img src="https://images.sportschau.de/image/86f8e702-00e5-43c7-be78-d21764acfc4d/AAABogLGCZs/AAABnSSvrFg/16x9-big/slalom-gurgl-102.jpg?width=1920" alt="Der Belgier Armand Marchant in Aktion in Gurgl | AP Photo/Giovanni Auletta" /></a> <br/> <br/>Der Slalom-Weltcup ist zu Gast in Gurgl. Sehen Sie hier den Wettbewerb der Männer in der Zusammenfassung.[<a href="https://www.sportschau.de/wintersport/ski-alpin/slalom-in-gurgl-die-zusammenfassung,video-zusammenfassung-slalom-gurgl-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Der Slalom der Frauen in Gurgl - die Zusammenfassung</title>
+      <link>https://www.sportschau.de/wintersport/ski-alpin/der-slalom-der-frauen-in-gurgl-die-zusammenfassung,zusammenfassung-ski-alpin-gurl-slalom-frauen-100.html</link>
+      <description>Die Technikspezialistinnen starten im österreichischen Gurgl im Slalom. Das Rennen in der Zusammenfassung.</description>
+      <pubDate>Sat, 21 Nov 2026 15:41:16 +0100</pubDate>
+      <guid>4e09f103-4073-49c6-9f68-6afb71779402</guid>
+      <dc:date>2026-11-21T14:41:16Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/ski-alpin/der-slalom-der-frauen-in-gurgl-die-zusammenfassung,zusammenfassung-ski-alpin-gurl-slalom-frauen-100.html"><img src="https://images.sportschau.de/image/d5b039d8-85e6-4eaf-9681-aafe1cc8306d/AAABof5A2os/AAABnSSvrFg/16x9-big/aicher-slalom-100.jpg?width=1920" alt="Emma Aicher im Slalom von Gurgl | IMAGO / GEPA pictures" /></a> <br/> <br/>Die Technikspezialistinnen starten im österreichischen Gurgl im Slalom. Das Rennen in der Zusammenfassung.[<a href="https://www.sportschau.de/wintersport/ski-alpin/der-slalom-der-frauen-in-gurgl-die-zusammenfassung,zusammenfassung-ski-alpin-gurl-slalom-frauen-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Slalom der Frauen in Levi im Re-Live</title>
+      <link>https://www.sportschau.de/regional/br/br-erster-weltcup-sieg-im-slalom-aicher-jubelt-in-levi-106.html</link>
+      <description>Sehen Sie hier den Slalom der Frauen in Levi im Re-Live.</description>
+      <pubDate>Sat, 14 Nov 2026 14:18:21 +0100</pubDate>
+      <guid>sportschau_fm-videoobject-https_percent_3A_percent_2F_percent_2Fbr-vod_dot_ard-mcdn_dot_de_percent_2Fi_percent_2Fgeo_percent_2Fb7_percent_2F2026-11_percent_2F14_percent_2Fecbc1916-e02b-11f1-a101-02420a000526__percent_2CX_percent_2CE_percent_2CC_percent_2CA_percent_2CHD_percent_2C_dot_mp4_dot_csmil_percent_2Fmaster_dot_m3u8_percent_3F__b___percent_3D200</guid>
+      <dc:date>2026-11-14T13:18:21Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/regional/br/br-erster-weltcup-sieg-im-slalom-aicher-jubelt-in-levi-106.html"><img src="https://images.sportschau.de/image/48b4c386-5290-42f1-bca4-665f4abf2729/AAABodq81mI/AAABnSSvrFg/16x9-big/br-emma-aicher-152.jpg?width=1920" alt="Emma Aicher | picture alliance / Lehtikuva | Roni Rekomaa" /></a> <br/> <br/>Sehen Sie hier den Slalom der Frauen in Levi im Re-Live.[<a href="https://www.sportschau.de/regional/br/br-erster-weltcup-sieg-im-slalom-aicher-jubelt-in-levi-106.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Riesenslalom in Sölden - Der zweite Lauf der Männer im Re-Live</title>
+      <link>https://www.sportschau.de/wintersport/riesenslalom-in-soelden-der-zweite-lauf-der-maenner-im-re-live,re-live-soelden-skialpin-zweite-lauf-100.html</link>
+      <description>Die Ski-Alpin-Saison startet für die Männer ebenso wie für die Frauen mit dem Riesenslalom in Sölden. Der 2. Durchgang im Re-Live.</description>
+      <pubDate>Sun, 25 Oct 2026 14:05:51 +0100</pubDate>
+      <guid>sportschau-ffmpeg-video-1000250897</guid>
+      <dc:date>2026-10-25T13:05:51Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/riesenslalom-in-soelden-der-zweite-lauf-der-maenner-im-re-live,re-live-soelden-skialpin-zweite-lauf-100.html"><img src="https://images.sportschau.de/image/ae77c25a-d4b3-4ef3-a182-9eec96770d65/AAABoXMf7iM/AAABnSSvrFg/16x9-big/braathe-ski-alpin-100.jpg?width=1920" alt="Lucas Pinheiro Braathen beim Weltcup in Sölden | IMAGO / GEPA pictures" /></a> <br/> <br/>Die Ski-Alpin-Saison startet für die Männer ebenso wie für die Frauen mit dem Riesenslalom in Sölden. Der 2. Durchgang im Re-Live.[<a href="https://www.sportschau.de/wintersport/riesenslalom-in-soelden-der-zweite-lauf-der-maenner-im-re-live,re-live-soelden-skialpin-zweite-lauf-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Österreicher Haaser rast zum Premieren-Sieg</title>
+      <link>https://www.sportschau.de/wintersport/ski-alpin/oesterreicher-haaser-rast-zum-premieren-sieg,super-g-beaver-creek-maenner-100.html</link>
+      <description>Marco Odermatt hatte es sich schon wieder in der Leaders Box gemütlich gemacht und auf seinen nächsten Weltcup-Sieg geschielt, da kam Raphael Haaser.</description>
+      <pubDate>Sat, 05 Dec 2026 20:22:51 +0100</pubDate>
+      <guid>24eea215-1881-4dcb-af03-42228c5e06d7</guid>
+      <dc:date>2026-12-05T19:22:51Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/ski-alpin/oesterreicher-haaser-rast-zum-premieren-sieg,super-g-beaver-creek-maenner-100.html"><img src="https://images.sportschau.de/image/f51b505c-e3b6-4a56-807c-b7b5be24b141/AAABokdo__g/AAABnSSvrFg/16x9-big/raphael-haaser-beaver-creek-100.jpg?width=1920" alt="Raphael Haaser beim Super-G in Beaver Creek | AP Photo/John Locher" /></a> <br/> <br/>Marco Odermatt hatte es sich schon wieder in der Leaders Box gemütlich gemacht und auf seinen nächsten Weltcup-Sieg geschielt, da kam Raphael Haaser.[<a href="https://www.sportschau.de/wintersport/ski-alpin/oesterreicher-haaser-rast-zum-premieren-sieg,super-g-beaver-creek-maenner-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Ski Alpin: Odermatt feiert in Beaver Creek ersten Saisonsieg</title>
+      <link>https://www.sportschau.de/wintersport/ski-alpin/odermatt-der-schnellste-auf-der-birds-of-prey,beaver-creek-abfahrt-freitag-100.html</link>
+      <description>Marco Odermatt hat die erste Abfahrt des Winters gewonnen. Der Schweizer siegt in Beaver Creek vor Marco Schwarz aus Österreich.</description>
+      <pubDate>Fri, 04 Dec 2026 21:24:15 +0100</pubDate>
+      <guid>cda823cf-2bce-42fa-b401-d2e0c9d024e4</guid>
+      <dc:date>2026-12-04T20:24:15Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/ski-alpin/odermatt-der-schnellste-auf-der-birds-of-prey,beaver-creek-abfahrt-freitag-100.html"><img src="https://images.sportschau.de/image/165bbe6c-a5a8-49d4-8b01-2b17ab2026ac/AAABokJwmek/AAABnSSvrFg/16x9-big/marco-odermatt-264.jpg?width=1920" alt="Marco Odermatt | Getty Images via AFP" /></a> <br/> <br/>Marco Odermatt hat die erste Abfahrt des Winters gewonnen. Der Schweizer siegt in Beaver Creek vor Marco Schwarz aus Österreich.[<a href="https://www.sportschau.de/wintersport/ski-alpin/odermatt-der-schnellste-auf-der-birds-of-prey,beaver-creek-abfahrt-freitag-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Ski Alpin: Abfahrt in Beaver Creek abgesagt - Speed-Stars müssen weiter warten</title>
+      <link>https://www.sportschau.de/wintersport/ski-alpin/beaver-creek-weltcup-abfahrt-donnerstag-start-abgesagt-,beaver-creek-abfahrt-donnerstag-100.html</link>
+      <description>Starker Schneefall in Beaver Creek sorgt für eine Absage des Ski-Alpin-Weltcups am Donnerstag. Die Abfahrt der Männer kann nicht stattfinden.</description>
+      <pubDate>Thu, 03 Dec 2026 18:51:02 +0100</pubDate>
+      <guid>315e8fff-b4a4-4bf5-afb8-aaad350d177b</guid>
+      <dc:date>2026-12-03T17:51:02Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/ski-alpin/beaver-creek-weltcup-abfahrt-donnerstag-start-abgesagt-,beaver-creek-abfahrt-donnerstag-100.html"><img src="https://images.sportschau.de/image/6dfc4a92-70cb-40d7-a8ec-148865d93898/AAABojz_MFo/AAABnSSvrFg/16x9-big/beaver-creek-abfahrt-absage-100.jpg?width=1920" alt="Die Abfahrt in Beaver Creek ist abgesagt | IMAGO/GEPA pictures" /></a> <br/> <br/>Starker Schneefall in Beaver Creek sorgt für eine Absage des Ski-Alpin-Weltcups am Donnerstag. Die Abfahrt der Männer kann nicht stattfinden.[<a href="https://www.sportschau.de/wintersport/ski-alpin/beaver-creek-weltcup-abfahrt-donnerstag-start-abgesagt-,beaver-creek-abfahrt-donnerstag-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Ski Alpin: Speed-Auftakt mit Fragezeichen für das deutsche Team</title>
+      <link>https://www.sportschau.de/wintersport/ski-alpin/kaltstart-auf-der-birds-of-prey-speed-auftakt-mit-fragezeichen,ski-alpin-beaver-creek-100.html</link>
+      <description>Nach dem abgesagten Super-G in Copper Mountain steigen die Skirennläufer mit Verspätung in die Speed-Rennen der Saison ein. Bundestrainer Christian Schwaiger erwartet eine schwere Aufgabe.</description>
+      <pubDate>Wed, 02 Dec 2026 15:30:46 +0100</pubDate>
+      <guid>6ab86ddc-71d3-4076-ac80-223fb7aa85ed</guid>
+      <dc:date>2026-12-02T14:30:46Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/ski-alpin/kaltstart-auf-der-birds-of-prey-speed-auftakt-mit-fragezeichen,ski-alpin-beaver-creek-100.html"><img src="https://images.sportschau.de/image/2bddd4ab-bfbe-4c72-9ab9-8c254d7a95c7/AAABojaYM3s/AAABnSSvrFg/16x9-big/beaver-creek-wc-100.jpg?width=1920" alt="Simon Jocher während des Trainings | IMAGO / GEPA pictures" /></a> <br/> <br/>Nach dem abgesagten Super-G in Copper Mountain steigen die Skirennläufer mit Verspätung in die Speed-Rennen der Saison ein. Bundestrainer Christian Schwaiger erwartet eine schwere Aufgabe.[<a href="https://www.sportschau.de/wintersport/ski-alpin/kaltstart-auf-der-birds-of-prey-speed-auftakt-mit-fragezeichen,ski-alpin-beaver-creek-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Neuer Shootingstar am DSV-Himmel? Das ist Jana Fritz</title>
+      <link>https://www.sportschau.de/wintersport/ski-alpin/jana-fritz-neuer-shootingstar-am-dsv-himmel,jana-fritz-portraet-100.html</link>
+      <description>Jana Fritz fährt beim Riesenslalom in Killington überraschend in die Top 10. Wird sie die neue DSV-Hoffnung im Riesenslalom?</description>
+      <pubDate>Mon, 30 Nov 2026 15:03:27 +0100</pubDate>
+      <guid>251ad310-5e14-46f6-ab89-dbf83db8add0</guid>
+      <dc:date>2026-11-30T14:03:27Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/ski-alpin/jana-fritz-neuer-shootingstar-am-dsv-himmel,jana-fritz-portraet-100.html"><img src="https://images.sportschau.de/image/18177165-6d9a-4dba-90b9-08ea224234db/AAABoiyViNU/AAABnSSvrFg/16x9-big/jana-fritz-jubel-102.jpg?width=1920" alt="Jana Fritz freut sich  | picture alliance/dpa/AP | Marco Trovati" /></a> <br/> <br/>Jana Fritz fährt beim Riesenslalom in Killington überraschend in die Top 10. Wird sie die neue DSV-Hoffnung im Riesenslalom?[<a href="https://www.sportschau.de/wintersport/ski-alpin/jana-fritz-neuer-shootingstar-am-dsv-himmel,jana-fritz-portraet-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Anton Grammel rast erstmals aufs Podest</title>
+      <link>https://www.sportschau.de/regional/br/br-riesenslalom-sensation-grammel-rast-erstmals-aufs-podest-102.html</link>
+      <description>Anton Grammel sorgt beim Riesenslalom in Copper Mountain für eine Überraschung: Der 28-Jährige wird Dritter und feiert das beste Weltcup-Ergebnis seiner Karriere. Auch Alexander Schmid überzeugt.</description>
+      <pubDate>Sun, 29 Nov 2026 23:05:51 +0100</pubDate>
+      <guid>sportschau_fm-story-br24-VbyMTkE</guid>
+      <dc:date>2026-11-29T22:05:51Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/regional/br/br-riesenslalom-sensation-grammel-rast-erstmals-aufs-podest-102.html"><img src="https://images.sportschau.de/image/ba478795-eb70-49fd-b161-9d432e4bad1f/AAABoilZCpY/AAABnSSvrFg/16x9-big/br-anton-grammel-106.jpg?width=1920" alt="Anton Grammel | dpa-Bildfunk/Robert F. Bukaty" /></a> <br/> <br/>Anton Grammel sorgt beim Riesenslalom in Copper Mountain für eine Überraschung: Der 28-Jährige wird Dritter und feiert das beste Weltcup-Ergebnis seiner Karriere. Auch Alexander Schmid überzeugt.[<a href="https://www.sportschau.de/regional/br/br-riesenslalom-sensation-grammel-rast-erstmals-aufs-podest-102.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Aicher furios, Shiffrin enttäuscht erneut</title>
+      <link>https://www.sportschau.de/regional/br/br-slalom-killington-aicher-furios-shiffrin-enttaeuscht-erneut-104.html</link>
+      <description>Mikaela Shiffrin muss beim Slalom in Killington erneut anderen den Vortritt lassen. Emma Aicher überzeugt mit einer Aufholjagd im zweiten Lauf, während Lena Dürr weit zurückfällt.</description>
+      <pubDate>Sun, 29 Nov 2026 21:21:54 +0100</pubDate>
+      <guid>sportschau_fm-story-br24-VbzGUOy</guid>
+      <dc:date>2026-11-29T20:21:54Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/regional/br/br-slalom-killington-aicher-furios-shiffrin-enttaeuscht-erneut-104.html"><img src="https://images.sportschau.de/image/a1217844-30a2-46e2-9d1b-fb1f6d674bdf/AAABoij8cI0/AAABnSSvrFg/16x9-big/br-emma-aicher-in-killington-100.jpg?width=1920" alt="Emma Aicher in Killington | dpa-Bildfunk/Marco Trovati" /></a> <br/> <br/>Mikaela Shiffrin muss beim Slalom in Killington erneut anderen den Vortritt lassen. Emma Aicher überzeugt mit einer Aufholjagd im zweiten Lauf, während Lena Dürr weit zurückfällt.[<a href="https://www.sportschau.de/regional/br/br-slalom-killington-aicher-furios-shiffrin-enttaeuscht-erneut-104.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>"No-Name" Jana Fritz sorgt bei Alice Robinsons Sieg für Furore</title>
+      <link>https://www.sportschau.de/regional/br/br-no-name-jana-fritz-sorgt-bei-alice-robinsons-sieg-fuer-furore-102.html</link>
+      <description>Riesenüberraschung beim Weltcup-Riesenslalom in Killington/USA: Die bisher kaum in Erscheinung getretene Jana Fritz belegt einen starken sechsten Platz und lässt beim Sieg von Alice Robinson nicht nur Emma Aicher und Lena Dürr hinter sich.</description>
+      <pubDate>Sat, 28 Nov 2026 19:42:29 +0100</pubDate>
+      <guid>sportschau_fm-story-br24-VcGaJvf</guid>
+      <dc:date>2026-11-28T18:42:29Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/regional/br/br-no-name-jana-fritz-sorgt-bei-alice-robinsons-sieg-fuer-furore-102.html"><img src="https://images.sportschau.de/image/a912367a-2247-4734-9010-b233f71cf6d0/AAABoiOmeYg/AAABnSSvrFg/16x9-big/br-alice-robinson-100.jpg?width=1920" alt="Alice Robinson (Archivbild) | picture-alliance/dpa" /></a> <br/> <br/>Riesenüberraschung beim Weltcup-Riesenslalom in Killington/USA: Die bisher kaum in Erscheinung getretene Jana Fritz belegt einen starken sechsten Platz und lässt beim Sieg von Alice Robinson nicht nur Emma Aicher und Lena Dürr hinter sich.[<a href="https://www.sportschau.de/regional/br/br-no-name-jana-fritz-sorgt-bei-alice-robinsons-sieg-fuer-furore-102.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Dem Tod entkommen - Cyprien Sarrazin vor emotionalem Comeback</title>
+      <link>https://www.sportschau.de/wintersport/ski-alpin/cyprien-sarrazin-,cyprien-sarrazin-vor-comeback-100.html</link>
+      <description>Die erwartete Rückkehr von Cyprien Sarrazin elektrisiert den Ski-Weltcup. Einst Doppelsieger in Kitzbühel, dann fast gestorben - die Comeback-Story des Franzosen ähnelt einem Wunder.</description>
+      <pubDate>Fri, 27 Nov 2026 11:07:14 +0100</pubDate>
+      <guid>a29fc7b2-75e7-4758-908c-0a9c9b241d3f</guid>
+      <dc:date>2026-11-27T10:07:14Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/ski-alpin/cyprien-sarrazin-,cyprien-sarrazin-vor-comeback-100.html"><img src="https://images.sportschau.de/image/3d65169e-eb53-43c9-9bc3-8de9e4c9810d/AAABohxcS4s/AAABnSSvrFg/16x9-big/cyprien-sarrazin-portrait-100.jpg?width=1920" alt="Der Franzose Cyprien Sarrazin steht vor seinem emotionalem Weltcup-Comeback | imago" /></a> <br/> <br/>Die erwartete Rückkehr von Cyprien Sarrazin elektrisiert den Ski-Weltcup. Einst Doppelsieger in Kitzbühel, dann fast gestorben - die Comeback-Story des Franzosen ähnelt einem Wunder.[<a href="https://www.sportschau.de/wintersport/ski-alpin/cyprien-sarrazin-,cyprien-sarrazin-vor-comeback-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Federica Brignone - die Tigerin sagt Arrivederci</title>
+      <link>https://www.sportschau.de/wintersport/ski-alpin/die-grosse-karriere-der-federica-brignone,federica-brignone-162.html</link>
+      <description>Tigerin auf der Piste, Teamplayerin daneben: Federica Brignone prägte den Skisport mit ihrem Fahrstil, ihrer Persönlichkeit und ihrem Kampfgeist.</description>
+      <pubDate>Thu, 26 Nov 2026 18:29:22 +0100</pubDate>
+      <guid>03e01983-35f8-4303-a23e-84aa07fe19c1</guid>
+      <dc:date>2026-11-26T17:29:22Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/ski-alpin/die-grosse-karriere-der-federica-brignone,federica-brignone-162.html"><img src="https://images.sportschau.de/image/6dbaf0f2-f1c4-4373-872f-a71ae740ac28/AAABohgkm3c/AAABnSSvrFg/16x9-big/federica-brignone-tiger-auf-helm-100.jpg?width=1920" alt="Federica Brignone mit Tiger auf dem Helm | picture alliance / ASSOCIATED PRESS | Marco Trovati" /></a> <br/> <br/>Tigerin auf der Piste, Teamplayerin daneben: Federica Brignone prägte den Skisport mit ihrem Fahrstil, ihrer Persönlichkeit und ihrem Kampfgeist.[<a href="https://www.sportschau.de/wintersport/ski-alpin/die-grosse-karriere-der-federica-brignone,federica-brignone-162.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Ski-Star Brignone beendet wegen anhaltender Schmerzen Karriere</title>
+      <link>https://www.sportschau.de/wintersport/ski-alpin/ski-star-brignone-beendet-karriere,brignone-karriereende-100.html</link>
+      <description>Die zweimalige Ski-Olympiasiegerin Federica Brignone hat ihr Karriereende erklärt. Die Schmerzen im Knie seien schlicht zu groß.</description>
+      <pubDate>Wed, 25 Nov 2026 17:37:39 +0100</pubDate>
+      <guid>6748349d-3180-4516-ac8e-3aa2d0ca4ffe</guid>
+      <dc:date>2026-11-25T16:37:39Z</dc:date>
+      <content:encoded><![CDATA[<p> <a href="https://www.sportschau.de/wintersport/ski-alpin/ski-star-brignone-beendet-karriere,brignone-karriereende-100.html"><img src="https://images.sportschau.de/image/4dc57814-3d2b-42ca-9e9b-61f68a39e65e/AAABohN1H5I/AAABnSSvrFg/16x9-big/federica-brignone-158.jpg?width=1920" alt="Federica Brignone | IMAGO/LaPresse" /></a> <br/> <br/>Die zweimalige Ski-Olympiasiegerin Federica Brignone hat ihr Karriereende erklärt. Die Schmerzen im Knie seien schlicht zu groß.[<a href="https://www.sportschau.de/wintersport/ski-alpin/ski-star-brignone-beendet-karriere,brignone-karriereende-100.html">mehr</a>]</p>]]></content:encoded>
+    </item>
+  </channel>
+</rss>

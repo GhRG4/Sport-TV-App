@@ -1,0 +1,78 @@
+[
+ {
+  "name": "ss-wintersport",
+  "url": "https://www.sportschau.de/wintersport",
+  "status": 200,
+  "bytes": 1063956,
+  "type": "text/html;charset=UTF-8",
+  "rss_items": 0
+ },
+ {
+  "name": "ss-biathlon",
+  "url": "https://www.sportschau.de/wintersport/biathlon",
+  "status": 200,
+  "bytes": 1172561,
+  "type": "text/html;charset=UTF-8",
+  "rss_items": 0
+ },
+ {
+  "name": "ss-alpin",
+  "url": "https://www.sportschau.de/wintersport/ski-alpin",
+  "status": 200,
+  "bytes": 764830,
+  "type": "text/html;charset=UTF-8",
+  "rss_items": 0
+ },
+ {
+  "name": "ss-rss-wintersport",
+  "url": "https://www.sportschau.de/wintersport/index~rss2.xml",
+  "status": 200,
+  "bytes": 63578,
+  "type": "application/xml;charset=UTF-8",
+  "rss_items": 46
+ },
+ {
+  "name": "ss-rss-biathlon",
+  "url": "https://www.sportschau.de/wintersport/biathlon/index~rss2.xml",
+  "status": 200,
+  "bytes": 76383,
+  "type": "application/xml;charset=UTF-8",
+  "rss_items": 55
+ },
+ {
+  "name": "ss-rss-alpin",
+  "url": "https://www.sportschau.de/wintersport/ski-alpin/index~rss2.xml",
+  "status": 200,
+  "bytes": 38048,
+  "type": "application/xml;charset=UTF-8",
+  "rss_items": 29
+ },
+ {
+  "name": "ss-rss-start",
+  "url": "https://www.sportschau.de/index~rss2.xml",
+  "status": 200,
+  "bytes": 55538,
+  "type": "application/xml;charset=UTF-8",
+  "rss_items": 41
+ },
+ {
+  "name": "sport1-biathlon",
+  "url": "https://www.sport1.de/news/wintersport/biathlon",
+  "status": 404,
+  "error": "HTTP Error 404: Not Found"
+ },
+ {
+  "name": "sport1-alpin",
+  "url": "https://www.sport1.de/news/wintersport/ski-alpin",
+  "status": 404,
+  "error": "HTTP Error 404: Not Found"
+ },
+ {
+  "name": "zdfheute-winter",
+  "url": "https://www.zdfheute.de/sport/wintersport",
+  "status": 200,
+  "bytes": 553257,
+  "type": "text/html; charset=utf-8",
+  "rss_items": 0
+ }
+]
