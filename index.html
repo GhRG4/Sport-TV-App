@@ -26,7 +26,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .bar h1{font-size:19px;margin:0;font-weight:700}
 .sub{font-size:12px;color:var(--mut)}
 .icb{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-size:20px;color:var(--mut)}
-.seg{display:grid;grid-template-columns:repeat(4,1fr);background:var(--line);border-radius:10px;padding:2px;margin:6px 0}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--line);border-radius:10px;padding:2px;margin:6px 0}
 .seg button{padding:7px 0;border-radius:8px;font-weight:600;color:var(--mut);font-size:13.5px}
 .seg button.on{background:var(--card);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.15)}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}
@@ -127,6 +127,37 @@ tr.tap td{cursor:pointer}
 .cup .info{font-size:12px;color:var(--mut);margin:6px 2px 8px}
 .yb{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--mut)}
 .yb.yellow{background:#f2b01e}.yb.red{background:#d32f2f}.yb.green{background:#2e9e5b}.yb.blue{background:#1a73e8}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:28;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.scrim.open{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(84vw,320px);z-index:29;background:var(--bg);box-shadow:4px 0 24px rgba(0,0,0,.35);transform:translateX(-104%);transition:transform .25s ease;visibility:hidden;display:flex;flex-direction:column;padding-top:var(--safe-t)}
+.drawer.open{transform:none;visibility:visible}
+.drawer .dh{padding:18px 18px 10px;border-bottom:1px solid var(--line)}
+.drawer .dh b{font-size:19px}
+.drawer .dh span{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+.drawer button.it{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:15px 18px;border-bottom:1px solid var(--line);font-size:16px}
+.drawer button.it small{display:block;color:var(--mut);font-size:12px}
+.drawer .ic{width:26px;text-align:center;font-size:20px;color:var(--acc)}
+.full.calpg{z-index:15}
+.cup .legend{display:flex;gap:14px;flex-wrap:wrap;margin:4px 2px 0;font-size:12px;color:var(--mut)}
+.card{background:var(--card);border-radius:14px;margin:8px 12px;border-left:5px solid var(--alp);box-shadow:0 1px 2px rgba(0,0,0,.08);overflow:hidden}
+.card.bia{border-left-color:var(--bia)}
+.card.off .cm b{text-decoration:line-through;color:var(--mut)}
+.ctop{display:flex;align-items:stretch}
+.cbtn{flex:1;min-width:0;display:flex;align-items:center;text-align:left;padding:12px 4px 12px 14px}
+.cm{flex:1;min-width:0}
+.cm b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm span{display:block;font-size:13px;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ct{flex:none;text-align:right;padding:2px 4px 2px 12px;margin-left:8px;border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:5px;min-width:70px}
+.ct i{font-style:normal;font-weight:700;font-size:19px;font-variant-numeric:tabular-nums}
+.ct i.sm{font-size:14px}
+.bellb{flex:none;width:52px;display:grid;place-items:center;color:var(--mut);position:relative}
+.bellb.on{color:var(--acc)}
+.bellb.auto::after{content:'';position:absolute;top:14px;right:13px;width:9px;height:9px;border-radius:50%;background:#f2b01e;border:2px solid var(--card);box-sizing:content-box}
+.cft{border-top:1px solid var(--line);margin:0 14px;padding:8px 0 10px;font-size:13px;color:var(--mut);display:flex;gap:8px;align-items:center}
+.cft svg{flex:none}
+.lnkrow{display:block;padding:11px 12px;margin:0 0 6px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);text-decoration:none;font-size:14px}
+.lnkrow small{display:block;color:var(--mut);font-size:12px;margin-bottom:2px}
+.rl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 @keyframes pulse{50%{opacity:.5}}.badge.live{animation:pulse 1.6s infinite}
 </style>
 </head>
@@ -242,22 +273,30 @@ function Badge({r,now}){
   if(r.results&&r.results.length)return html`<span class="badge ok">Ergebnis</span>`;
   return null;
 }
-function Row({r,now,fav,onFav,onOpen}){
+const svgp={width:16,height:16,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'};
+const BellIcon=({on})=>html`<svg width="22" height="22" viewBox="0 0 24 24" fill=${on?'currentColor':'none'} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>`;
+const TvIcon=()=>html`<svg ...${svgp}><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 3l4 4 4-4"/></svg>`;
+const tvText=l=>(l&&l.length)?l.map(e=>e.ch+' live'+(e.t?' ca. '+e.t+' Uhr':'')).join('  ·  '):'Noch keine Übertragung bekannt';
+function Row({r,now,bell,onBell,onOpen,tv}){
   const isEv=r.kind==='event';
-  const t=isEv?html`<span>${dfShort.format(r.start)}<small>–${dfShort.format(r.end)}</small></span>`:html`<span>${tf.format(r.start)}</span>`;
   const gen=r.gender?GEN_DE[r.gender]:'';
-  const win=r.results&&r.results[0]?'1. '+r.results[0].name+' ('+r.results[0].nation+')':null;
-  const sub=isEv?'Rennzeiten folgen':(win||[SPORT_DE[r.sport],r.place].filter(Boolean).join(' · '));
+  const past=isPast(r,now);
+  const win=r.results&&r.results[0]?'Sieg: '+r.results[0].name+' ('+r.results[0].nation+')':null;
   const main=isEv?r.title:(r.title+(gen?' · '+gen:''));
-  return html`<div class=${'row '+(r.sport==='biathlon'?'bia ':'')+(r.status==='cancelled'?'off':'')}>
-    <button class="rowbtn" onClick=${()=>onOpen(r)}>
-      <div class="t">${t}</div>
-      <div class="m"><b>${main}</b><span>${win?[r.place,sub].join(' · '):sub}</span></div>
-    </button>
-    <div class="r"><${Badge} r=${r} now=${now}/>
-      ${!isEv&&html`<button class=${'star'+(fav?' on':'')} aria-label="Favorit" onClick=${()=>onFav(r.id)}>${fav?'★':'☆'}</button>`}
-      ${isEv&&html`<span style=${st("width:6px")}></span>`}
+  const sub=isEv?'Rennzeiten folgen':[SPORT_DE[r.sport],(r.place||'')+(r.country?' ('+r.country+')':'')].filter(Boolean).join(' · ');
+  const time=isEv?html`<i class="sm">${dfShort.format(r.start)}–${dfShort.format(r.end)}</i>`:html`<i>${tf.format(r.start)}</i>`;
+  let foot=null;
+  if(!isEv&&win)foot=html`<${Frag}><span>🏁</span><span>${win}</span><//>`;
+  else if(!isEv&&!past&&r.status!=='cancelled'&&r.status!=='removed')foot=html`<${Frag}><${TvIcon}/><span>${tvText(tv)}</span><//>`;
+  return html`<div class=${'card'+(r.sport==='biathlon'?' bia':'')+(r.status==='cancelled'?' off':'')}>
+    <div class="ctop">
+      <button class="cbtn" onClick=${()=>onOpen(r)}>
+        <div class="cm"><b>${main}</b><span>${sub}</span></div>
+        <div class="ct">${time}<${Badge} r=${r} now=${now}/></div>
+      </button>
+      ${!isEv?html`<button class=${'bellb'+(bell?' on':'')+(bell==='auto'?' auto':'')} aria-label="Erinnerung" onClick=${()=>onBell(r)}><${BellIcon} on=${!!bell}/></button>`:html`<span style=${st("width:10px")}></span>`}
     </div>
+    ${foot&&html`<div class="cft">${foot}</div>`}
   </div>`;
 }
 function Sheet({title,onClose,children,sub,top}){
@@ -266,7 +305,8 @@ function Sheet({title,onClose,children,sub,top}){
     <button class="icb" onClick=${onClose} aria-label="Schließen">✕</button></div>
     <div class="bd">${children}</div></div><//>`;
 }
-function Detail({r,now,fav,onFav,onClose,onFull,cfg,sched,onProfile}){
+const REP_L={report:'Bericht',summary:'Zusammenfassung (Video)',relive:'Re-Live (Video)',voices:'Stimmen (Video)'};
+function Detail({r,now,bell,onBell,ruleOn,onRule,tv,reports,onClose,onFull,cfg,sched,onProfile}){
   const gen=r.gender?GEN_DE[r.gender]:'';
   const isEv=r.kind==='event';
   const rows=r.results||[];
@@ -277,14 +317,15 @@ function Detail({r,now,fav,onFav,onClose,onFull,cfg,sched,onProfile}){
       ${!isEv&&html`<${Frag}><dt>Start</dt><dd><b>${tf.format(r.start)} Uhr</b> (deine Zeit)</dd><//>`}
       ${runTimes(r).length>0&&html`<${Frag}><dt>Läufe</dt><dd>${runTimes(r).map(x=>'Lauf '+x.n+' '+tf.format(x.t)).join(' · ')}</dd><//>`}
       ${r.venue&&html`<${Frag}><dt>Ort</dt><dd>${r.venue}</dd><//>`}
-      ${fav&&!isEv&&!isPast(r,now)&&r.status!=='cancelled'&&html`<${Frag}><dt>Erinnerung</dt><dd>${!cfg.on?'Aus (Einstellungen)':sched[r.id]?cfg.min+' Min. vorher ✓ geplant':(r.start-now>3*864e5?'Wird geplant, sobald weniger als 3 Tage bis zum Start sind (App dann kurz öffnen)':'Wird geplant …')}</dd><//>`}
+      ${bell&&!isEv&&!isPast(r,now)&&r.status!=='cancelled'&&html`<${Frag}><dt>Erinnerung</dt><dd>${!cfg.on?'Aus (Einstellungen)':sched[r.id]?cfg.min+' Min. vorher ✓ geplant':(r.start-now>3*864e5?'Wird geplant, sobald weniger als 3 Tage bis zum Start sind (App dann kurz öffnen)':'Wird geplant …')}</dd><//>`}
       ${!isEv&&r.kind==='race'&&!r.hasFull&&r.start>now&&r.status==='scheduled'&&html`<${Frag}><dt>Startliste</dt><dd>noch keine Startliste</dd><//>`}
-      ${r.tv&&html`<${Frag}><dt>TV</dt><dd>${typeof r.tv==='string'?r.tv:JSON.stringify(r.tv)}</dd><//>`}
+      ${!isEv&&r.kind==='race'&&!isPast(r,now)&&r.status!=='cancelled'&&html`<${Frag}><dt>Übertragung</dt><dd>${tv&&tv.length?tv.map(e=>html`<div key=${e.ch} class="rl"><b>${e.ch}</b><span>live${e.t?' · ca. '+e.t+' Uhr':''}</span><a href=${e.u} target="_blank" rel="noopener" style=${st("color:var(--acc);font-weight:600")}>Livestream ›</a></div>`):'Noch keine Übertragung bekannt'}</dd><//>`}
       ${r.note&&!/cancel|postpone|reschedul|moved/i.test(r.note)&&html`<${Frag}><dt>Hinweis</dt><dd>${r.note}</dd><//>`}
       ${isEv&&html`<${Frag}><dt>Hinweis</dt><dd>Die Rennzeiten werden veröffentlicht, sobald die Station näher rückt.</dd><//>`}
     </dl>
     ${!isEv&&html`<div class="btns">
-      <button class=${'btn'+(fav?'':' pri')} onClick=${()=>onFav(r.id)}>${fav?'★ Favorit entfernen':'☆ Als Favorit'}</button>
+      <button class=${'btn'+(bell?' pri':'')} onClick=${()=>onBell(r)}>${bell?'🔔 Erinnerung an'+(bell==='auto'?' (automatisch)':''):'🔕 Erinnerung aus'}</button>
+      <button class="btn" onClick=${()=>onRule(r)}>${ruleOn?'Regel entfernen: ':'Immer erinnern: '}${(r.discipline||r.title)+(gen?' '+gen:'')}</button>
       ${r.hasFull&&html`<button class="btn" onClick=${onFull}>${r.listType==='start'?'Startliste':'Komplettes Ergebnis'}</button>`}
     </div>`}
     ${rows.length>0&&html`<${Frag}><h3>Ergebnis (Top 10 + deutsche Starter)</h3>
@@ -294,6 +335,8 @@ function Detail({r,now,fav,onFav,onClose,onFull,cfg,sched,onProfile}){
         <td class="n">${x.diff||x.time||''}</td></tr>`)}
       </tbody></table>
       <div class="sub" style=${st("margin-top:6px")}>Platz 1 mit Gesamtzeit${rows[0]?': '+rows[0].time:''}, danach Rückstand.</div><//>`}
+    ${reports&&['report','summary','relive','voices'].some(k=>reports[k])&&html`<${Frag}><h3>Berichte (Sportschau)</h3>
+      ${['report','summary','relive','voices'].filter(k=>reports[k]).map(k=>html`<a key=${k} class="lnkrow" href=${reports[k].u} target="_blank" rel="noopener"><small>${REP_L[k]}</small>${reports[k].t} ›</a>`)}<//>`}
   <//>`;
 }
 function FullResults({r,onClose,onTeam,onProfile}){
@@ -330,7 +373,7 @@ function FullResults({r,onClose,onTeam,onProfile}){
     </div></div>`;
 }
 const MONTHS=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
-function Calendar({items,now,favs,onFav,onOpen}){
+function Calendar({items,now,bellOf,onBell,onOpen,tvMap}){
   const [ym,setYm]=useState(()=>({y:now.getFullYear(),m:now.getMonth()}));
   const [sel,setSel]=useState(()=>dayKey(now));
   const first=new Date(ym.y,ym.m,1);
@@ -357,7 +400,7 @@ function Calendar({items,now,favs,onFav,onOpen}){
     <div class="legend"><span><i style=${st("background:var(--alp)")}></i>Ski alpin</span><span><i style=${st("background:var(--bia)")}></i>Biathlon</span></div>
     <div class="dayh">${dayLabel(sdate)+' · '+dfShort.format(sdate)}</div>
     ${list.length===0&&html`<div class="empty" style=${st("padding:18px")}>Keine Termine an diesem Tag.</div>`}
-    ${list.map(r=>html`<${Row} key=${r.id} r=${r} now=${now} fav=${favs.includes(r.id)} onFav=${onFav} onOpen=${onOpen}/>`)}
+    ${list.map(r=>html`<${Row} key=${r.id} r=${r} now=${now} bell=${bellOf(r)} onBell=${onBell} onOpen=${onOpen} tv=${tvMap[r.id]}/>`)}
   </div>`;
 }
 
@@ -390,9 +433,26 @@ function HelpSheet({reason,token,exp,onSave,onClear,onClose}){
     <p class="sub">Ohne Token funktioniert die App weiter. Die Daten werden dann automatisch alle 3 Stunden aktualisiert.</p>
   <//>`;
 }
-function SettingsSheet({token,exp,onSave,onClear,cfg,setCfg,topic,onTest,onNewTopic,stamps,onHelp,onClose,sched,favCount,say}){
+function RulesSec({rules,setRules,discOpts}){
+  const [n,setN]=useState({sport:'alpine',gender:'',disc:''});
+  const label=q=>SPORT_DE[q.sport]+' · '+(q.gender?GEN_DE[q.gender]:'alle')+' · '+(q.disc||'alle Disziplinen');
+  const add=()=>{if(rules.some(q=>q.sport===n.sport&&(q.gender||'')===n.gender&&(q.disc||'')===n.disc))return;setRules([...rules,{...n}])};
+  const chip=(t,on,fn)=>html`<button key=${t} class=${'chip'+(on?' on':'')} onClick=${fn}>${t}</button>`;
+  return html`<div class="sec"><h3>Automatische Erinnerungen</h3>
+    <p>Rennen, die zu einer Regel passen, bekommen automatisch die Glocke, auch kommende, die erst später erscheinen. Eine einzelne Glocke kannst du jederzeit aus- oder einschalten.</p>
+    ${rules.length===0&&html`<p>Noch keine Regel.</p>`}
+    ${rules.map((q,i)=>html`<div key=${i} class="rl" style=${st("justify-content:space-between;padding:6px 0")}><span>${label(q)}</span><button class="btn" onClick=${()=>setRules(rules.filter((_,j)=>j!==i))}>Entfernen</button></div>`)}
+    <h3 style=${st("margin-top:12px")}>Regel hinzufügen</h3>
+    <div class="chips" style=${st("padding:0 0 6px;flex-wrap:wrap;overflow:visible")}>${['alpine','biathlon'].map(k=>chip(SPORT_DE[k],n.sport===k,()=>setN({sport:k,gender:n.gender,disc:''})))}</div>
+    <div class="chips" style=${st("padding:0 0 6px;flex-wrap:wrap;overflow:visible")}>${chip('Alle',n.gender==='',()=>setN({...n,gender:''}))}${['W','M'].map(g=>chip(GEN_DE[g],n.gender===g,()=>setN({...n,gender:g})))}</div>
+    <div class="chips" style=${st("padding:0 0 6px;flex-wrap:wrap;overflow:visible")}>${chip('Alle Disziplinen',n.disc==='',()=>setN({...n,disc:''}))}${(discOpts[n.sport]||[]).map(d=>chip(d,n.disc===d,()=>setN({...n,disc:d})))}</div>
+    <div class="btns"><button class="btn pri" onClick=${add}>Regel hinzufügen</button></div>
+  </div>`;
+}
+function SettingsSheet({token,exp,onSave,onClear,cfg,setCfg,topic,onTest,onNewTopic,stamps,onHelp,onClose,sched,favCount,say,rules,setRules,discOpts}){
   const copy=async()=>{try{await navigator.clipboard.writeText(topic);say('Thema kopiert')}catch(e){say('Kopieren nicht möglich')}};
   return html`<${Sheet} title="Einstellungen" onClose=${onClose}>
+    <${RulesSec} rules=${rules} setRules=${setRules} discOpts=${discOpts}/>
     <div class="sec"><h3>Erinnerungen</h3>
       <div class="chips" style=${st("padding:0 0 6px;flex-wrap:wrap;overflow:visible")}>
         <button class=${'chip'+(cfg.on?' on':'')} onClick=${()=>setCfg({...cfg,on:!cfg.on})}>${cfg.on?'An':'Aus'}</button>
@@ -402,7 +462,7 @@ function SettingsSheet({token,exp,onSave,onClear,cfg,setCfg,topic,onTest,onNewTo
       <ol><li>ntfy aus dem Play Store installieren.</li><li>In ntfy auf „+“ tippen, den Standard-Server <code>ntfy.sh</code> lassen und dieses Thema eintragen:</li></ol>
       <p><code>${topic}</code></p>
       <div class="btns"><button class="btn" onClick=${copy}>Thema kopieren</button><button class="btn" onClick=${onTest}>Testnachricht senden</button></div>
-      <p>${Object.keys(sched).length} Erinnerung(en) geplant, ${favCount} Favorit(en). Geplant wird höchstens 3 Tage im Voraus, öffne die App dazu ab und zu kurz. Das Thema ist wie ein Passwort: wer es kennt, kann dir Nachrichten schicken.</p>
+      <p>${Object.keys(sched).length} Erinnerung(en) geplant, ${favCount} Rennen mit Glocke. Geplant wird höchstens 3 Tage im Voraus, öffne die App dazu ab und zu kurz. Das Thema ist wie ein Passwort: wer es kennt, kann dir Nachrichten schicken.</p>
       <button class="sub" style=${st("text-decoration:underline")} onClick=${onNewTopic}>Neues Thema erzeugen</button>
     </div>
     <div class="sec"><h3>Aktualisieren aus der App</h3>
@@ -454,6 +514,20 @@ function Standings({onProfile,onScale}){
   const rows=cup?cup.rows.filter(r=>!sel.ger||r.nation==='GER'):[];
   const gl={W:'Damen',M:'Herren',X:'Mixed'};
   const chip=(label,on,fn,k)=>html`<button key=${k||label} class=${'chip'+(on?' on':'')} onClick=${fn}>${label}</button>`;
+  let sets=[],defKey='normal';
+  if(cup){
+    if(sel.sport==='alpine'){if(cup.scale&&cup.scale.length)sets=[{key:'normal',label:'Weltcup',scale:cup.scale}]}
+    else if(ck!=='NC'){
+      const nm=[cups.SP,cups.PU,cups.IN].find(c=>c&&c.scale&&c.scale.length);
+      const rl=cups.RL&&cups.RL.scale&&cups.RL.scale.length?cups.RL.scale:null;
+      if(nm)sets.push({key:'normal',label:'Einzelrennen',scale:nm.scale,note:ck==='MS'&&!(cup.scale&&cup.scale.length)?'Für den Massenstart liegt noch kein Rennen vor, diese Liste ist noch nicht bestätigt.':''});
+      if(rl)sets.push({key:'relay',label:'Staffel',scale:rl});
+      if(ck==='RL'&&rl)defKey='relay';
+    }
+  }
+  const shown=sets.find(x=>x.key===defKey)||sets[0];
+  const present=new Set(rows.map(r=>r.bib).filter(Boolean));
+  const legend=[['yellow','Gesamtweltcup-Führende'],['red','Disziplin-Führende']].filter(x=>present.has(x[0]));
   const asOf=cup&&cup.asOf?new Date(cup.asOf).toLocaleDateString('de-DE',{day:'numeric',month:'numeric'}):null;
   return html`<div class="cup">
     <div class="chips" style=${st("padding:4px 0")}>
@@ -470,8 +544,7 @@ function Standings({onProfile,onScale}){
     ${!data&&!err&&html`<div class="empty">Lade …</div>`}
     ${data&&!cup&&html`<div class="empty">Noch keine Wertung vorhanden.</div>`}
     ${cup&&html`<${Frag}>
-      <div class="info">${cup.total?'Stand nach '+(cup.done||0)+' von '+cup.total+' Rennen':'Wertung der Saison'}${asOf?' · '+asOf:''}${sel.sport==='biathlon'?' · Punkt: Trikot der Führenden':''}</div>
-      ${cup.scale&&cup.scale.length>0&&html`<div class="info small" style=${st("margin-top:-4px")}>Punkte pro Platz: ${cup.scale.slice(0,5).map(x=>x[0]+'. '+x[1]).join(' · ')} · <button class="lnk" style=${st("font-weight:600;color:var(--acc)")} onClick=${()=>onScale({title:'Punkte pro Platz',sub:cup.name+' · '+(sel.sport==='alpine'?'Ski alpin':'Biathlon'),scale:cup.scale})}>alle Plätze ›</button></div>`}
+      <div class="info">${cup.total?'Stand nach '+(cup.done||0)+' von '+cup.total+' Rennen':'Wertung der Saison'}${asOf?' · '+asOf:''}</div>
       <table><thead><tr><th class="n">Pl.</th><th>Name</th><th class="n">Punkte</th></tr></thead><tbody>
         ${rows.map((r,i)=>html`<tr key=${r.rank+r.name+i} class=${(r.nation==='GER'?'de':'')+(r.pid?' tap':'')} onClick=${r.pid?()=>onProfile(r):undefined}>
           <td class="n">${r.rank}</td>
@@ -479,15 +552,20 @@ function Standings({onProfile,onScale}){
           <td class="n">${r.points==null?'':r.points}</td></tr>`)}
       </tbody></table>
       ${rows.length===0&&html`<div class="empty">Keine deutschen Starter in dieser Wertung.</div>`}
+      ${shown&&html`<div class="info small" style=${st("margin-top:8px")}>Punkte pro Platz${shown.key==='relay'?' (Staffel)':''}: ${shown.scale.slice(0,5).map(x=>x[0]+'. '+x[1]).join(' · ')} · <button class="lnk" style=${st("font-weight:600;color:var(--acc)")} onClick=${()=>onScale({title:'Punkte pro Platz',sub:cup.name+' · '+SPORT_DE[sel.sport],sets,active:shown.key})}>alle Plätze ›</button></div>`}
+      ${legend.length>0&&html`<div class="legend">${legend.map(x=>html`<span key=${x[0]}><span class=${'yb '+x[0]}></span>${x[1]}</span>`)}</div>`}
     <//>`}
   </div>`;
 }
 function ScaleSheet({sc,onClose}){
+  const [act,setAct]=useState(sc.active||sc.sets[0].key);
+  const cur=sc.sets.find(x=>x.key===act)||sc.sets[0];
   return html`<${Sheet} top=${true} title=${sc.title} sub=${sc.sub} onClose=${onClose}>
+    ${sc.sets.length>1&&html`<div class="chips" style=${st("padding:0 0 8px;flex-wrap:wrap;overflow:visible")}>${sc.sets.map(x=>html`<button key=${x.key} class=${'chip'+(act===x.key?' on':'')} onClick=${()=>setAct(x.key)}>${x.label}</button>`)}</div>`}
     <table><thead><tr><th class="n">Platz</th><th class="n">Punkte</th></tr></thead><tbody>
-      ${sc.scale.map(x=>html`<tr key=${x[0]}><td class="n">${x[0]}</td><td class="n">${x[1]}</td></tr>`)}
+      ${cur.scale.map(x=>html`<tr key=${x[0]}><td class="n">${x[0]}</td><td class="n">${x[1]}</td></tr>`)}
     </tbody></table>
-    <div class="sub" style=${st("margin:8px 0")}>Aus den bisherigen Ergebnissen abgeleitet. Plätze ohne Eintrag bringen keine Punkte.</div>
+    <div class="sub" style=${st("margin:8px 0")}>${cur.note?cur.note+' ':''}Aus den bisherigen Ergebnissen abgeleitet. Plätze ohne Eintrag bringen keine Punkte.</div>
   <//>`;
 }
 const BIA_L={'Born in':'Geboren in','Residence':'Wohnort','Club':'Verein','Biath.since':'Biathlon seit','WC debut':'Weltcup-Debüt','WC Starts':'Weltcupstarts','Skis':'Ski','Rifle':'Gewehr','Pers.Sponsor':'Sponsoren'};
@@ -554,6 +632,11 @@ function ProfileSheet({p,onClose}){
     </div>`}
   <//>`;
 }
+function CalendarPage({items,now,bellOf,onBell,onOpen,onClose,tvMap}){
+  return html`<div class="full calpg"><div class="hd"><div><h2>Kalender</h2><div class="sub">Rennen mit bekannter Startzeit</div></div>
+    <button class="icb" onClick=${onClose} aria-label="Schließen">✕</button></div>
+    <div class="bd"><${Calendar} items=${items} now=${now} bellOf=${bellOf} onBell=${onBell} onOpen=${onOpen} tvMap=${tvMap}/></div></div>`;
+}
 function FilterSheet({f,setF,opts,count,onClose}){
   const tog=(key,val)=>setF(p=>{const a=p[key]||[];return {...p,[key]:a.includes(val)?a.filter(x=>x!==val):[...a,val]}});
   const grp=(label,key,list,fmt)=>html`<div class="grp"><h3>${label}</h3><div class="chips" style=${st("flex-wrap:wrap;overflow:visible")}>
@@ -577,10 +660,13 @@ function App(){
   const [tab,setTab]=useState('next');
   const [f,setF]=useState(()=>({...EMPTY_F,...store.get('sp.filter',{})}));
   const [favs,setFavs]=useState(()=>store.get('sp.fav',[]));
+  const [rules,setRules]=useState(()=>store.get('sp.rules',[]));
+  const [off,setOff]=useState(()=>store.get('sp.off',[]));
   const [open,setOpen]=useState(null);
   const [fsheet,setFsheet]=useState(false);
   const [full,setFull]=useState(false);
   const [panel,setPanel]=useState(null);
+  const openRef=useRef(null),fsheetRef=useRef(false),menuRef=useRef(false),panelRef=useRef(null);
   const [team,setTeam]=useState(null);
   const teamRef=useRef(null);
   const [prof,setProf]=useState(null);
@@ -608,10 +694,10 @@ function App(){
     setLoading(true);setErr(null);
     try{
       const get=n=>fetchData(n);
-      const [alpine,biathlon,status]=await Promise.all([get('alpine').catch(e=>({err:e})),get('biathlon').catch(e=>({err:e})),get('status').catch(()=>null)]);
+      const [alpine,biathlon,status,tv,reports]=await Promise.all([get('alpine').catch(e=>({err:e})),get('biathlon').catch(e=>({err:e})),get('status').catch(()=>null),get('tv').catch(()=>null),get('reports').catch(()=>null)]);
       if(alpine.err&&biathlon.err)throw alpine.err;
       const prev=store.get('sp.data',{})||{};
-      const d={alpine:alpine.err?prev.alpine:alpine,biathlon:biathlon.err?prev.biathlon:biathlon,status:status||prev.status,fetched:Date.now()};
+      const d={alpine:alpine.err?prev.alpine:alpine,biathlon:biathlon.err?prev.biathlon:biathlon,status:status||prev.status,tv:tv||prev.tv,reports:reports||prev.reports,fetched:Date.now()};
       store.set('sp.data',d);setRaw(d);lastLoad.current=Date.now();
       if(alpine.err||biathlon.err)setErr('Nicht alle Daten konnten geladen werden.');
       else if(manual)say('Aktualisiert');
@@ -626,38 +712,71 @@ function App(){
   },[load]);
   useEffect(()=>store.set('sp.filter',f),[f]);
   useEffect(()=>store.set('sp.fav',favs),[favs]);
+  useEffect(()=>store.set('sp.rules',rules),[rules]);
+  useEffect(()=>store.set('sp.off',off),[off]);
   useEffect(()=>store.set('sp.remind',cfg),[cfg]);
 
   /* Zurück-Taste schließt Fenster */
   const anyOpen=!!(open||fsheet||menu||panel);
-  useEffect(()=>{if(anyOpen)history.pushState({m:1},'')},[open?open.id:null,fsheet,menu,panel]);
+  openRef.current=open;fsheetRef.current=fsheet;menuRef.current=menu;panelRef.current=panel;
+  useEffect(()=>{if(open)history.pushState({m:1},'')},[!!open]);
+  useEffect(()=>{if(fsheet)history.pushState({m:1},'')},[fsheet]);
+  useEffect(()=>{if(menu)history.pushState({m:1},'')},[menu]);
+  useEffect(()=>{if(panel)history.pushState({m:1},'')},[panel!==null]);
   useEffect(()=>{fullRef.current=full;if(full)history.pushState({m:2},'')},[full]);
   useEffect(()=>{teamRef.current=team;if(team)history.pushState({m:3},'')},[team]);
   useEffect(()=>{profRef.current=prof;if(prof)history.pushState({m:4},'')},[prof]);
   useEffect(()=>{scaleRef.current=scale;if(scale)history.pushState({m:5},'')},[scale]);
-  useEffect(()=>{const p=()=>{if(profRef.current){setProf(null);return}if(scaleRef.current){setScale(null);return}if(teamRef.current){setTeam(null);return}if(fullRef.current){setFull(false);return}const pp=pending.current;pending.current=null;setOpen(null);setFsheet(false);setMenu(false);setPanel(pp||null)};window.addEventListener('popstate',p);return()=>window.removeEventListener('popstate',p)},[]);
+  useEffect(()=>{const p=()=>{
+    if(profRef.current){setProf(null);return}
+    if(scaleRef.current){setScale(null);return}
+    if(teamRef.current){setTeam(null);return}
+    if(fullRef.current){setFull(false);return}
+    if(openRef.current){setOpen(null);return}
+    if(fsheetRef.current){setFsheet(false);return}
+    if(menuRef.current){setMenu(false);const pp=pending.current;pending.current=null;if(pp)setPanel(pp);return}
+    if(panelRef.current){setPanel(null);return}
+  };window.addEventListener('popstate',p);return()=>window.removeEventListener('popstate',p)},[]);
   const touch=useRef(null);
-  const onTS=e=>{const t=e.touches&&e.touches[0];if(!t||anyOpen||(e.target.closest&&e.target.closest('.chips,.sheet,.full,.menu,.back,input'))){touch.current=null;return}touch.current={x:t.clientX,y:t.clientY}};
+  const onTS=e=>{const t=e.touches&&e.touches[0];if(!t||anyOpen||(e.target.closest&&e.target.closest('.chips,.sheet,.full,.drawer,.scrim,.back,input'))){touch.current=null;return}touch.current={x:t.clientX,y:t.clientY}};
   const onTE=e=>{const s0=touch.current;if(!s0)return;touch.current=null;const t=e.changedTouches[0];const dx=t.clientX-s0.x,dy=t.clientY-s0.y;
     if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6)return;
-    const order=['next','past','cal','cup'];const i=order.indexOf(tab);const j=dx<0?i+1:i-1;
+    const order=['next','past','cup'];const i=order.indexOf(tab);const j=dx<0?i+1:i-1;
     if(j>=0&&j<order.length){setTab(order[j]);window.scrollTo(0,0)}};
+  const dT=useRef(null);
+  const dTS=e=>{const t=e.touches&&e.touches[0];dT.current=t?{x:t.clientX,y:t.clientY}:null};
+  const dTE=e=>{const a=dT.current;dT.current=null;if(!a)return;const t=e.changedTouches[0];const dx=t.clientX-a.x,dy=t.clientY-a.y;if(dx<-60&&Math.abs(dx)>Math.abs(dy)*1.5)history.back()};
   const closeAll=()=>{setOpen(null);setFsheet(false);setMenu(false)};
 
   const all=useMemo(()=>raw?normalize(raw.alpine,raw.biathlon):[],[raw]);
   const opts=useMemo(()=>({
     discs:[...new Set(all.filter(r=>r.kind==='race').map(r=>r.discipline).filter(Boolean))].sort(),
     places:[...new Set(all.map(r=>r.place).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de'))}),[all]);
+  const discOpts=useMemo(()=>{const o={alpine:[],biathlon:[]};all.forEach(r=>{if(r.kind==='race'&&r.discipline&&o[r.sport]&&!o[r.sport].includes(r.discipline))o[r.sport].push(r.discipline)});return o},[all]);
+  const tvMap=(raw&&raw.tv&&raw.tv.items)||{};
+  const repMap=(raw&&raw.reports&&raw.reports.items)||{};
+  const ruleHit=r=>r.kind==='race'&&rules.some(q=>(!q.sport||q.sport===r.sport)&&(!q.gender||q.gender===r.gender)&&(!q.disc||q.disc===r.discipline));
+  const bellOf=r=>{if(r.kind!=='race')return false;if(favs.includes(r.id))return 'manual';return ruleHit(r)&&!off.includes(r.id)?'auto':false};
+  const toggleBell=r=>{
+    const on=bellOf(r);
+    if(!on&&!store.get('sp.hint',false)){store.set('sp.hint',true);say('Erinnerung: erst in ☰ → Einstellungen ntfy einrichten')}
+    if(on){if(favs.includes(r.id))setFavs(p=>p.filter(x=>x!==r.id));if(ruleHit(r))setOff(p=>p.includes(r.id)?p:[...p,r.id])}
+    else{setFavs(p=>p.includes(r.id)?p:[...p,r.id]);setOff(p=>p.filter(x=>x!==r.id))}
+  };
+  const sameRule=(q,r)=>q.sport===r.sport&&(q.gender||'')===(r.gender||'')&&(q.disc||'')===(r.discipline||'');
+  const hasRule=r=>rules.some(q=>sameRule(q,r));
+  const toggleRule=r=>setRules(p=>p.some(q=>sameRule(q,r))?p.filter(q=>!sameRule(q,r)):[...p,{sport:r.sport,gender:r.gender||'',disc:r.discipline||''}]);
+  const bellIds=useMemo(()=>all.filter(r=>r.kind==='race'&&bellOf(r)).map(r=>r.id),[all,favs,rules,off]);
   const match=r=>{
     if(f.sports.length&&!f.sports.includes(r.sport))return false;
     if(f.places.length&&!f.places.includes(r.place))return false;
-    if(f.fav&&!favs.includes(r.id))return false;
+    if(f.fav&&!bellOf(r))return false;
     if(r.kind==='event'){return !(f.genders.length||f.discs.length||f.fav)}
     if(f.genders.length&&!f.genders.includes(r.gender))return false;
     if(f.discs.length&&!f.discs.includes(r.discipline))return false;
     return true;
   };
-  const filtered=useMemo(()=>all.filter(match),[all,f,favs]);
+  const filtered=useMemo(()=>all.filter(match),[all,f,favs,rules,off]);
   const list=useMemo(()=>{
     const past=r=>isPast(r,now);
     const l=tab==='next'?filtered.filter(r=>!past(r)):filtered.filter(r=>past(r)&&r.kind==='race'&&r.status!=='cancelled'&&r.status!=='removed').reverse();
@@ -701,9 +820,7 @@ function App(){
     }catch(e){say('Aktualisierung nicht möglich (offline?)')}
     setRefreshing(false);
   };
-  const toggleFav=id=>{
-    if(!favs.includes(id)&&!store.get('sp.hint',false)){store.set('sp.hint',true);say('Erinnerung: erst in ⋮ → Einstellungen ntfy einrichten')}
-    setFavs(p=>p.includes(id)?p.filter(x=>x!==id):[...p,id]);};
+
   const activeCount=f.discs.length+f.places.length+f.genders.length+f.sports.length;
   const chipTog=(key,val)=>setF(p=>{const a=p[key];return {...p,[key]:a.includes(val)?a.filter(x=>x!==val):[...a,val]}});
   const openItem=r=>setOpen(r);
@@ -716,9 +833,9 @@ function App(){
       for(const id of Object.keys(sc)){
         const r=byId.get(id);const e=sc[id];
         if(e.fireAt<now){delete sc[id];continue}
-        if(!cfg.on||!favs.includes(id)||bad(r)||e.start!==r.start.toISOString()||e.min!==cfg.min){await ntfyDelete(topic,e.msg);delete sc[id]}
+        if(!cfg.on||!bellIds.includes(id)||bad(r)||e.start!==r.start.toISOString()||e.min!==cfg.min){await ntfyDelete(topic,e.msg);delete sc[id]}
       }
-      if(cfg.on)for(const id of favs){
+      if(cfg.on)for(const id of bellIds){
         const r=byId.get(id);if(bad(r)||sc[id])continue;
         const fireAt=r.start.getTime()-cfg.min*60000;const delay=Math.round((fireAt-now)/1000);
         if(delay<15||delay>3*86400-900)continue;
@@ -729,14 +846,13 @@ function App(){
       store.set('sp.sched',sc);setSched(sc);
       if(failed)say('Erinnerung konnte nicht geplant werden (offline?)');
     }finally{syncing.current=false}
-  },[all,favs,cfg,topic,say]);
+  },[all,bellIds,cfg,topic,say]);
   useEffect(()=>{const t=setTimeout(sync,1200);return()=>clearTimeout(t)},[sync]);
   const testPush=async()=>{try{await ntfyPublish(topic,{title:'Test Wintersport-App',message:'Erinnerungen funktionieren.'});say('Testnachricht gesendet')}catch(e){say('Senden fehlgeschlagen')}};
   const newTopicNow=async()=>{
     for(const id of Object.keys(sched))await ntfyDelete(topic,sched[id].msg);
     const t=newTopic();store.set('sp.topic',t);store.set('sp.sched',{});setSched({});setTopic(t);say('Neues Thema. In ntfy neu abonnieren.');
-  };
-  const cur=open?(all.find(x=>x.id===open.id)||open):null;
+  };  const cur=open?(all.find(x=>x.id===open.id)||open):null;
 
   return html`<div onTouchStart=${onTS} onTouchEnd=${onTE}>
     <div class="top">
@@ -747,10 +863,9 @@ function App(){
         <button class="icb" aria-label="Filter" style=${st(tab==='cup'?'visibility:hidden':'')} onClick=${()=>setFsheet(true)}>${html`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/></svg>`}${activeCount>0?html`<span class="badge" style=${st("margin-left:2px;background:var(--acc);color:var(--accfg)")}>${activeCount}</span>`:null}</button></div>
       <div class="seg"><button class=${tab==='next'?'on':''} onClick=${()=>setTab('next')}>Termine</button>
         <button class=${tab==='past'?'on':''} onClick=${()=>setTab('past')}>Ergebnisse</button>
-        <button class=${tab==='cal'?'on':''} onClick=${()=>setTab('cal')}>Kalender</button>
         <button class=${tab==='cup'?'on':''} onClick=${()=>setTab('cup')}>Weltcup</button></div>
       <div class="chips" style=${st(tab==='cup'?'display:none':'')}>
-        <button class=${'chip'+(f.fav?' on':'')} onClick=${()=>setF(p=>({...p,fav:!p.fav}))}>★ Favoriten</button>
+        <button class=${'chip'+(f.fav?' on':'')} onClick=${()=>setF(p=>({...p,fav:!p.fav}))}>🔔 Erinnerung</button>
         <button class=${'chip'+(f.sports.includes('alpine')?' on':'')} onClick=${()=>chipTog('sports','alpine')}>Ski alpin</button>
         <button class=${'chip'+(f.sports.includes('biathlon')?' on':'')} onClick=${()=>chipTog('sports','biathlon')}>Biathlon</button>
         <button class=${'chip'+(f.genders.includes('W')?' on':'')} onClick=${()=>chipTog('genders','W')}>Damen</button>
@@ -764,23 +879,25 @@ function App(){
     ${raw&&(tab==='next'||tab==='past')&&groups.length===0&&html`<div class="empty">${tab==='next'?'Keine kommenden Termine für diese Auswahl.':'Noch keine Ergebnisse für diese Auswahl.'}
       ${(activeCount>0||f.fav)&&html`<div><button onClick=${()=>setF(EMPTY_F)}>Filter zurücksetzen</button></div>`}</div>`}
     ${tab==='cup'&&html`<${Standings} onProfile=${openProfile} onScale=${setScale}/>`}
-    ${tab==='cal'&&raw&&html`<${Calendar} items=${filtered} now=${now} favs=${favs} onFav=${toggleFav} onOpen=${openItem}/>`}
     ${(tab==='next'||tab==='past')&&groups.map(g=>html`<div key=${g.k}>
       <div class=${'day'+(dayLabel(g.d)==='Heute'?' today':'')}>${dayLabel(g.d)}${dayLabel(g.d).length<9?' · '+dfShort.format(g.d):''}</div>
-      ${g.items.map(r=>html`<${Row} key=${r.id} r=${r} now=${now} fav=${favs.includes(r.id)} onFav=${toggleFav} onOpen=${openItem}/>`)}
+      ${g.items.map(r=>html`<${Row} key=${r.id} r=${r} now=${now} bell=${bellOf(r)} onBell=${toggleBell} onOpen=${openItem} tv=${tvMap[r.id]}/>`)}
     </div>`)}
-    ${menu&&html`<${Frag}><div class="back" style=${st("background:transparent")} onClick=${()=>history.back()}></div>
-      <div class="menu">
-        <button onClick=${()=>{history.back();refresh()}}>Jetzt aktualisieren${token?'':html`<small>Ohne Token wird nur neu geladen</small>`}</button>
-        <button onClick=${()=>goPanel('settings')}>Einstellungen<small>Erinnerungen, Token, Datenstand</small></button>
-        </div><//>`}
+    <div class=${'scrim'+(menu?' open':'')} onClick=${()=>menu&&history.back()}></div>
+    <div class=${'drawer'+(menu?' open':'')} onTouchStart=${dTS} onTouchEnd=${dTE} aria-hidden=${!menu}>
+      <div class="dh"><b>Wintersport</b><span>Menü</span></div>
+      <button class="it" onClick=${()=>goPanel('calendar')}><span class="ic">${html`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>`}</span><span>Kalender<small>Monatsübersicht der Rennen</small></span></button>
+      <button class="it" onClick=${()=>{history.back();refresh()}}><span class="ic">⟳</span><span>Jetzt aktualisieren${token?'':html`<small>Ohne Token wird nur neu geladen</small>`}</span></button>
+      <button class="it" onClick=${()=>goPanel('settings')}><span class="ic">⚙</span><span>Einstellungen<small>Erinnerungen, Token, Datenstand</small></span></button>
+    </div>
     ${fsheet&&html`<${FilterSheet} f=${f} setF=${setF} opts=${opts} count=${filtered.filter(r=>tab==='next'?!isPast(r,now):isPast(r,now)).length} onClose=${()=>history.back()}/>`}
-    ${cur&&html`<${Detail} r=${cur} now=${now} fav=${favs.includes(cur.id)} onFav=${toggleFav} onClose=${()=>history.back()} onFull=${()=>setFull(true)} cfg=${cfg} sched=${sched} onProfile=${openProfile}/>`}
+    ${cur&&html`<${Detail} r=${cur} now=${now} bell=${bellOf(cur)} onBell=${toggleBell} ruleOn=${hasRule(cur)} onRule=${toggleRule} tv=${tvMap[cur.id]} reports=${repMap[cur.id]} onClose=${()=>history.back()} onFull=${()=>setFull(true)} cfg=${cfg} sched=${sched} onProfile=${openProfile}/>`}
     ${full&&cur&&html`<${FullResults} r=${cur} onClose=${()=>history.back()} onTeam=${setTeam} onProfile=${openProfile}/>`}
     ${team&&cur&&html`<${TeamSheet} t=${team} r=${cur} onClose=${()=>history.back()} onProfile=${openProfile}/>`}
     ${scale&&html`<${ScaleSheet} sc=${scale} onClose=${()=>history.back()}/>`}
     ${prof&&html`<${ProfileSheet} p=${prof} onClose=${()=>history.back()}/>`}
-    ${panel==='settings'&&html`<${SettingsSheet} token=${token} exp=${tokexp} onSave=${saveToken} onClear=${clearToken} cfg=${cfg} setCfg=${setCfg} topic=${topic} onTest=${testPush} onNewTopic=${newTopicNow} stamps=${stamps} onHelp=${()=>openHelp('')} onClose=${()=>history.back()} sched=${sched} favCount=${favs.length} say=${say}/>`}
+    ${panel==='settings'&&html`<${SettingsSheet} token=${token} exp=${tokexp} onSave=${saveToken} onClear=${clearToken} cfg=${cfg} setCfg=${setCfg} topic=${topic} onTest=${testPush} onNewTopic=${newTopicNow} stamps=${stamps} onHelp=${()=>openHelp('')} onClose=${()=>history.back()} sched=${sched} favCount=${bellIds.length} say=${say} rules=${rules} setRules=${setRules} discOpts=${discOpts}/>`}
+    ${panel==='calendar'&&raw&&html`<${CalendarPage} items=${filtered} now=${now} bellOf=${bellOf} onBell=${toggleBell} tvMap=${tvMap} onOpen=${openItem} onClose=${()=>history.back()}/>`}
     ${panel==='help'&&html`<${HelpSheet} reason=${helpWhy} token=${token} exp=${tokexp} onSave=${saveToken} onClear=${clearToken} onClose=${()=>history.back()}/>`}
     ${toast&&html`<div class="toast">${toast}</div>`}
   </div>`;
