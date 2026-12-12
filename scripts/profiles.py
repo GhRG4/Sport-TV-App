@@ -103,12 +103,12 @@ def build_biathlon(bt_get, pid):
             champs.append({"type": label, "year": w.get("Year"), "place": w.get("Place"), "in": w.get("Ind"),
                            "sp": w.get("Spr"), "pu": w.get("Pur"), "ms": w.get("Mas"), "rl": w.get("Rel"), "mx": w.get("MxRel")})
     recent = [{"race": x.get("Competition"), "place": x.get("Place"), "level": x.get("Level"), "season": x.get("Season"),
-               "rank": x.get("Rank"), "pen": x.get("Pen")} for x in (j.get("Recent") or [])[:10]]
+               "rank": x.get("Rank"), "pen": x.get("Pen")} for x in [y for y in (j.get("Recent") or []) if y.get("Level") in FIRST_LEAGUE][:10]]
     top = [{"race": x.get("Competition"), "place": x.get("Place"), "level": x.get("Level"), "season": x.get("Season"),
-            "rank": x.get("Rank")} for x in (j.get("TopResults") or [])[:6]]
+            "rank": x.get("Rank")} for x in [y for y in (j.get("TopResults") or []) if y.get("Level") in FIRST_LEAGUE][:6]]
     shoot = {"s": j.get("StatSeasons") or [], "all": j.get("StatShooting") or [],
              "prone": j.get("StatShootingProne") or [], "standing": j.get("StatShootingStanding") or []}
-    return {"sport": "biathlon", "pid": pid, "name": j.get("FullName"), "nation": j.get("NAT"),
+    return {"sport": "biathlon", "fmt": PROFILE_FMT, "pid": pid, "name": j.get("FullName"), "nation": j.get("NAT"),
             "photo": j.get("PhotoURI"), "birth": (j.get("Birthdate") or "")[:10], "age": j.get("Age"),
             "info": [[k, info.get(k)] for k in ("Born in", "Residence", "Club", "Biath.since", "WC debut", "WC Starts",
                                                "Skis", "Rifle", "Pers.Sponsor") if info.get(k)],
@@ -132,6 +132,10 @@ def _wanted(data_dir, load):
     return sorted(cand.items(), key=lambda kv: (kv[1]["nation"] != "GER", kv[1]["best"]))
 
 
+FIRST_LEAGUE = ("WC", "WCH", "OWG")
+PROFILE_FMT = 2
+
+
 def update_profiles(fetch, bt_get, fis, data_dir, load, budget=BUDGET):
     now = datetime.now(timezone.utc)
     folder = os.path.join(data_dir, "athletes")
@@ -143,7 +147,11 @@ def update_profiles(fetch, bt_get, fis, data_dir, load, budget=BUDGET):
             todo.append((pid, e))
             continue
         try:
-            fetched = datetime.strptime(json.load(open(path, encoding="utf-8")).get("fetched", ""), "%Y-%m-%dT%H:%M:%SZ")
+            old_p = json.load(open(path, encoding="utf-8"))
+            if e["sport"] == "biathlon" and old_p.get("fmt") != PROFILE_FMT:
+                todo.append((pid, e))
+                continue
+            fetched = datetime.strptime(old_p.get("fetched", ""), "%Y-%m-%dT%H:%M:%SZ")
             if now - fetched.replace(tzinfo=timezone.utc) > timedelta(days=REFRESH_DAYS[e["sport"]]):
                 stale.append((pid, e))
         except Exception:
@@ -166,4 +174,3 @@ def update_profiles(fetch, bt_get, fis, data_dir, load, budget=BUDGET):
         except Exception as ex:
             print("Profil", pid, "Fehler:", ex)
     print("Profile: %d geschrieben, %d offen" % (done, max(0, len(todo) + len(stale) - done)))
-  
