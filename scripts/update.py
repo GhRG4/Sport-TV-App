@@ -2,6 +2,8 @@
 """Holt Wintersport-Daten (Ski alpin: FIS, Biathlon: biathlonworld.com)
 und schreibt data/alpine.json und data/biathlon.json."""
 import json, os, re, sys, time, urllib.request, urllib.error
+import gzip
+import media
 import standings
 import profiles
 from datetime import datetime, timezone, timedelta
@@ -10,6 +12,7 @@ UA = {
     "User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36",
     "Accept": "*/*",
     "Accept-Language": "en;q=0.9",
+    "Accept-Encoding": "identity",
 }
 FIS = "https://www.fis-ski.com/DB"
 BW = "https://www.biathlonworld.com"
@@ -24,7 +27,10 @@ def fetch(url, tries=3):
         try:
             req = urllib.request.Request(url, headers=UA)
             with urllib.request.urlopen(req, timeout=40) as r:
-                return r.read().decode("utf-8", "replace")
+                raw = r.read()
+                if raw[:2] == b"\x1f\x8b":
+                    raw = gzip.decompress(raw)
+                return raw.decode("utf-8", "replace")
         except Exception as e:
             last = e
             time.sleep(2 * (i + 1))
@@ -570,6 +576,10 @@ def main():
         profiles.update_profiles(fetch, bt_get, FIS, DATA, load)
     except Exception as e:
         print("Profile FEHLER:", e)
+    try:
+        print("Medien:", media.update_media(fetch, load, save_if_changed, now_utc()))
+    except Exception as e:
+        print("Medien FEHLER:", e)
     # Nur wenn beide Quellen ausfallen, den Lauf als fehlgeschlagen markieren
     sys.exit(1 if errors == 2 else 0)
 
