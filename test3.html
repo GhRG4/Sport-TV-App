@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Test 3: ntfy-Senden</title>
+<style>
+body{font:15px/1.4 system-ui,sans-serif;margin:0;padding:14px;background:#f6f7f9;color:#14181f}
+@media (prefers-color-scheme:dark){body{background:#10141a;color:#e8ecf2}textarea{background:#1a2029;color:#e8ecf2}}
+button{padding:11px 14px;border:0;border-radius:8px;background:#1457c4;color:#fff;font-size:15px;font-weight:600;margin:4px 6px 4px 0}
+textarea{width:100%;height:230px;font-size:12px;border:1px solid #8885;border-radius:6px}
+code{word-break:break-all}
+</style>
+</head>
+<body>
+<h2>Test 3</h2>
+<p>Thema aus der App: <code id="t"></code></p>
+<button id="go">Alle Varianten testen</button><button id="cp" style="background:#5b6573">Ergebnis kopieren</button>
+<textarea id="log" readonly></textarea>
+<script>
+let topic='';try{topic=JSON.parse(localStorage.getItem('sp.topic')||'""')}catch(e){}
+if(!topic)topic=localStorage.getItem('ntfyTopic')||'';
+document.getElementById('t').textContent=topic||'(keins gefunden)';
+const log=document.getElementById('log');const w=m=>{log.value+=m+'\n'};
+async function run(name,fn){try{const r=await fn();w(name+': '+r)}catch(e){w(name+': FEHLER '+e.name+' - '+e.message)}}
+document.getElementById('go').onclick=async()=>{
+ log.value='';w('Online laut Browser: '+navigator.onLine+' | Browser: '+navigator.userAgent.slice(0,90));
+ if(!topic){w('Kein Thema gefunden. Öffne zuerst die App und dann diese Seite im selben Browser.');return}
+ const base='https://ntfy.sh/';
+ await run('E Gesundheit (GET)',async()=>{const r=await fetch(base+'v1/health');return r.status+' '+(await r.text()).slice(0,60)});
+ await run('A JSON-POST (wie bisher)',async()=>{const r=await fetch(base,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({topic,title:'Test A',message:'Variante A',delay:'30s'})});return r.status+' '+(await r.text()).slice(0,80)});
+ await run('B einfache POST-Anfrage',async()=>{const r=await fetch(base+topic+'?title='+encodeURIComponent('Test B')+'&delay=40s',{method:'POST',body:'Variante B'});return r.status+' '+(await r.text()).slice(0,80)});
+ await run('C GET-Anfrage',async()=>{const r=await fetch(base+topic+'/publish?title='+encodeURIComponent('Test C')+'&message='+encodeURIComponent('Variante C')+'&delay=50s');return r.status+' '+(await r.text()).slice(0,80)});
+ await run('D ohne Antwort (no-cors)',async()=>{const r=await fetch(base+topic+'?title='+encodeURIComponent('Test D')+'&delay=60s',{method:'POST',body:'Variante D',mode:'no-cors'});return 'gesendet, Antwort '+r.type});
+ w('Fertig. In ntfy kommen die Nachrichten nach 30 bis 60 Sekunden an.');
+};
+document.getElementById('cp').onclick=async()=>{log.select();try{await navigator.clipboard.writeText(log.value)}catch(e){document.execCommand('copy')}};
+</script>
+</body>
+</html>
