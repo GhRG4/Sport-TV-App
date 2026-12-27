@@ -3,7 +3,7 @@
   "name": "ss-wintersport",
   "url": "https://www.sportschau.de/wintersport",
   "status": 200,
-  "bytes": 1063956,
+  "bytes": 1047060,
   "type": "text/html;charset=UTF-8",
   "rss_items": 0
  },
@@ -11,7 +11,7 @@
   "name": "ss-biathlon",
   "url": "https://www.sportschau.de/wintersport/biathlon",
   "status": 200,
-  "bytes": 1172561,
+  "bytes": 1167563,
   "type": "text/html;charset=UTF-8",
   "rss_items": 0
  },
@@ -19,7 +19,7 @@
   "name": "ss-alpin",
   "url": "https://www.sportschau.de/wintersport/ski-alpin",
   "status": 200,
-  "bytes": 764830,
+  "bytes": 793251,
   "type": "text/html;charset=UTF-8",
   "rss_items": 0
  },
@@ -27,7 +27,7 @@
   "name": "ss-rss-wintersport",
   "url": "https://www.sportschau.de/wintersport/index~rss2.xml",
   "status": 200,
-  "bytes": 63578,
+  "bytes": 64535,
   "type": "application/xml;charset=UTF-8",
   "rss_items": 46
  },
@@ -35,7 +35,7 @@
   "name": "ss-rss-biathlon",
   "url": "https://www.sportschau.de/wintersport/biathlon/index~rss2.xml",
   "status": 200,
-  "bytes": 76383,
+  "bytes": 77880,
   "type": "application/xml;charset=UTF-8",
   "rss_items": 55
  },
@@ -43,7 +43,7 @@
   "name": "ss-rss-alpin",
   "url": "https://www.sportschau.de/wintersport/ski-alpin/index~rss2.xml",
   "status": 200,
-  "bytes": 38048,
+  "bytes": 40830,
   "type": "application/xml;charset=UTF-8",
   "rss_items": 29
  },
@@ -51,9 +51,9 @@
   "name": "ss-rss-start",
   "url": "https://www.sportschau.de/index~rss2.xml",
   "status": 200,
-  "bytes": 55538,
+  "bytes": 51717,
   "type": "application/xml;charset=UTF-8",
-  "rss_items": 41
+  "rss_items": 37
  },
  {
   "name": "sport1-biathlon",
@@ -71,7 +71,7 @@
   "name": "zdfheute-winter",
   "url": "https://www.zdfheute.de/sport/wintersport",
   "status": 200,
-  "bytes": 553257,
+  "bytes": 576365,
   "type": "text/html; charset=utf-8",
   "rss_items": 0
  }
