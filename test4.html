@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Test 4: ntfy</title>
+<style>
+body{font:15px/1.4 system-ui,sans-serif;margin:0;padding:14px;background:#f6f7f9;color:#14181f}
+@media (prefers-color-scheme:dark){body{background:#10141a;color:#e8ecf2}textarea{background:#1a2029;color:#e8ecf2}}
+button{padding:11px 14px;border:0;border-radius:8px;background:#1457c4;color:#fff;font-size:15px;font-weight:600;margin:4px 6px 4px 0}
+textarea{width:100%;height:260px;font-size:12px;border:1px solid #8885;border-radius:6px}
+code{word-break:break-all}
+</style>
+</head>
+<body>
+<h2>Test 4</h2>
+<p>Thema aus der App: <code id="t"></code></p>
+<button id="go">Testen</button><button id="cp" style="background:#5b6573">Ergebnis kopieren</button>
+<textarea id="log" readonly></textarea>
+<script>
+let topic='';try{topic=JSON.parse(localStorage.getItem('sp.topic')||'""')}catch(e){}
+document.getElementById('t').textContent=topic||'(keins gefunden)';
+const log=document.getElementById('log');const w=m=>{log.value+=m+'\n'};
+async function run(name,fn){try{w(name+': '+await fn())}catch(e){w(name+': FEHLER '+e.name+' - '+e.message)}}
+const rnd='probe-'+Array.from(crypto.getRandomValues(new Uint8Array(8))).map(b=>(b%36).toString(36)).join('');
+document.getElementById('go').onclick=async()=>{
+ log.value='';
+ const B='https://ntfy.sh/';
+ await run('F Lesen deines Themas (GET json)',async()=>{const r=await fetch(B+topic+'/json?poll=1&since=1h');const t=await r.text();return r.status+' ('+t.split('\n').filter(Boolean).length+' Nachrichten)'});
+ await run('G Senden an NEUES Thema '+rnd,async()=>{const r=await fetch(B+rnd,{method:'POST',body:'Probe G'});return r.status+' '+(await r.text()).slice(0,70)});
+ await run('H Lesen des neuen Themas',async()=>{const r=await fetch(B+rnd+'/json?poll=1');return r.status});
+ await run('I Senden an dein Thema, ohne Antwort (no-cors)',async()=>{await fetch(B+topic+'?title='+encodeURIComponent('Test I')+'&delay=20s',{method:'POST',body:'Variante I',mode:'no-cors'});return 'abgeschickt, kommt in ca. 20 Sekunden in ntfy an'});
+ w('Fertig. Bitte in ntfy prüfen, ob "Test I" und "Variante D" (vom letzten Test) angekommen sind.');
+};
+document.getElementById('cp').onclick=async()=>{log.select();try{await navigator.clipboard.writeText(log.value)}catch(e){document.execCommand('copy')}};
+</script>
+</body>
+</html>
