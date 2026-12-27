@@ -1,0 +1,42 @@
+[
+ {
+  "label": "1 ohne Absender",
+  "status": 200,
+  "cors": "*",
+  "allow": null,
+  "body": "{\"id\":\"aLvoYIGVXkc7\",\"time\":1798396781,\"expires\":1798439981,\"event\":\"message\",\"topic\":\"probe-190cb33ff87c\",\"title\":\"T1\",\"message\":\"ohne Origin\"}\n"
+ },
+ {
+  "label": "2 mit Absender github.io",
+  "status": 403,
+  "cors": null,
+  "body": "{\"code\":40399,\"http\":403,\"error\":\"blocked\",\"origin\":\"ntlb\"}\n"
+ },
+ {
+  "label": "3 Vorabanfrage (OPTIONS) mit Absender",
+  "status": 200,
+  "cors": "*",
+  "allow": "*",
+  "body": ""
+ },
+ {
+  "label": "4 JSON-POST mit Absender",
+  "status": 403,
+  "cors": null,
+  "body": "{\"code\":40399,\"http\":403,\"error\":\"blocked\",\"origin\":\"ntlb\"}\n"
+ },
+ {
+  "label": "5 Gesundheit mit Absender",
+  "status": 200,
+  "cors": "*",
+  "allow": null,
+  "body": "{\"healthy\":true,\"role\":\"active\"}\n"
+ },
+ {
+  "label": "6 Nachrichten im Thema",
+  "status": 200,
+  "cors": "*",
+  "allow": null,
+  "body": "{\"id\":\"aLvoYIGVXkc7\",\"time\":1798396781,\"expires\":1798439981,\"event\":\"message\",\"topic\":\"probe-190cb33ff87c\",\"title\":\"T1\",\"message\":\"ohne Origin\"}\n"
+ }
+]
