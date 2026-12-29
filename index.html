@@ -190,10 +190,8 @@ async function fetchData(name){
   if(!r2.ok)throw new Error(name+': '+r2.status);return r2.json();
 }
 function newTopic(){return 'sport-'+Array.from(crypto.getRandomValues(new Uint8Array(10))).map(b=>(b%36).toString(36)).join('')}
-const ntfyPublish=async(topic,body)=>{const r=await fetch(NTFY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({topic},body))});if(!r.ok)throw new Error('ntfy '+r.status);return r.json()};
-const ntfyDelete=async(topic,id)=>{try{await fetch(NTFY+topic+'/'+id,{method:'DELETE'})}catch(e){}};
-async function dispatchUpdate(token){
-  const r=await fetch('https://api.github.com/repos/'+REPO+'/actions/workflows/update.yml/dispatches',{method:'POST',headers:GH_HEAD(token),body:JSON.stringify({ref:'main'})});
+async function dispatchUpdate(token,inputs){
+  const r=await fetch('https://api.github.com/repos/'+REPO+'/actions/workflows/update.yml/dispatches',{method:'POST',headers:GH_HEAD(token),body:JSON.stringify(inputs?{ref:'main',inputs}:{ref:'main'})});
   return r.status;
 }
 async function latestRun(token){
@@ -294,7 +292,7 @@ function Row({r,now,bell,onBell,onOpen,tv}){
         <div class="cm"><b>${main}</b><span>${sub}</span></div>
         <div class="ct">${time}<${Badge} r=${r} now=${now}/></div>
       </button>
-      ${!isEv?html`<button class=${'bellb'+(bell?' on':'')+(bell==='auto'?' auto':'')} aria-label="Erinnerung" onClick=${()=>onBell(r)}><${BellIcon} on=${!!bell}/></button>`:html`<span style=${st("width:10px")}></span>`}
+      ${!isEv&&!past?html`<button class=${'bellb'+(bell?' on':'')+(bell==='auto'?' auto':'')} aria-label="Erinnerung" onClick=${()=>onBell(r)}><${BellIcon} on=${!!bell}/></button>`:html`<span style=${st("width:10px")}></span>`}
     </div>
     ${foot&&html`<div class="cft">${foot}</div>`}
   </div>`;
@@ -312,18 +310,20 @@ function Detail({r,now,bell,onBell,ruleOn,onRule,tv,reports,onClose,onFull,cfg,s
   const rows=r.results||[];
   return html`<${Sheet} title=${r.title+(gen?' · '+gen:'')} sub=${SPORT_DE[r.sport]+(r.place?' · '+r.place:'')+(r.country?' ('+r.country+')':'')} onClose=${onClose}>
     <div style=${st("margin:2px 0 8px")}><${Badge} r=${r} now=${now}/></div>
+    ${isPast(r,now)&&reports&&['report','summary','relive','voices'].some(k=>reports[k])&&html`<div style=${st("margin:4px 0 12px")}><h3 style=${st("margin-top:4px")}>Berichte (Sportschau)</h3>
+      ${['report','summary','relive','voices'].filter(k=>reports[k]).map(k=>html`<a key=${k} class="lnkrow" href=${reports[k].u} target="_blank" rel="noopener"><small>${REP_L[k]}</small>${reports[k].t} ›</a>`)}</div>`}
     <dl class="kv">
       <dt>Datum</dt><dd>${isEv?dfShort.format(r.start)+' – '+dfShort.format(r.end):dfLong.format(r.start)}</dd>
       ${!isEv&&html`<${Frag}><dt>Start</dt><dd><b>${tf.format(r.start)} Uhr</b> (deine Zeit)</dd><//>`}
       ${runTimes(r).length>0&&html`<${Frag}><dt>Läufe</dt><dd>${runTimes(r).map(x=>'Lauf '+x.n+' '+tf.format(x.t)).join(' · ')}</dd><//>`}
       ${r.venue&&html`<${Frag}><dt>Ort</dt><dd>${r.venue}</dd><//>`}
-      ${bell&&!isEv&&!isPast(r,now)&&r.status!=='cancelled'&&html`<${Frag}><dt>Erinnerung</dt><dd>${!cfg.on?'Aus (Einstellungen)':sched[r.id]?cfg.min+' Min. vorher ✓ geplant':(r.start-now>3*864e5?'Wird geplant, sobald weniger als 3 Tage bis zum Start sind (App dann kurz öffnen)':'Wird geplant …')}</dd><//>`}
+      ${bell&&!isEv&&!isPast(r,now)&&r.status!=='cancelled'&&html`<${Frag}><dt>Erinnerung</dt><dd>${!cfg.on?'Aus (Einstellungen)':sched[r.id]?cfg.min+' Min. vorher ✓ beim Server geplant':(r.start-now>3*864e5?'Wird automatisch geplant, sobald weniger als 3 Tage bis zum Start sind':'Wird beim nächsten Abgleich geplant (ca. 1–2 Min.)')}</dd><//>`}
       ${!isEv&&r.kind==='race'&&!r.hasFull&&r.start>now&&r.status==='scheduled'&&html`<${Frag}><dt>Startliste</dt><dd>noch keine Startliste</dd><//>`}
       ${!isEv&&r.kind==='race'&&!isPast(r,now)&&r.status!=='cancelled'&&html`<${Frag}><dt>Übertragung</dt><dd>${tv&&tv.length?tv.map(e=>html`<div key=${e.ch} class="rl"><b>${e.ch}</b><span>live${e.t?' · ca. '+e.t+' Uhr':''}</span><a href=${e.u} target="_blank" rel="noopener" style=${st("color:var(--acc);font-weight:600")}>Livestream ›</a></div>`):'Noch keine Übertragung bekannt'}</dd><//>`}
       ${r.note&&!/cancel|postpone|reschedul|moved/i.test(r.note)&&html`<${Frag}><dt>Hinweis</dt><dd>${r.note}</dd><//>`}
       ${isEv&&html`<${Frag}><dt>Hinweis</dt><dd>Die Rennzeiten werden veröffentlicht, sobald die Station näher rückt.</dd><//>`}
     </dl>
-    ${!isEv&&html`<div class="btns">
+    ${!isEv&&!isPast(r,now)&&html`<div class="btns">
       <button class=${'btn'+(bell?' pri':'')} onClick=${()=>onBell(r)}>${bell?'🔔 Erinnerung an'+(bell==='auto'?' (automatisch)':''):'🔕 Erinnerung aus'}</button>
       <button class="btn" onClick=${()=>onRule(r)}>${ruleOn?'Regel entfernen: ':'Immer erinnern: '}${(r.discipline||r.title)+(gen?' '+gen:'')}</button>
       ${r.hasFull&&html`<button class="btn" onClick=${onFull}>${r.listType==='start'?'Startliste':'Komplettes Ergebnis'}</button>`}
@@ -335,8 +335,6 @@ function Detail({r,now,bell,onBell,ruleOn,onRule,tv,reports,onClose,onFull,cfg,s
         <td class="n">${x.diff||x.time||''}</td></tr>`)}
       </tbody></table>
       <div class="sub" style=${st("margin-top:6px")}>Platz 1 mit Gesamtzeit${rows[0]?': '+rows[0].time:''}, danach Rückstand.</div><//>`}
-    ${reports&&['report','summary','relive','voices'].some(k=>reports[k])&&html`<${Frag}><h3>Berichte (Sportschau)</h3>
-      ${['report','summary','relive','voices'].filter(k=>reports[k]).map(k=>html`<a key=${k} class="lnkrow" href=${reports[k].u} target="_blank" rel="noopener"><small>${REP_L[k]}</small>${reports[k].t} ›</a>`)}<//>`}
   <//>`;
 }
 function FullResults({r,onClose,onTeam,onProfile}){
@@ -449,7 +447,8 @@ function RulesSec({rules,setRules,discOpts}){
     <div class="btns"><button class="btn pri" onClick=${add}>Regel hinzufügen</button></div>
   </div>`;
 }
-function SettingsSheet({token,exp,onSave,onClear,cfg,setCfg,topic,onTest,onNewTopic,stamps,onHelp,onClose,sched,favCount,say,rules,setRules,discOpts}){
+function SettingsSheet({token,exp,onSave,onClear,cfg,setCfg,topic,onTest,onNewTopic,stamps,onHelp,onClose,sched,srv,hasToken,favCount,say,rules,setRules,discOpts}){
+  const ft=x=>x?new Date(x).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'}):'–';
   const copy=async()=>{try{await navigator.clipboard.writeText(topic);say('Thema kopiert')}catch(e){say('Kopieren nicht möglich')}};
   return html`<${Sheet} title="Einstellungen" onClose=${onClose}>
     <${RulesSec} rules=${rules} setRules=${setRules} discOpts=${discOpts}/>
@@ -458,11 +457,13 @@ function SettingsSheet({token,exp,onSave,onClear,cfg,setCfg,topic,onTest,onNewTo
         <button class=${'chip'+(cfg.on?' on':'')} onClick=${()=>setCfg({...cfg,on:!cfg.on})}>${cfg.on?'An':'Aus'}</button>
         ${[5,15,30].map(m=>html`<button key=${m} class=${'chip'+(cfg.min===m?' on':'')} onClick=${()=>setCfg({...cfg,min:m})}>${m} Min. vorher</button>`)}
       </div>
-      <p>Erinnerungen kommen per Push über die kostenlose App <b>ntfy</b>:</p>
-      <ol><li>ntfy aus dem Play Store installieren.</li><li>In ntfy auf „+“ tippen, den Standard-Server <code>ntfy.sh</code> lassen und dieses Thema eintragen:</li></ol>
+      <p>Der Server (GitHub) sendet die Erinnerungen per Push über die kostenlose App <b>ntfy</b>. Einmalige Einrichtung:</p>
+      <ol><li>ntfy installieren, auf „+“ tippen, den Server <code>ntfy.sh</code> lassen und ein Thema eintragen (Vorschlag unten).</li>
+        <li>Dasselbe Thema bei GitHub als Secret hinterlegen: <a href="https://github.com/GhRG4/Sport-TV-App/settings/secrets/actions/new" target="_blank" rel="noopener">Neues Secret</a>, Name <code>NTFY_TOPIC</code>, Wert = das Thema.</li>
+        <li>Unten den Token eintragen.</li></ol>
       <p><code>${topic}</code></p>
       <div class="btns"><button class="btn" onClick=${copy}>Thema kopieren</button><button class="btn" onClick=${onTest}>Testnachricht senden</button></div>
-      <p>${Object.keys(sched).length} Erinnerung(en) geplant, ${favCount} Rennen mit Glocke. Geplant wird höchstens 3 Tage im Voraus, öffne die App dazu ab und zu kurz. Das Thema ist wie ein Passwort: wer es kennt, kann dir Nachrichten schicken.</p>
+      <p>${hasToken?'':'Ohne Token werden keine Erinnerungen geplant. '}${Object.keys(sched).length} Erinnerung(en) beim Server geplant${srv&&srv.updated?' (Stand '+ft(srv.updated)+')':''}, ${favCount} Rennen mit Glocke. Geplant wird höchstens 3 Tage im Voraus, das übernimmt der Server automatisch.${srv&&srv.test?(srv.test.ok?' Letzter Test: gesendet '+ft(srv.test.at)+'.':' Letzter Test fehlgeschlagen: '+srv.test.error):''}${srv&&srv.error?' Fehler beim Server: '+srv.error:''} Das Thema ist wie ein Passwort: wer es kennt, kann dir Nachrichten schicken.</p>
       <button class="sub" style=${st("text-decoration:underline")} onClick=${onNewTopic}>Neues Thema erzeugen</button>
     </div>
     <div class="sec"><h3>Aktualisieren aus der App</h3>
@@ -679,7 +680,6 @@ function App(){
   const [tokexp,setTokexp]=useState(()=>store.get('sp.tokexp',''));
   const [cfg,setCfg]=useState(()=>({on:true,min:15,...store.get('sp.remind',{})}));
   const [topic,setTopic]=useState(()=>{let t=store.get('sp.topic','');if(!t){t=newTopic();store.set('sp.topic',t)}return t});
-  const [sched,setSched]=useState(()=>store.get('sp.sched',{}));
   const [refreshing,setRefreshing]=useState(false);
   const pending=useRef(null);
   const syncing=useRef(false);
@@ -694,10 +694,10 @@ function App(){
     setLoading(true);setErr(null);
     try{
       const get=n=>fetchData(n);
-      const [alpine,biathlon,status,tv,reports]=await Promise.all([get('alpine').catch(e=>({err:e})),get('biathlon').catch(e=>({err:e})),get('status').catch(()=>null),get('tv').catch(()=>null),get('reports').catch(()=>null)]);
+      const [alpine,biathlon,status,tv,reports,ntfy]=await Promise.all([get('alpine').catch(e=>({err:e})),get('biathlon').catch(e=>({err:e})),get('status').catch(()=>null),get('tv').catch(()=>null),get('reports').catch(()=>null),get('ntfy-sched').catch(()=>null)]);
       if(alpine.err&&biathlon.err)throw alpine.err;
       const prev=store.get('sp.data',{})||{};
-      const d={alpine:alpine.err?prev.alpine:alpine,biathlon:biathlon.err?prev.biathlon:biathlon,status:status||prev.status,tv:tv||prev.tv,reports:reports||prev.reports,fetched:Date.now()};
+      const d={alpine:alpine.err?prev.alpine:alpine,biathlon:biathlon.err?prev.biathlon:biathlon,status:status||prev.status,tv:tv||prev.tv,reports:reports||prev.reports,ntfy:ntfy||prev.ntfy,fetched:Date.now()};
       store.set('sp.data',d);setRaw(d);lastLoad.current=Date.now();
       if(alpine.err||biathlon.err)setErr('Nicht alle Daten konnten geladen werden.');
       else if(manual)say('Aktualisiert');
@@ -753,13 +753,15 @@ function App(){
     discs:[...new Set(all.filter(r=>r.kind==='race').map(r=>r.discipline).filter(Boolean))].sort(),
     places:[...new Set(all.map(r=>r.place).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de'))}),[all]);
   const discOpts=useMemo(()=>{const o={alpine:[],biathlon:[]};all.forEach(r=>{if(r.kind==='race'&&r.discipline&&o[r.sport]&&!o[r.sport].includes(r.discipline))o[r.sport].push(r.discipline)});return o},[all]);
+  const srv=(raw&&raw.ntfy)||null;
+  const srvItems=(srv&&srv.items)||{};
   const tvMap=(raw&&raw.tv&&raw.tv.items)||{};
   const repMap=(raw&&raw.reports&&raw.reports.items)||{};
   const ruleHit=r=>r.kind==='race'&&rules.some(q=>(!q.sport||q.sport===r.sport)&&(!q.gender||q.gender===r.gender)&&(!q.disc||q.disc===r.discipline));
   const bellOf=r=>{if(r.kind!=='race')return false;if(favs.includes(r.id))return 'manual';return ruleHit(r)&&!off.includes(r.id)?'auto':false};
   const toggleBell=r=>{
     const on=bellOf(r);
-    if(!on&&!store.get('sp.hint',false)){store.set('sp.hint',true);say('Erinnerung: erst in ☰ → Einstellungen ntfy einrichten')}
+    if(!on&&!store.get('sp.hint',false)){store.set('sp.hint',true);say(token?'Erinnerung wird eingeplant':'Für Erinnerungen: ☰ → Einstellungen → Token eintragen')}
     if(on){if(favs.includes(r.id))setFavs(p=>p.filter(x=>x!==r.id));if(ruleHit(r))setOff(p=>p.includes(r.id)?p:[...p,r.id])}
     else{setFavs(p=>p.includes(r.id)?p:[...p,r.id]);setOff(p=>p.filter(x=>x!==r.id))}
   };
@@ -824,35 +826,28 @@ function App(){
   const activeCount=f.discs.length+f.places.length+f.genders.length+f.sports.length;
   const chipTog=(key,val)=>setF(p=>{const a=p[key];return {...p,[key]:a.includes(val)?a.filter(x=>x!==val):[...a,val]}});
   const openItem=r=>setOpen(r);
-  const sync=useCallback(async()=>{
-    if(syncing.current||!all.length)return;
-    syncing.current=true;
-    try{
-      const sc=store.get('sp.sched',{});const now=Date.now();const byId=new Map(all.map(r=>[r.id,r]));let failed=false;
-      const bad=r=>!r||r.kind!=='race'||['cancelled','removed','finished'].includes(r.status);
-      for(const id of Object.keys(sc)){
-        const r=byId.get(id);const e=sc[id];
-        if(e.fireAt<now){delete sc[id];continue}
-        if(!cfg.on||!bellIds.includes(id)||bad(r)||e.start!==r.start.toISOString()||e.min!==cfg.min){await ntfyDelete(topic,e.msg);delete sc[id]}
-      }
-      if(cfg.on)for(const id of bellIds){
-        const r=byId.get(id);if(bad(r)||sc[id])continue;
-        const fireAt=r.start.getTime()-cfg.min*60000;const delay=Math.round((fireAt-now)/1000);
-        if(delay<15||delay>3*86400-900)continue;
-        const gen=r.gender?' · '+GEN_DE[r.gender]:'';
-        try{const res=await ntfyPublish(topic,{title:(r.sport==='alpine'?'⛷️ ':'🎯 ')+'In '+cfg.min+' Min.: '+r.title+gen,message:[r.place,tf.format(r.start)+' Uhr'].filter(Boolean).join(' · '),delay:delay+'s',click:location.href.split('#')[0]});
-          sc[id]={msg:res.id,start:r.start.toISOString(),min:cfg.min,fireAt}}catch(e){failed=true}
-      }
-      store.set('sp.sched',sc);setSched(sc);
-      if(failed)say('Erinnerung konnte nicht geplant werden (offline?)');
-    }finally{syncing.current=false}
-  },[all,bellIds,cfg,topic,say]);
-  useEffect(()=>{const t=setTimeout(sync,1200);return()=>clearTimeout(t)},[sync]);
-  const testPush=async()=>{try{await ntfyPublish(topic,{title:'Test Wintersport-App',message:'Erinnerungen funktionieren.'});say('Testnachricht gesendet')}catch(e){say('Senden fehlgeschlagen')}};
-  const newTopicNow=async()=>{
-    for(const id of Object.keys(sched))await ntfyDelete(topic,sched[id].msg);
-    const t=newTopic();store.set('sp.topic',t);store.set('sp.sched',{});setSched({});setTopic(t);say('Neues Thema. In ntfy neu abonnieren.');
-  };  const cur=open?(all.find(x=>x.id===open.id)||open):null;
+  const bellsState=useMemo(()=>JSON.stringify({on:cfg.on,min:cfg.min,favs:[...favs].sort(),off:[...off].sort(),rules}),[cfg.on,cfg.min,favs,off,rules]);
+  useEffect(()=>{
+    if(!token)return;
+    if(store.get('sp.lastsent','')===bellsState)return;
+    const t=setTimeout(async()=>{
+      try{
+        const code=await dispatchUpdate(token,{bells:bellsState});
+        if(code===204){store.set('sp.lastsent',bellsState);say('Erinnerungen werden eingeplant (ca. 1–2 Min.)')}
+        else if(code===401||code===403||code===404)openHelp(code===401?'GitHub meldet: Token ungültig oder abgelaufen.':'GitHub verweigert den Zugriff: Token ohne Berechtigung „Actions: Read and write“.');
+        else say('Erinnerungen konnten nicht gesendet werden (HTTP '+code+')');
+      }catch(e){say('Erinnerungen: keine Verbindung zu GitHub')}
+    },4000);
+    return()=>clearTimeout(t);
+  },[bellsState,token]);
+  const testPush=async()=>{
+    if(!token){say('Erst den Token eintragen');return}
+    try{const code=await dispatchUpdate(token,{bells:bellsState,test:'true'});
+      if(code===204){store.set('sp.lastsent',bellsState);say('Test angefordert. Die Nachricht kommt in 1–2 Minuten.')}else say('Test nicht möglich (HTTP '+code+')')}
+    catch(e){say('Keine Verbindung zu GitHub')}
+  };
+  const newTopicNow=()=>{const t=newTopic();store.set('sp.topic',t);setTopic(t);say('Neuer Vorschlag. Auch in ntfy und im Secret ändern.')};
+  const cur=open?(all.find(x=>x.id===open.id)||open):null;
 
   return html`<div onTouchStart=${onTS} onTouchEnd=${onTE}>
     <div class="top">
@@ -865,7 +860,6 @@ function App(){
         <button class=${tab==='past'?'on':''} onClick=${()=>setTab('past')}>Ergebnisse</button>
         <button class=${tab==='cup'?'on':''} onClick=${()=>setTab('cup')}>Weltcup</button></div>
       <div class="chips" style=${st(tab==='cup'?'display:none':'')}>
-        <button class=${'chip'+(f.fav?' on':'')} onClick=${()=>setF(p=>({...p,fav:!p.fav}))}>🔔 Erinnerung</button>
         <button class=${'chip'+(f.sports.includes('alpine')?' on':'')} onClick=${()=>chipTog('sports','alpine')}>Ski alpin</button>
         <button class=${'chip'+(f.sports.includes('biathlon')?' on':'')} onClick=${()=>chipTog('sports','biathlon')}>Biathlon</button>
         <button class=${'chip'+(f.genders.includes('W')?' on':'')} onClick=${()=>chipTog('genders','W')}>Damen</button>
@@ -891,12 +885,12 @@ function App(){
       <button class="it" onClick=${()=>goPanel('settings')}><span class="ic">⚙</span><span>Einstellungen<small>Erinnerungen, Token, Datenstand</small></span></button>
     </div>
     ${fsheet&&html`<${FilterSheet} f=${f} setF=${setF} opts=${opts} count=${filtered.filter(r=>tab==='next'?!isPast(r,now):isPast(r,now)).length} onClose=${()=>history.back()}/>`}
-    ${cur&&html`<${Detail} r=${cur} now=${now} bell=${bellOf(cur)} onBell=${toggleBell} ruleOn=${hasRule(cur)} onRule=${toggleRule} tv=${tvMap[cur.id]} reports=${repMap[cur.id]} onClose=${()=>history.back()} onFull=${()=>setFull(true)} cfg=${cfg} sched=${sched} onProfile=${openProfile}/>`}
+    ${cur&&html`<${Detail} r=${cur} now=${now} bell=${bellOf(cur)} onBell=${toggleBell} ruleOn=${hasRule(cur)} onRule=${toggleRule} tv=${tvMap[cur.id]} reports=${repMap[cur.id]} onClose=${()=>history.back()} onFull=${()=>setFull(true)} cfg=${cfg} sched=${srvItems} onProfile=${openProfile}/>`}
     ${full&&cur&&html`<${FullResults} r=${cur} onClose=${()=>history.back()} onTeam=${setTeam} onProfile=${openProfile}/>`}
     ${team&&cur&&html`<${TeamSheet} t=${team} r=${cur} onClose=${()=>history.back()} onProfile=${openProfile}/>`}
     ${scale&&html`<${ScaleSheet} sc=${scale} onClose=${()=>history.back()}/>`}
     ${prof&&html`<${ProfileSheet} p=${prof} onClose=${()=>history.back()}/>`}
-    ${panel==='settings'&&html`<${SettingsSheet} token=${token} exp=${tokexp} onSave=${saveToken} onClear=${clearToken} cfg=${cfg} setCfg=${setCfg} topic=${topic} onTest=${testPush} onNewTopic=${newTopicNow} stamps=${stamps} onHelp=${()=>openHelp('')} onClose=${()=>history.back()} sched=${sched} favCount=${bellIds.length} say=${say} rules=${rules} setRules=${setRules} discOpts=${discOpts}/>`}
+    ${panel==='settings'&&html`<${SettingsSheet} token=${token} exp=${tokexp} onSave=${saveToken} onClear=${clearToken} cfg=${cfg} setCfg=${setCfg} topic=${topic} onTest=${testPush} onNewTopic=${newTopicNow} stamps=${stamps} onHelp=${()=>openHelp('')} onClose=${()=>history.back()} sched=${srvItems} srv=${srv} hasToken=${!!token} favCount=${bellIds.length} say=${say} rules=${rules} setRules=${setRules} discOpts=${discOpts}/>`}
     ${panel==='calendar'&&raw&&html`<${CalendarPage} items=${filtered} now=${now} bellOf=${bellOf} onBell=${toggleBell} tvMap=${tvMap} onOpen=${openItem} onClose=${()=>history.back()}/>`}
     ${panel==='help'&&html`<${HelpSheet} reason=${helpWhy} token=${token} exp=${tokexp} onSave=${saveToken} onClear=${clearToken} onClose=${()=>history.back()}/>`}
     ${toast&&html`<div class="toast">${toast}</div>`}
