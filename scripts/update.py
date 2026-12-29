@@ -4,6 +4,7 @@ und schreibt data/alpine.json und data/biathlon.json."""
 import json, os, re, sys, time, urllib.request, urllib.error
 import gzip
 import media
+import reminders
 import standings
 import profiles
 from datetime import datetime, timezone, timedelta
@@ -74,6 +75,86 @@ def save_if_changed(name, payload):
 DISC = {"Slalom": "SL", "Giant Slalom": "GS", "Super G": "SG", "Downhill": "DH",
         "Alpine Combined": "AC", "Parallel": "PAR", "Parallel Giant Slalom": "PGS",
         "Parallel Slalom": "PSL", "Team Event": "TE"}
+
+
+BRANDS = {"head", "atomic", "rossignol", "fischer", "salomon", "voelkl", "v\u00f6lkl", "nordica", "blizzard", "dynastar",
+          "elan", "stoeckli", "st\u00f6ckli", "kaestle", "k\u00e4stle", "augment", "hart", "movement", "zag", "fritschi", "k2"}
+
+
+def results_ready(r, start):
+    """Fr\u00fchester Zeitpunkt, ab dem Ergebnisse zu erwarten sind."""
+    m = [re.match(r"(\d+):\s*(\d{1,2}):(\d{2})", x) for x in (r.get("localRuns") or [])]
+    m = [x for x in m if x]
+    delta = 0
+    if len(m) >= 2:
+        delta = (int(m[1].group(2)) * 60 + int(m[1].group(3))) - (int(m[0].group(2)) * 60 + int(m[0].group(3)))
+    elif r.get("discipline") in ("GS", "SL"):
+        delta = 180
+    return start + timedelta(minutes=delta + (50 if delta else 80))
+
+
+def fetch_bytes(url):
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return r.read()
+
+
+def pdf_text(data):
+    import io
+    from pypdf import PdfReader
+    return "\n".join((p.extract_text() or "") for p in PdfReader(io.BytesIO(data)).pages)
+
+
+def find_start_pdf(html):
+    """Startlisten-PDF im Anhangbereich der FIS-Ergebnisseite."""
+    h = html.replace("\\n", "\n").replace("\\/", "/")
+    best = None
+    for m in re.finditer(r"https?://[^\"'\s<>]*competition-attachment/[0-9a-f-]+\.pdf", h):
+        a = h.rfind("<", 0, m.start())
+        b = h.find(">", m.end())
+        tag = h[a:b + 1] if a >= 0 and b >= 0 else ""
+        lab = re.search(r'data-ga-download="([^"]+)"', tag)
+        label = lab.group(1) if lab else ""
+        if not label:
+            t = re.search(r"Start ?List[^<\"]{0,24}", h[m.end():m.end() + 500], re.I)
+            label = t.group(0) if t else ""
+        if not label.lower().replace(" ", "").startswith("startlist"):
+            continue
+        if best is None or "1st" in label or "run 1" in label.lower():
+            best = (m.group(0), label)
+    return best
+
+
+def parse_startlist_text(text):
+    """Zeilen 'Startnummer FIS-Code Jahrgang NATNAME Vorname Ski'."""
+    toks = text.split()
+    idx = [i for i in range(len(toks) - 2)
+           if toks[i].isdigit() and len(toks[i]) <= 3 and toks[i + 1].isdigit() and 3 <= len(toks[i + 1]) <= 7
+           and re.fullmatch(r"(19|20)\d\d", toks[i + 2])]
+    rows = []
+    for n, i in enumerate(idx):
+        end = idx[n + 1] if n + 1 < len(idx) else len(toks)
+        rest = toks[i + 3:end]
+        if not rest:
+            continue
+        first = rest[0]
+        if re.fullmatch(r"[A-Z]{3}", first):
+            nat, name = first, rest[1:]
+        elif re.match(r"[A-Z]{3}[A-Z\u00c4\u00d6\u00dc]", first):
+            nat, name = first[:3], [first[3:]] + rest[1:]
+        else:
+            continue
+        cut = [k for k, w in enumerate(name) if re.search(r"\d", w) or w.lower() in ("page", "seite", "generated", "printed")]
+        if cut:
+            name = name[:cut[0]]
+        while name and name[-1].lower() in BRANDS:
+            name.pop()
+        name = " ".join(name).strip()
+        if not name:
+            continue
+        rows.append({"name": name, "nation": nat, "year": int(toks[i + 2]), "bib": int(toks[i]), "rank": None,
+                     "runs": [], "time": None, "diff": None, "points": None, "status": None, "pid": None})
+    return rows
 
 
 def season_code(now):
@@ -276,7 +357,7 @@ def update_alpine():
         if r["status"] in ("cancelled", "removed", "postponed"):
             continue
         start = datetime.strptime(r["start"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
-        if now < start + timedelta(hours=3):
+        if now < results_ready(r, start):
             continue
         if r.get("resultsFinal") and r.get("hasFull") and r.get("fmt") == RESULT_FMT:
             continue
@@ -302,24 +383,40 @@ def update_alpine():
         except Exception as e:
             print("Ergebnisse", r["id"], "Fehler:", e)
     starts = 0
+    dbg = []
     for r in sorted(races.values(), key=lambda x: x["start"]):
-        if starts >= 8 or r["status"] != "scheduled":
+        if starts >= 6 or r["status"] != "scheduled":
             continue
         start = datetime.strptime(r["start"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
-        if not (now < start < now + timedelta(days=3)):
+        if not (now - timedelta(minutes=20) < start < now + timedelta(days=2)):
             continue
         starts += 1
         try:
             html = fetch("%s/general/results.html?sectorcode=AL&raceid=%s&seasoncode=%d" % (FIS, r["raceId"], sc))
-            rows = parse_results_full(html)
-            if len(rows) >= 10 and not any(x["rank"] for x in rows):
+            rows = []
+            found = find_start_pdf(html)
+            if found:
+                text = pdf_text(fetch_bytes(found[0]))
+                rows = parse_startlist_text(text)
+                dbg.append("%s | %s | Zeilen: %d\n%s" % (r["id"], found[1], len(rows), text[:1500]))
+            else:
+                rows = parse_results_full(html)
+                if not (len(rows) >= 10 and not any(x["rank"] for x in rows)):
+                    rows = []
+                dbg.append("%s | keine Startlisten-PDF auf der Seite (HTML-Zeilen: %d)" % (r["id"], len(rows)))
+            if len(rows) >= 8:
+                rows.sort(key=lambda x: (x["bib"] is None, x["bib"] or 0))
                 for x in rows:
                     x["status"], x["runs"] = None, []
-                rows.sort(key=lambda x: (x["bib"] is None, x["bib"] or 0))
                 write_result_file(r["id"], rows, True)
                 r["hasFull"], r["listType"] = True, "start"
         except Exception as e:
+            dbg.append("%s | Fehler: %s" % (r["id"], e))
             print("Startliste", r["id"], "Fehler:", e)
+    if dbg:
+        os.makedirs(DATA, exist_ok=True)
+        with open(os.path.join(DATA, "debug-startlist.txt"), "w", encoding="utf-8") as f:
+            f.write(("\n\n----\n\n").join(dbg)[:20000])
     payload = {"sport": "alpine", "season": "%d/%02d" % (sc - 1, sc % 100),
                "races": sorted(races.values(), key=lambda x: x["start"])}
     save_if_changed("alpine.json", payload)
@@ -542,7 +639,40 @@ def write_status(status):
         json.dump(status, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
 
 
+def run_mode(now):
+    """'full', 'light' oder None. Zeitplan-Aufrufe laufen nur bei Bedarf."""
+    if os.environ.get("GITHUB_EVENT_NAME", "schedule") != "schedule":
+        return "full"
+    st = load("status.json") or {}
+    last = []
+    for k in ("alpine", "biathlon"):
+        c = (st.get(k) or {}).get("checked")
+        try:
+            last.append(datetime.strptime(c, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc))
+        except Exception:
+            return "full"
+    if now - min(last) > timedelta(minutes=170):
+        return "full"
+    for key in ("alpine.json", "biathlon.json"):
+        for r in (load(key) or {}).get("races", []):
+            if r.get("status") in ("cancelled", "removed", "postponed") or not r.get("start"):
+                continue
+            try:
+                t = datetime.strptime(r["start"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+            except Exception:
+                continue
+            if now - timedelta(hours=6) <= t <= now + timedelta(minutes=90):
+                return "light"
+    return None
+
+
 def main():
+    mode = run_mode(now_utc())
+    if mode is None:
+        print("Nichts zu tun")
+        return
+    light = mode == "light"
+    print("Modus:", mode)
     errors = 0
     status = load("status.json") or {}
     for key, name, fn in (("alpine", "Alpin", update_alpine), ("biathlon", "Biathlon", update_biathlon)):
@@ -572,14 +702,24 @@ def main():
         standings.update_biathlon_standings(bt_get, sid, save_if_changed, scales.get("biathlon"))
     except Exception as e:
         print("Weltcupstand Biathlon FEHLER:", e)
+    if not light:
+        try:
+            profiles.update_profiles(fetch, bt_get, FIS, DATA, load)
+        except Exception as e:
+            print("Profile FEHLER:", e)
     try:
-        profiles.update_profiles(fetch, bt_get, FIS, DATA, load)
-    except Exception as e:
-        print("Profile FEHLER:", e)
-    try:
-        print("Medien:", media.update_media(fetch, load, save_if_changed, now_utc()))
+        print("Medien:", media.update_media(fetch, load, save_if_changed, now_utc(), light))
     except Exception as e:
         print("Medien FEHLER:", e)
+    try:
+        if reminders.apply_bells_env(save_if_changed):
+            print("Glocken-Stand aus der App uebernommen")
+        if not light:
+            print("Erinnerungen:", reminders.sync(now_utc(), load, save_if_changed,
+                                                  (os.environ.get("NTFY_TOPIC") or "").strip(),
+                                                  os.environ.get("TEST_PUSH") == "true"))
+    except Exception as e:
+        print("Erinnerungen FEHLER:", e)
     # Nur wenn beide Quellen ausfallen, den Lauf als fehlgeschlagen markieren
     sys.exit(1 if errors == 2 else 0)
 
